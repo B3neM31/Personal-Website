@@ -16,7 +16,3 @@ Seit September 2025 bin ich im **Studierendenforum im Tönissteiner Kreis e.V.**
 ## Schwerpunkte & Aufgaben
 
 - Reform und Entwicklung des „Schülerkolleg International“
-
-## Ausbau dieser Seite
-
-> Diese Seite wird direkt aus `website/content/engagements/toenissteiner-kreis.md` erzeugt. Hier lassen sich jederzeit ausführlichere Projektbeschreibungen, Meilensteine und Fotos im normalen Markdown-Format ergänzen.

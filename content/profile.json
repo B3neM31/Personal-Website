@@ -11,9 +11,9 @@
   ],
   "portrait": {
     "src": "assets/images/portrait-placeholder.svg",
-    "alt": "Porträt von Benedikt Meier (Platzhalterbild, Seitenverhältnis 4:5)",
+    "alt": "Benedikt Meier",
     "aspect_ratio": "4 / 5",
-    "caption": "Porträtplatzhalter (4:5) — später durch eigenes Foto ersetzen."
+    "caption": ""
   },
   "cv_pdf": {
     "path": "assets/docs/cv-benedikt-meier.pdf",

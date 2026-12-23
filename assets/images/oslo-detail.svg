@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Detailbild-Platzhalter 4:3">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="Universitetet i Oslo">
   <rect width="800" height="600" fill="#F1EFEA"/>
   <rect x="28" y="28" width="744" height="544" fill="none" stroke="#D6D2C9" stroke-width="1"/>
-  <rect x="210" y="255" width="380" height="90" fill="#F8F7F4" stroke="#D6D2C9" stroke-width="1"/>
-  <text x="400" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="21" fill="#1C1B19">Eigenes Foto / Dokument</text>
-  <text x="400" y="324" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1">DETAILBILD-PLATZHALTER · 4:3 · 800 × 600</text>
+  <line x1="280" y1="312" x2="520" y2="312" stroke="#1F3A52" stroke-width="1.5"/>
+  <text x="400" y="290" text-anchor="middle" font-family="Georgia, serif" font-size="23" fill="#1C1B19">Universitetet i Oslo</text>
+  <text x="400" y="338" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1.2">2025 / 2026</text>
 </svg>

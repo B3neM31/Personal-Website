@@ -574,7 +574,6 @@ def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any
     content = f"""<div class="page-intro">
   <p class="eyebrow">Übersicht</p>
   <h1>Projekte &amp; Blog</h1>
-  <p class="lead">Texte, Publikationen, Studienprojekte und Notizen. Alle Einträge werden als lokale Markdown-Dateien unter <code>content/posts/</code> gepflegt.</p>
 </div>
 
 <div class="filter-bar" role="group" aria-label="Nach Kategorie filtern">
@@ -659,21 +658,12 @@ def build_post_detail_page(
                 )
         ig_slot_html = f"""<aside class="instagram-slot" aria-label="Instagram-Verknüpfung">
   <div class="instagram-slot-head">
-    <h3>Instagram-Verknüpfung</h3>
-    <span class="tag tag-accent">Aktiv</span>
+    <h3>Instagram</h3>
   </div>
   {"".join(links)}
-  <p class="meta">Kein automatischer Embed-Script-Aufruf ohne Einwilligung (Zwei-Klick-Prinzip).</p>
 </aside>"""
     else:
-        ig_slot_html = f"""<aside class="instagram-slot" aria-label="Vorbereiteter Instagram-Slot">
-  <div class="instagram-slot-head">
-    <h3>Instagram-Anbindung (vorbereiteter Slot)</h3>
-    <span class="tag">Deaktiviert</span>
-  </div>
-  <p>{esc(profile.get("instagram", {}).get("privacy_note", "Derzeit deaktiviert."))}</p>
-  <p class="meta">Metadaten-Felder vorbereitet: <code>instagram_embed_enabled</code>, <code>instagram_post_url</code>, <code>instagram_caption</code> sowie <code>content/instagram_import.json</code>.</p>
-</aside>"""
+        ig_slot_html = ""
 
     content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zu Projekte &amp; Blog</a></div>
 
@@ -871,8 +861,8 @@ def build_cv_page(
         pdf_action_html = f'<a class="btn btn-primary" href="{esc(pdf_rel_path)}" download>{esc(pdf_cfg.get("label", "PDF herunterladen"))}</a>'
         pdf_note_html = f'<div class="cv-pdf-note">{esc(pdf_cfg.get("note", ""))}</div>' if pdf_cfg.get("note") else ""
     else:
-        pdf_action_html = '<span class="btn btn-muted" aria-disabled="true">PDF noch nicht hinterlegt</span>'
-        pdf_note_html = f'<div class="cv-pdf-note">Lege deine PDF unter <code>website/{esc(pdf_rel_path)}</code> ab.</div>'
+        pdf_action_html = '<span class="btn btn-muted" aria-disabled="true">PDF derzeit nicht hinterlegt</span>'
+        pdf_note_html = ""
 
     qual = cv.get("qualifikationen", {})
     sprachen_text = " · ".join(f'{s["sprache"]} ({s["niveau"]})' for s in qual.get("sprachen", []))
@@ -990,15 +980,13 @@ def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> st
 
         info_url = entry.get("info_url", "")
         info_label = entry.get("info_label", "Weiterführende Infos")
-        foot_left = esc(entry.get("beleg_hinweis", "Stand / Fristen online prüfen."))
-        if not is_eigen:
-            foot_left = "Offizielle Ausschreibung prüfen"
 
         link_html = (
             f'<a class="scholarship-info-link" href="{esc(info_url)}" rel="noopener noreferrer">{esc(info_label)} &rarr;</a>'
             if info_url
             else ""
         )
+        foot_html = f'\n    <div class="scholarship-foot">\n      {link_html}\n    </div>' if link_html else ""
 
         search_blob = " ".join(
             str(entry.get(k, "")) for k in ("name", "vergabestelle", "art_umfang", "zielgruppe", "bewerbungsfrist", "hinweis", "eigener_beitrag")
@@ -1017,11 +1005,7 @@ def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> st
     </div>
     <dl class="scholarship-dl">
       {"".join(dl_rows)}
-    </dl>
-    <div class="scholarship-foot">
-      <span>{foot_left}</span>
-      {link_html}
-    </div>
+    </dl>{foot_html}
   </article>""")
 
     notice_html = f'\n<div class="notice-box">\n  {esc(stip["hinweis"])}\n</div>\n' if stip.get("hinweis") else ""
@@ -1111,7 +1095,6 @@ def build_impressum_page(profile: Dict[str, Any]) -> str:
     content = f"""<div class="page-intro">
   <p class="eyebrow">Rechtliches</p>
   <h1>Impressum</h1>
-  <p class="meta">Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV.</p>
 </div>
 
 <div class="legal-body">
@@ -1164,7 +1147,6 @@ def build_datenschutz_page(profile: Dict[str, Any]) -> str:
     content = f"""<div class="page-intro">
   <p class="eyebrow">Rechtliches</p>
   <h1>Datenschutzerklärung</h1>
-  <p class="meta">Informationen zur Datenverarbeitung gemäß Art. 13 DSGVO.</p>
 </div>
 
 <div class="legal-body">

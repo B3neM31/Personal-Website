@@ -17,7 +17,3 @@ Seit September 2024 engagiere ich mich bei **be.boosted e.V.** und habe von **09
 
 - Fundraising und Regionalverantwortlicher für den Großraum Frankfurt am Main
 - LiMUN Fellowship (09/2024 – 04/2025): Persönlichkeitsentwicklung zur Übernahme von Verantwortung durch regelmäßige Workshops sowie abschließende Veranstaltung zur praktischen Anwendung und Weitergabe an ein breites Publikum
-
-## Ausbau dieser Seite
-
-> Diese Seite wird direkt aus `website/content/engagements/be-boosted.md` erzeugt. Hier lassen sich jederzeit ausführlichere Erfahrungsberichte, Konferenzen und Fotos im normalen Markdown-Format ergänzen.

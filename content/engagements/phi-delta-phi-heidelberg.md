@@ -16,7 +16,3 @@ Seit November 2026 engagiere ich mich als **Magister** des **Phi Delta Phi – P
 ## Schwerpunkte & Aufgaben
 
 - Magister (seit 11/2026)
-
-## Ausbau dieser Seite
-
-> Diese Seite wird direkt aus `website/content/engagements/phi-delta-phi-heidelberg.md` erzeugt. Hier lassen sich jederzeit ausführlichere Berichte, Veranstaltungen, Aufgaben und Fotos im normalen Markdown-Format ergänzen.

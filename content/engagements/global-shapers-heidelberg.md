@@ -21,7 +21,3 @@ Seit April 2023 engagiere ich mich bei **Global Shapers Heidelberg** und überne
 - Vorstandsressort: Organisatorisches und Recht
 - Informationsveranstaltungen für benachteiligte Studenten
 - Verbindung mit Universität und anderen zentralen Stakeholdern in der Metropolregion Rhein-Neckar
-
-## Ausbau dieser Seite
-
-> Diese Seite wird direkt aus `website/content/engagements/global-shapers-heidelberg.md` erzeugt. Hier lassen sich jederzeit ausführlichere Projektberichte, Partner und Fotos im normalen Markdown-Format ergänzen.

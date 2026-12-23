@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Porträtplatzhalter 4:5">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" role="img" aria-label="Benedikt Meier">
   <rect width="400" height="500" fill="#F1EFEA"/>
   <rect x="20" y="20" width="360" height="460" fill="none" stroke="#D6D2C9" stroke-width="1"/>
-  <line x1="20" y1="20" x2="380" y2="480" stroke="#E4E0D8" stroke-width="1"/>
-  <line x1="380" y1="20" x2="20" y2="480" stroke="#E4E0D8" stroke-width="1"/>
-  <rect x="108" y="218" width="184" height="64" fill="#F8F7F4" stroke="#D6D2C9" stroke-width="1"/>
-  <text x="200" y="246" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1C1B19" letter-spacing="1.2">PORTRÄT (4:5)</text>
-  <text x="200" y="266" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" fill="#57534E">Platzhalter · 400 × 500</text>
+  <line x1="150" y1="262" x2="250" y2="262" stroke="#1F3A52" stroke-width="1.5"/>
+  <text x="200" y="242" text-anchor="middle" font-family="Georgia, serif" font-size="44" font-weight="600" fill="#1F3A52" letter-spacing="2">BM</text>
+  <text x="200" y="288" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" fill="#57534E" letter-spacing="1.4">BENEDIKT MEIER</text>
 </svg>

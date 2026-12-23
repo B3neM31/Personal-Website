@@ -17,7 +17,3 @@ Von September 2023 bis September 2026 war ich als **Young European Ambassador** 
 
 - Veranstaltungen zu den östlichen Nachbarn
 - Entsendung zum European Forum of Young Leaders
-
-## Ausbau dieser Seite
-
-> Diese Seite wird direkt aus `website/content/engagements/young-european-ambassadors.md` erzeugt. Hier lassen sich jederzeit ausführlichere Berichte zu Veranstaltungen, Reisen und Fotos im normalen Markdown-Format ergänzen.

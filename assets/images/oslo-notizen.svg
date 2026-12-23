@@ -1,9 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Platzhalterbild Auslandsjahr in Oslo">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Auslandsjahr an der Universitetet i Oslo">
   <rect width="800" height="500" fill="#F1EFEA"/>
   <rect x="24" y="24" width="752" height="452" fill="none" stroke="#D6D2C9" stroke-width="1"/>
-  <line x1="24" y1="24" x2="776" y2="476" stroke="#E4E0D8" stroke-width="1"/>
-  <line x1="776" y1="24" x2="24" y2="476" stroke="#E4E0D8" stroke-width="1"/>
-  <rect x="200" y="205" width="400" height="90" fill="#F8F7F4" stroke="#D6D2C9" stroke-width="1"/>
-  <text x="400" y="244" text-anchor="middle" font-family="Georgia, serif" font-size="22" fill="#1C1B19">Auslandsjahr · Universitetet i Oslo</text>
-  <text x="400" y="274" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1">NOTIZEN-PLATZHALTER · 16:10 · 800 × 500</text>
+  <line x1="260" y1="262" x2="540" y2="262" stroke="#1F3A52" stroke-width="1.5"/>
+  <text x="400" y="240" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1C1B19">Universitetet i Oslo</text>
+  <text x="400" y="288" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1.2">LL.M. ICT LAW · 2025 / 2026</text>
 </svg>

@@ -1,0 +1,14 @@
+{
+  "_hinweis": "Vorbereitete Import-Schnittstelle für spätere Instagram-Beiträge. Solange `instagram.enabled` in content/profile.json auf false steht, wird diese Datei beim Build nicht ausgespielt und es erfolgen keinerlei externe Anfragen.",
+  "last_sync": null,
+  "posts": [
+    {
+      "id": "beispiel-ig-01",
+      "linked_post_slug": "auslandsjahr-oslo-notizen",
+      "permalink": "https://www.instagram.com/p/BEISPIEL/",
+      "published_at": "2026-05-15",
+      "caption": "Beispiel-Eintrag für einen späteren manuellen oder automatisierten Instagram-Import.",
+      "local_media_mirror": "assets/images/oslo-notizen.svg"
+    }
+  ]
+}

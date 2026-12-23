@@ -1,0 +1,1204 @@
+/* ==========================================================================
+   Redaktionelles Stylesheet — Benedikt Meier
+   Ruhig, sachlich, typografiegeführt. Keine Gradients, kein Glassmorphism,
+   keine externen Schrift-CDNs.
+   ========================================================================== */
+
+:root {
+  --bg: #f8f7f4;
+  --bg-subtle: #f1efea;
+  --surface: #fcfbf9;
+  --ink: #1c1b19;
+  --ink-muted: #57534e;
+  --line: #d6d2c9;
+  --line-strong: #1c1b19;
+  --accent: #1f3a52;
+  --accent-soft: #e6ecf2;
+  --sage: #4a6355;
+  --sage-soft: #eaefea;
+
+  --eigen: #1b4d89;
+  --eigen-soft: #e7f0fb;
+  --eigen-card: #f6f9fe;
+  --eigen-border: #bfd4ee;
+  --moeglich: #a62639;
+  --moeglich-soft: #fbe9ec;
+  --moeglich-card: #fdf7f8;
+  --moeglich-border: #e8c3c9;
+
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+
+  --max-width: 980px;
+  --measure: 66ch;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background-color: var(--bg);
+  font-family: var(--font-sans);
+  font-size: 1.03125rem;
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover,
+a:focus-visible {
+  color: var(--ink);
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Skip link for keyboard navigation */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  padding: 0.6rem 1rem;
+  background: var(--ink);
+  color: var(--bg);
+  z-index: 100;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ==========================================================================
+   Header & Navigation
+   ========================================================================== */
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding-top: 1.5rem;
+  padding-bottom: 1.35rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.brand-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  letter-spacing: 0.02em;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.35rem;
+}
+
+.site-nav a {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  text-decoration: none;
+  padding-bottom: 0.18rem;
+  border-bottom: 2px solid transparent;
+}
+
+.site-nav a:hover {
+  color: var(--ink);
+  border-bottom-color: var(--line);
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom-color: var(--accent);
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+main {
+  padding-top: 3.25rem;
+  padding-bottom: 4.5rem;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-serif);
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2rem, 3.8vw, 2.65rem);
+  line-height: 1.18;
+  margin-bottom: 1.25rem;
+}
+
+h2 {
+  font-size: 1.45rem;
+  line-height: 1.28;
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.12rem;
+  line-height: 1.35;
+  margin-bottom: 0.35rem;
+}
+
+p {
+  margin-top: 0;
+  margin-bottom: 1.1rem;
+  max-width: var(--measure);
+}
+
+.lead {
+  font-size: 1.12rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 0.7rem;
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.section {
+  padding-top: 2.75rem;
+  margin-top: 2.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 1.6rem;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.section-header h2 {
+  margin-bottom: 0;
+}
+
+.section-link {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+.page-intro {
+  max-width: var(--measure);
+  margin-bottom: 2.5rem;
+}
+
+/* ==========================================================================
+   Startseite: Hero & Fokus
+   ========================================================================== */
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(240px, 0.78fr);
+  gap: 2.5rem 3.25rem;
+  align-items: start;
+}
+
+.hero-text {
+  min-width: 0;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.btn {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.52rem 1rem;
+  border: 1px solid var(--line-strong);
+  background-color: transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--ink);
+  color: var(--bg);
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--bg);
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.btn-muted {
+  border-color: var(--line);
+  color: var(--ink-muted);
+  background-color: var(--bg-subtle);
+  cursor: default;
+}
+
+.btn-muted:hover {
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.focus-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: var(--measure);
+}
+
+.focus-list li {
+  margin-bottom: 0.55rem;
+}
+
+/* ==========================================================================
+   Figures / Bild-Platzhalter mit Aspect-Ratio
+   ========================================================================== */
+
+.media-figure {
+  margin: 0;
+}
+
+.media-frame {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background-color: var(--bg-subtle);
+}
+
+.media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.media-figure figcaption {
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--ink-muted);
+}
+
+.article-figure {
+  margin: 2rem 0;
+}
+
+/* ==========================================================================
+   Projekte & Blog
+   ========================================================================== */
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.filter-btn:hover {
+  color: var(--ink);
+  border-color: var(--ink);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--bg);
+}
+
+.post-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.post-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+.post-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.15rem 1.2rem 1.25rem;
+}
+
+.post-card h3 {
+  margin-top: 0.45rem;
+  margin-bottom: 0.55rem;
+  font-size: 1.06rem;
+}
+
+.post-card h3 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-card h3 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.post-card p {
+  font-size: 0.94rem;
+  line-height: 1.55;
+  color: var(--ink-muted);
+  margin-bottom: 1rem;
+}
+
+.post-card-more {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.post-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.post-row {
+  display: grid;
+  grid-template-columns: minmax(200px, 260px) minmax(0, 1fr);
+  gap: 1.5rem 2rem;
+  padding: 1.4rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  align-items: start;
+}
+
+.post-row[hidden] {
+  display: none;
+}
+
+.post-row-content h2 {
+  font-size: 1.32rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.post-row-content h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.post-row-content h2 a:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--line);
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+}
+
+.tag-accent {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Artikel-Detailseite & Instagram-Slot
+   ========================================================================== */
+
+.breadcrumb {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.25rem;
+}
+
+.article-header {
+  max-width: 72ch;
+  margin-bottom: 2rem;
+}
+
+.article-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.article-body {
+  max-width: var(--measure);
+}
+
+.article-body h2 {
+  margin-top: 2.3rem;
+  margin-bottom: 0.8rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.article-body h3 {
+  margin-top: 1.7rem;
+  margin-bottom: 0.55rem;
+}
+
+.article-body ul {
+  padding-left: 1.25rem;
+  margin-bottom: 1.2rem;
+}
+
+.article-body li {
+  margin-bottom: 0.45rem;
+}
+
+.article-body blockquote {
+  margin: 1.6rem 0;
+  padding: 0.75rem 1.25rem;
+  border-left: 2px solid var(--accent);
+  background-color: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+}
+
+.article-body blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.article-body code {
+  font-family: var(--font-mono);
+  font-size: 0.86em;
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--line);
+  padding: 0.08rem 0.32rem;
+}
+
+.instagram-slot {
+  margin-top: 2.75rem;
+  padding: 1.25rem 1.4rem;
+  border: 1px dashed var(--line);
+  background-color: var(--bg-subtle);
+  max-width: var(--measure);
+}
+
+.instagram-slot-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.instagram-slot h3 {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.instagram-slot p {
+  font-size: 0.9rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.5rem;
+}
+
+.instagram-slot p:last-child {
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   Lebenslauf (CV)
+   ========================================================================== */
+
+.cv-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.25rem 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line-strong);
+  margin-bottom: 1.25rem;
+}
+
+.cv-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+}
+
+.cv-pdf-note {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+  padding: 0.65rem 0.9rem;
+  border: 1px solid var(--line);
+  background-color: var(--bg-subtle);
+  margin-bottom: 2.25rem;
+}
+
+.cv-section {
+  margin-top: 2.5rem;
+}
+
+.cv-section-title {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  padding-bottom: 0.45rem;
+  margin-bottom: 0;
+  border-bottom: 1px solid var(--line-strong);
+}
+
+.cv-entry {
+  display: grid;
+  grid-template-columns: 155px 68px minmax(0, 1fr);
+  gap: 0.45rem 1.25rem;
+  padding: 1.15rem 0;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+
+.institution-logo {
+  width: 68px;
+  height: 42px;
+  padding: 4px 6px;
+  object-fit: contain;
+  border: 1px solid var(--line);
+  background-color: #ffffff;
+  opacity: 0.96;
+  flex-shrink: 0;
+}
+
+.institution-logo--sm {
+  width: 54px;
+  height: 36px;
+  padding: 3px 5px;
+}
+
+.cv-logo-cell {
+  padding-top: 0.1rem;
+}
+
+.cv-logo-cell .institution-logo {
+  background-color: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cv-period {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  padding-top: 0.15rem;
+}
+
+.cv-role {
+  font-family: var(--font-serif);
+  font-size: 1.08rem;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 0.15rem;
+}
+
+.cv-inst {
+  color: var(--ink-muted);
+  font-size: 0.96rem;
+  margin-bottom: 0.45rem;
+}
+
+.cv-details {
+  margin: 0.35rem 0 0;
+  padding-left: 1.15rem;
+  font-size: 0.94rem;
+}
+
+.cv-details li {
+  margin-bottom: 0.2rem;
+}
+
+.cv-entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.25rem;
+  margin-top: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
+.engagement-header {
+  max-width: 72ch;
+}
+
+.engagement-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.engagement-logo {
+  width: auto;
+  max-width: 112px;
+  height: 54px;
+  object-fit: contain;
+  background-color: transparent;
+  border: none;
+  flex-shrink: 0;
+}
+
+.engagement-role {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  margin-bottom: 0;
+}
+
+.engagement-actions {
+  margin-top: 1.25rem;
+}
+
+.engagement-more-list {
+  margin: 0;
+  padding-left: 1.2rem;
+  max-width: var(--measure);
+}
+
+.engagement-more-list li {
+  margin-bottom: 0.45rem;
+}
+
+.cv-qual-grid {
+  display: grid;
+  grid-template-columns: 165px minmax(0, 1fr);
+  gap: 0.45rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.cv-qual-label {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+}
+
+.cv-qual-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  font-size: 0.95rem;
+}
+
+.cv-qual-list li {
+  margin-bottom: 0.35rem;
+}
+
+.cv-stand {
+  margin-top: 2rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  text-align: right;
+}
+
+/* ==========================================================================
+   Stipendien
+   ========================================================================== */
+
+.notice-box {
+  padding: 0.95rem 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  background-color: var(--surface);
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  max-width: 72ch;
+  margin-bottom: 2rem;
+}
+
+.legend-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.88rem;
+  color: var(--ink-muted);
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.legend-swatch {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--line);
+}
+
+.legend-swatch--eigen {
+  background-color: var(--eigen-soft);
+  border: 1px solid var(--eigen-border);
+  border-left: 4px solid var(--eigen);
+}
+
+.legend-swatch--moeglich {
+  background-color: var(--moeglich-soft);
+  border: 1px solid var(--moeglich-border);
+  border-left: 4px solid var(--moeglich);
+}
+
+.scholarship-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.scholarship-controls .filter-bar {
+  margin-bottom: 0;
+}
+
+.filter-btn[data-filter="eigen"][aria-pressed="true"] {
+  background-color: var(--eigen);
+  border-color: var(--eigen);
+  color: #ffffff;
+}
+
+.filter-btn[data-filter="moeglich"][aria-pressed="true"] {
+  background-color: var(--moeglich);
+  border-color: var(--moeglich);
+  color: #ffffff;
+}
+
+.search-input {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  color: var(--ink);
+  min-width: 240px;
+}
+
+.search-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.scholarship-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.scholarship-card {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  padding: 1.25rem 1.35rem;
+}
+
+.scholarship-card[hidden] {
+  display: none;
+}
+
+.scholarship-card--eigen {
+  background-color: var(--eigen-card);
+  border-color: var(--eigen-border);
+  border-left: 4px solid var(--eigen);
+}
+
+.scholarship-card--moeglich {
+  background-color: var(--moeglich-card);
+  border-color: var(--moeglich-border);
+  border-left: 4px solid var(--moeglich);
+}
+
+.tag-eigen {
+  border-color: var(--eigen);
+  background-color: var(--eigen-soft);
+  color: var(--eigen);
+  font-weight: 600;
+}
+
+.tag-moeglich {
+  border-color: var(--moeglich);
+  background-color: var(--moeglich-soft);
+  color: var(--moeglich);
+  font-weight: 600;
+}
+
+.scholarship-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  margin-bottom: 0.9rem;
+}
+
+.scholarship-head-text {
+  min-width: 0;
+}
+
+.scholarship-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-bottom: 0.65rem;
+}
+
+.scholarship-card h2 {
+  font-size: 1.12rem;
+  line-height: 1.28;
+  margin-bottom: 0.2rem;
+}
+
+.scholarship-inst {
+  font-size: 0.92rem;
+  color: var(--ink-muted);
+  margin-bottom: 0;
+}
+
+.scholarship-dl {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: 0.42rem 0.9rem;
+  margin: 0;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.48;
+}
+
+.scholarship-dl dt {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  padding-top: 0.1rem;
+}
+
+.scholarship-dl dd {
+  margin: 0;
+}
+
+.scholarship-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 0.8rem;
+  margin-top: auto;
+  padding-top: 0.95rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.scholarship-info-link {
+  font-weight: 600;
+  color: var(--eigen);
+}
+
+.scholarship-card--eigen .scholarship-info-link {
+  color: var(--eigen);
+}
+
+.scholarship-card--moeglich .scholarship-info-link {
+  color: var(--moeglich);
+}
+
+/* ==========================================================================
+   Kontakt & Rechtliches
+   ========================================================================== */
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.contact-box {
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+  padding: 1.15rem 1.25rem;
+}
+
+.contact-box h3 {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 0.45rem;
+}
+
+.contact-box p {
+  font-size: 0.94rem;
+  margin-bottom: 0;
+}
+
+.legal-body {
+  max-width: var(--measure);
+}
+
+.legal-body h2 {
+  margin-top: 2rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.placeholder-value {
+  font-family: var(--font-mono);
+  font-size: 0.88em;
+  background-color: var(--bg-subtle);
+  border: 1px dashed var(--line);
+  padding: 0.08rem 0.35rem;
+  color: var(--ink);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  background-color: var(--bg);
+  padding-top: 1.75rem;
+  padding-bottom: 2.5rem;
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem 2rem;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+.footer-links a {
+  color: var(--ink-muted);
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 820px) {
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    max-width: 320px;
+  }
+
+  .post-grid,
+  .scholarship-list,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-row {
+    grid-template-columns: 1fr;
+  }
+
+  .cv-entry,
+  .cv-qual-grid {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .search-input {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  .scholarship-dl {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+  }
+
+  .scholarship-dl dd {
+    margin-bottom: 0.55rem;
+  }
+}
+
+/* ==========================================================================
+   Print (sauberer PDF-Export für Lebenslauf)
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 10pt;
+    line-height: 1.45;
+  }
+
+  .site-header,
+  .site-footer,
+  .cv-actions,
+  .cv-pdf-note,
+  .skip-link,
+  .filter-bar,
+  .cv-entry-links,
+  .instagram-slot {
+    display: none !important;
+  }
+
+  main {
+    padding: 0;
+  }
+
+  .container {
+    max-width: none;
+    padding: 0;
+  }
+
+  .cv-entry,
+  .cv-qual-grid {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  a {
+    color: #000000;
+    text-decoration: none;
+  }
+}

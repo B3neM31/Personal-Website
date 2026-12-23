@@ -1,0 +1,39 @@
+{
+  "site_title": "Benedikt Meier",
+  "subtitle": "Student der Rechtswissenschaften",
+  "intro_heading": "Rechtswissenschaften, europäisches Wirtschaftsrecht und Digitalisierung.",
+  "intro_lead": "Ich studiere Rechtswissenschaften mit Schwerpunkt Unternehmensrecht und verbinde mein Interesse an europäischem Wirtschaftsrecht, Völkerrecht und Digitalisierung.",
+  "intro_body": "Als Erstakademiker weiß ich, wie unübersichtlich der Weg in Förderprogramme wirken kann. Auf dieser Seite teile ich ausgewählte Arbeiten, meinen Lebenslauf und vor allem eine offene Stipendienübersicht mit weiterführenden Links – weniger als Rückblick auf eigene Erfolge, sondern um andere Studierende zur Bewerbung zu ermutigen.",
+  "current_focus": [
+    "1. Juristisches Staatsexamen, Ruprecht-Karls-Universität Heidelberg (Schwerpunkt Unternehmensrecht)",
+    "Auslandsjahr an der Universitetet i Oslo (Kurse des LL.M. in ICT-Recht, Studienarbeit im Europäischen Gesellschaftsrecht)",
+    "Recht und Digitalisierung sowie europäisches und internationales öffentliches Recht"
+  ],
+  "portrait": {
+    "src": "assets/images/portrait-placeholder.svg",
+    "alt": "Porträt von Benedikt Meier (Platzhalterbild, Seitenverhältnis 4:5)",
+    "aspect_ratio": "4 / 5",
+    "caption": "Porträtplatzhalter (4:5) — später durch eigenes Foto ersetzen."
+  },
+  "cv_pdf": {
+    "path": "assets/docs/cv-benedikt-meier.pdf",
+    "label": "Lebenslauf als PDF herunterladen",
+    "note": ""
+  },
+  "instagram": {
+    "enabled": false,
+    "handle": "",
+    "profile_url": "",
+    "import_file": "content/instagram_import.json",
+    "mode": "disabled",
+    "privacy_note": "Die optionale Instagram-Anbindung ist deaktiviert. Es werden keine externen Skripte geladen und keine API-Schlüssel benötigt."
+  },
+  "legal": {
+    "owner_name": "Benedikt Meier",
+    "address": "Uhlandstraße 37",
+    "city": "68799 Reilingen, Deutschland",
+    "email": "benedikt.me@proton.me",
+    "phone": "",
+    "hosting_provider": "GitHub Pages (GitHub, Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, USA)"
+  }
+}

@@ -1,0 +1,1262 @@
+#!/usr/bin/env python3
+"""
+Schlanker, abhängigkeitsfreier statischer Site-Generator (Python 3 Stdlib)
+für die persönliche Website von Benedikt Meier.
+
+Ausführen:
+    python3 build.py
+
+Erzeugt die vollständig hostbare Website im Unterordner `site/`.
+"""
+
+from __future__ import annotations
+
+import html
+import json
+from pathlib import Path
+import re
+import shutil
+from typing import Any, Dict, List, Tuple
+
+BASE_DIR = Path(__file__).resolve().parent
+CONTENT_DIR = BASE_DIR / "content"
+POSTS_DIR = CONTENT_DIR / "posts"
+ENGAGEMENTS_DIR = CONTENT_DIR / "engagements"
+ASSETS_DIR = BASE_DIR / "assets"
+SITE_DIR = BASE_DIR / "site"
+AUTO_LOGOS_DIR = SITE_DIR / "assets" / "images" / "logos" / "auto"
+
+GERMAN_MONTHS = {
+    1: "Januar",
+    2: "Februar",
+    3: "März",
+    4: "April",
+    5: "Mai",
+    6: "Juni",
+    7: "Juli",
+    8: "August",
+    9: "September",
+    10: "Oktober",
+    11: "November",
+    12: "Dezember",
+}
+
+
+def esc(value: Any) -> str:
+    return html.escape("" if value is None else str(value), quote=True)
+
+
+def format_date_de(iso_date: str) -> str:
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", (iso_date or "").strip())
+    if not m:
+        return iso_date or ""
+    year, month, day = int(m.group(1)), int(m.group(2)), int(m.group(3))
+    month_name = GERMAN_MONTHS.get(month, f"{month:02d}")
+    return f"{day}. {month_name} {year}"
+
+
+def normalize_aspect(raw: str) -> str:
+    s = (raw or "16 / 10").strip().replace(":", " / ")
+    if re.fullmatch(r"\d+(\.\d+)?\s*/\s*\d+(\.\d+)?", s):
+        return s
+    return "16 / 10"
+
+
+def load_json(path: Path) -> Dict[str, Any]:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def make_monogram(name: str) -> str:
+    """Bildet ein schlichtes 2–3-stelliges Monogramm für Stiftungen ohne eigene SVG-Datei."""
+    cleaned = re.sub(r"[^A-Za-zÄÖÜäöüß0-9\s\-]", " ", name or "")
+    stop = {"und", "der", "die", "das", "für", "in", "im", "von", "zu", "zur", "des", "den", "e", "v", "stiftung", "stiftungsfonds", "verband", "freunde"}
+    words = [w for w in cleaned.split() if w.lower() not in stop and len(w) > 0]
+    if not words:
+        words = cleaned.split() or ["S"]
+    if len(words) == 1:
+        return words[0][:2].upper()
+    return "".join(w[0].upper() for w in words[:2])
+
+
+def ensure_auto_logo(entry_id: str, label: str, accent_hex: str) -> str:
+    """Erstellt ein dezentes lokales SVG-Emblem unter site/assets/images/logos/auto/."""
+    AUTO_LOGOS_DIR.mkdir(parents=True, exist_ok=True)
+    safe_id = re.sub(r"[^a-z0-9\-_]", "-", entry_id.lower())
+    file_path = AUTO_LOGOS_DIR / f"{safe_id}.svg"
+    mono = make_monogram(label)
+    svg = (
+        f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 54 36" width="54" height="36" '
+        f'role="img" aria-label="{esc(label)}">\n'
+        f'  <rect x="0" y="0" width="54" height="36" fill="#F1EFEA"/>\n'
+        f'  <line x1="0" y1="33" x2="54" y2="33" stroke="{accent_hex}" stroke-width="2" opacity="0.85"/>\n'
+        f'  <text x="27" y="21.5" text-anchor="middle" font-family="Georgia, serif" '
+        f'font-size="13.5" font-weight="600" fill="{accent_hex}" letter-spacing="0.4">{esc(mono)}</text>\n'
+        f'</svg>\n'
+    )
+    file_path.write_text(svg, encoding="utf-8")
+    return f"assets/images/logos/auto/{safe_id}.svg"
+
+
+def parse_frontmatter(raw_text: str) -> Tuple[Dict[str, Any], str]:
+    raw_text = raw_text.lstrip("\ufeff")
+    if not raw_text.startswith("---"):
+        return {}, raw_text
+
+    parts = re.split(r"\r?\n---\r?\n", raw_text[3:].lstrip("\r\n"), maxsplit=1)
+    if len(parts) != 2:
+        return {}, raw_text
+
+    meta_block, body = parts
+    meta: Dict[str, Any] = {}
+    for line in meta_block.splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or ":" not in line:
+            continue
+        key, val = line.split(":", 1)
+        key = key.strip()
+        val = val.strip()
+        if (val.startswith('"') and val.endswith('"')) or (val.startswith("'") and val.endswith("'")):
+            val = val[1:-1]
+        if val.lower() == "true":
+            meta[key] = True
+        elif val.lower() == "false":
+            meta[key] = False
+        else:
+            meta[key] = val
+    return meta, body
+
+
+def render_inline_md(text: str) -> str:
+    code_tokens: List[str] = []
+
+    def _stash_code(match: re.Match) -> str:
+        code_tokens.append(f"<code>{esc(match.group(1))}</code>")
+        return f"\x00CODE{len(code_tokens) - 1}\x00"
+
+    work = re.sub(r"`([^`]+)`", _stash_code, text)
+    work = esc(work)
+
+    work = re.sub(
+        r"\[([^\]]+)\]\((https?://[^)\s]+|mailto:[^)\s]+)\)",
+        lambda m: f'<a href="{m.group(2)}" rel="noopener noreferrer">{m.group(1)}</a>',
+        work,
+    )
+    work = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", work)
+    work = re.sub(r"\*([^*]+)\*", r"<em>\1</em>", work)
+
+    for idx, token in enumerate(code_tokens):
+        work = work.replace(f"\x00CODE{idx}\x00", token)
+    return work
+
+
+def render_figure(src: str, alt: str, aspect: str = "16 / 10", caption: str = "", css_class: str = "media-figure") -> str:
+    aspect_css = normalize_aspect(aspect)
+    cap_html = f"\n  <figcaption>{esc(caption)}</figcaption>" if caption else ""
+    return (
+        f'<figure class="{esc(css_class)}">\n'
+        f'  <div class="media-frame" style="aspect-ratio: {esc(aspect_css)};">\n'
+        f'    <img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">\n'
+        f'  </div>{cap_html}\n'
+        f'</figure>'
+    )
+
+
+def render_markdown(md_body: str, root_prefix: str = "") -> str:
+    lines = md_body.splitlines()
+    blocks: List[str] = []
+    para_buf: List[str] = []
+    list_buf: List[str] = []
+    quote_buf: List[str] = []
+
+    def flush_para() -> None:
+        if para_buf:
+            text = " ".join(x.strip() for x in para_buf)
+            blocks.append(f"<p>{render_inline_md(text)}</p>")
+            para_buf.clear()
+
+    def flush_list() -> None:
+        if list_buf:
+            items = "".join(f"<li>{render_inline_md(item)}</li>" for item in list_buf)
+            blocks.append(f"<ul>{items}</ul>")
+            list_buf.clear()
+
+    def flush_quote() -> None:
+        if quote_buf:
+            text = " ".join(x.strip() for x in quote_buf)
+            blocks.append(f"<blockquote><p>{render_inline_md(text)}</p></blockquote>")
+            quote_buf.clear()
+
+    def flush_all() -> None:
+        flush_para()
+        flush_list()
+        flush_quote()
+
+    img_re = re.compile(r"^!\[([^\]]*)\]\(([^)]+)\)$")
+
+    for raw_line in lines:
+        line = raw_line.strip()
+        if not line:
+            flush_all()
+            continue
+
+        img_match = img_re.match(line)
+        if img_match:
+            flush_all()
+            alt_spec = img_match.group(1)
+            img_path = img_match.group(2).strip()
+            parts = [p.strip() for p in alt_spec.split("|")]
+            alt_text = parts[0] if parts else ""
+            aspect = parts[1] if len(parts) >= 2 and parts[1] else "16 / 10"
+            caption = parts[2] if len(parts) >= 3 else ""
+            resolved_src = img_path if img_path.startswith(("http://", "https://")) else f"{root_prefix}{img_path}"
+            blocks.append(render_figure(resolved_src, alt_text, aspect, caption, css_class="media-figure article-figure"))
+            continue
+
+        if line.startswith("### "):
+            flush_all()
+            blocks.append(f"<h3>{render_inline_md(line[4:].strip())}</h3>")
+            continue
+        if line.startswith("## "):
+            flush_all()
+            blocks.append(f"<h2>{render_inline_md(line[3:].strip())}</h2>")
+            continue
+        if line.startswith("# "):
+            flush_all()
+            blocks.append(f"<h2>{render_inline_md(line[2:].strip())}</h2>")
+            continue
+        if line.startswith("- ") or line.startswith("* "):
+            flush_para()
+            flush_quote()
+            list_buf.append(line[2:].strip())
+            continue
+        if line.startswith("> "):
+            flush_para()
+            flush_list()
+            quote_buf.append(line[2:].strip())
+            continue
+
+        flush_list()
+        flush_quote()
+        para_buf.append(line)
+
+    flush_all()
+    return "\n\n".join(blocks)
+
+
+def load_posts() -> List[Dict[str, Any]]:
+    posts: List[Dict[str, Any]] = []
+    if not POSTS_DIR.exists():
+        return posts
+    for path in sorted(POSTS_DIR.glob("*.md")):
+        meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        slug = str(meta.get("slug") or path.stem).strip()
+        posts.append({
+            "slug": slug,
+            "title": str(meta.get("title") or slug),
+            "date": str(meta.get("date") or ""),
+            "category": str(meta.get("category") or "Notiz"),
+            "summary": str(meta.get("summary") or ""),
+            "cover_image": str(meta.get("cover_image") or ""),
+            "cover_alt": str(meta.get("cover_alt") or ""),
+            "cover_aspect": str(meta.get("cover_aspect") or "16 / 10"),
+            "cover_caption": str(meta.get("cover_caption") or ""),
+            "external_url": str(meta.get("external_url") or ""),
+            "external_label": str(meta.get("external_label") or "Externer Link"),
+            "instagram_embed_enabled": bool(meta.get("instagram_embed_enabled", False)),
+            "instagram_post_url": str(meta.get("instagram_post_url") or ""),
+            "instagram_caption": str(meta.get("instagram_caption") or ""),
+            "body_md": body,
+            "source_file": path.name,
+        })
+    posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
+    return posts
+
+
+def load_instagram_items(profile: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
+    ig_cfg = profile.get("instagram", {})
+    if not ig_cfg.get("enabled"):
+        return {}
+    import_path = BASE_DIR / ig_cfg.get("import_file", "content/instagram_import.json")
+    if not import_path.exists():
+        return {}
+    data = load_json(import_path)
+    grouped: Dict[str, List[Dict[str, Any]]] = {}
+    for item in data.get("posts", []):
+        slug = str(item.get("linked_post_slug") or "").strip()
+        if slug:
+            grouped.setdefault(slug, []).append(item)
+    return grouped
+
+
+def render_layout(
+    *,
+    title: str,
+    description: str,
+    active_nav: str,
+    root_prefix: str,
+    profile: Dict[str, Any],
+    content_html: str,
+    extra_script: str = "",
+) -> str:
+    site_title = profile["site_title"]
+    subtitle = profile["subtitle"]
+    nav_items = [
+        ("start", "Start", f"{root_prefix}index.html"),
+        ("projekte", "Projekte & Blog", f"{root_prefix}projekte/index.html"),
+        ("cv", "CV", f"{root_prefix}cv.html"),
+        ("stipendien", "Stipendien", f"{root_prefix}stipendien.html"),
+    ]
+    nav_parts = []
+    for key, label, href in nav_items:
+        current_attr = ' aria-current="page"' if key == active_nav else ""
+        nav_parts.append(f'<a href="{esc(href)}"{current_attr}>{esc(label)}</a>')
+    nav_html = "\n        ".join(nav_parts)
+    script_tag = f"\n<script>\n{extra_script}\n</script>" if extra_script else ""
+
+    return f"""<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{esc(title)} — {esc(site_title)}</title>
+  <meta name="description" content="{esc(description)}">
+  <meta name="robots" content="index, follow, noai, noimageai">
+  <link rel="stylesheet" href="{esc(root_prefix)}assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{esc(root_prefix)}index.html">
+        <span class="brand-name">{esc(site_title)}</span>
+        <span class="brand-sub">{esc(subtitle)}</span>
+      </a>
+      <nav class="site-nav" aria-label="Hauptnavigation">
+        {nav_html}
+      </nav>
+    </div>
+  </header>
+
+  <main id="inhalt">
+    <div class="container">
+{content_html}
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 {esc(site_title)}</div>
+      <div class="footer-links">
+        <a href="{esc(root_prefix)}impressum.html">Impressum</a>
+        <a href="{esc(root_prefix)}datenschutz.html">Datenschutz</a>
+      </div>
+    </div>
+  </footer>{script_tag}
+</body>
+</html>
+"""
+
+
+def build_robots_txt() -> str:
+    """
+    Erzeugt eine robots.txt, die reguläre Suchmaschinen erlaubt und bekannte
+    KI-Trainings-Crawler ausschließt.
+
+    WICHTIGER HINWEIS:
+    `robots.txt` ist ein freiwilliges Policy-Signal (kein technischer Zugriffsschutz).
+    Für eine wirksame Durchsetzung sollten zusätzlich server- oder CDN-seitige Regeln
+    (z. B. Cloudflare WAF / AI-Bot-Regeln oder User-Agent-Sperren in Nginx/Apache)
+    geprüft und aktiviert werden.
+    """
+    return """# =====================================================================
+# robots.txt — Policy-Signal für Suchmaschinen und Trainings-Crawler
+# =====================================================================
+# Hinweis: robots.txt ist ein freiwilliges Policy-Signal und erzwingt
+# technisch keinen Zugriffsausschluss. Für eine wirksame Durchsetzung
+# sollten zusätzlich server- bzw. CDN-seitige Regeln (z. B. Cloudflare
+# WAF / Bot Management oder Webserver-Filter) geprüft werden.
+
+# Reguläre Suchmaschinen ausdrücklich erlaubt
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Bekannte KI-Trainings- und Scraping-Crawler ausgeschlossen
+User-agent: GPTBot
+Disallow: /
+
+User-agent: OAI-SearchBot
+Disallow: /
+
+User-agent: ChatGPT-User
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: CCBot
+Disallow: /
+
+User-agent: Bytespider
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: PerplexityBot
+Disallow: /
+
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: Diffbot
+Disallow: /
+
+User-agent: Omgilibot
+Disallow: /
+
+# Standardregel für alle übrigen Suchmaschinen-Crawler
+User-agent: *
+Allow: /
+"""
+
+
+def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_count: int) -> str:
+    portrait = profile["portrait"]
+    portrait_html = render_figure(
+        portrait["src"],
+        portrait["alt"],
+        portrait.get("aspect_ratio", "4 / 5"),
+        portrait.get("caption", ""),
+        css_class="media-figure",
+    )
+
+    focus_items = "\n".join(f"    <li>{esc(item)}</li>" for item in profile.get("current_focus", []))
+
+    cards_html = []
+    for post in posts[:3]:
+        img_block = ""
+        if post["cover_image"]:
+            img_block = render_figure(
+                post["cover_image"],
+                post["cover_alt"],
+                post["cover_aspect"],
+                "",
+                css_class="media-figure",
+            )
+        cards_html.append(f"""  <article class="post-card">
+    {img_block}
+    <div class="post-card-body">
+      <div class="meta">{esc(post["category"])} &middot; {esc(format_date_de(post["date"]))}</div>
+      <h3><a href="projekte/{esc(post["slug"])}.html">{esc(post["title"])}</a></h3>
+      <p>{esc(post["summary"])}</p>
+      <a class="post-card-more" href="projekte/{esc(post["slug"])}.html">Weiterlesen &rarr;</a>
+    </div>
+  </article>""")
+
+    content = f"""<section class="hero">
+  <div class="hero-text">
+    <p class="eyebrow">{esc(profile["subtitle"])}</p>
+    <h1>{esc(profile["intro_heading"])}</h1>
+    <p class="lead">{esc(profile["intro_lead"])}</p>
+    <p>{esc(profile["intro_body"])}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="stipendien.html">Stipendien-Kompass ({stip_count})</a>
+      <a class="btn" href="cv.html">Lebenslauf (CV)</a>
+      <a class="btn" href="projekte/index.html">Projekte &amp; Blog</a>
+    </div>
+  </div>
+  <div class="hero-media">
+    {portrait_html}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="fokus-heading">
+  <div class="section-header">
+    <h2 id="fokus-heading">Aktueller Fokus</h2>
+  </div>
+  <ul class="focus-list">
+{focus_items}
+  </ul>
+</section>
+
+<section class="section" aria-labelledby="auswahl-heading">
+  <div class="section-header">
+    <h2 id="auswahl-heading">Ausgewählte Projekte &amp; Beiträge</h2>
+    <a class="section-link" href="projekte/index.html">Alle Einträge ({len(posts)}) &rarr;</a>
+  </div>
+  <div class="post-grid">
+{chr(10).join(cards_html)}
+  </div>
+</section>
+
+<section class="section" aria-labelledby="direkt-heading">
+  <div class="section-header">
+    <h2 id="direkt-heading">Direktlinks</h2>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-box">
+      <h3>Stipendien</h3>
+      <p><a href="stipendien.html">Orientierungsliste für Studierende &amp; Erstakademiker:innen &rarr;</a></p>
+    </div>
+    <div class="contact-box">
+      <h3>Lebenslauf</h3>
+      <p><a href="cv.html">Web-Ansicht &amp; PDF-Download &rarr;</a></p>
+    </div>
+    <div class="contact-box">
+      <h3>Rechtliches</h3>
+      <p><a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
+    </div>
+  </div>
+</section>"""
+
+    return render_layout(
+        title="Start",
+        description=profile["intro_lead"],
+        active_nav="start",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]]) -> str:
+    categories: List[str] = []
+    for post in posts:
+        if post["category"] not in categories:
+            categories.append(post["category"])
+
+    filter_buttons = ['<button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle</button>']
+    for cat in categories:
+        filter_buttons.append(
+            f'<button type="button" class="filter-btn" data-filter="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
+        )
+
+    rows_html = []
+    for post in posts:
+        img_block = ""
+        if post["cover_image"]:
+            img_block = render_figure(
+                f"../{post['cover_image']}",
+                post["cover_alt"],
+                post["cover_aspect"],
+                "",
+                css_class="media-figure",
+            )
+        rows_html.append(f"""  <article class="post-row" data-category="{esc(post["category"])}">
+    {img_block}
+    <div class="post-row-content">
+      <div class="meta"><span class="tag">{esc(post["category"])}</span> &middot; {esc(format_date_de(post["date"]))}</div>
+      <h2><a href="{esc(post["slug"])}.html">{esc(post["title"])}</a></h2>
+      <p>{esc(post["summary"])}</p>
+      <a class="post-card-more" href="{esc(post["slug"])}.html">Beitrag öffnen &rarr;</a>
+    </div>
+  </article>""")
+
+    content = f"""<div class="page-intro">
+  <p class="eyebrow">Übersicht</p>
+  <h1>Projekte &amp; Blog</h1>
+  <p class="lead">Texte, Publikationen, Studienprojekte und Notizen. Alle Einträge werden als lokale Markdown-Dateien unter <code>content/posts/</code> gepflegt.</p>
+</div>
+
+<div class="filter-bar" role="group" aria-label="Nach Kategorie filtern">
+  {" ".join(filter_buttons)}
+</div>
+
+<div class="post-list">
+{chr(10).join(rows_html)}
+</div>"""
+
+    filter_js = """(function () {
+  var buttons = document.querySelectorAll('.filter-btn');
+  var rows = document.querySelectorAll('.post-row');
+  if (!buttons.length) return;
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var target = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      rows.forEach(function (row) {
+        var cat = row.getAttribute('data-category');
+        row.hidden = (target !== 'alle' && cat !== target);
+      });
+    });
+  });
+})();"""
+
+    return render_layout(
+        title="Projekte & Blog",
+        description="Übersicht über Projekte, Publikationen und Notizen von Benedikt Meier.",
+        active_nav="projekte",
+        root_prefix="../",
+        profile=profile,
+        content_html=content,
+        extra_script=filter_js,
+    )
+
+
+def build_post_detail_page(
+    profile: Dict[str, Any],
+    post: Dict[str, Any],
+    ig_items_for_post: List[Dict[str, Any]],
+) -> str:
+    root_prefix = "../"
+    cover_html = ""
+    if post["cover_image"]:
+        cover_html = render_figure(
+            f"{root_prefix}{post['cover_image']}",
+            post["cover_alt"],
+            post["cover_aspect"],
+            post["cover_caption"],
+            css_class="media-figure article-figure",
+        )
+
+    body_html = render_markdown(post["body_md"], root_prefix=root_prefix)
+
+    ext_html = ""
+    if post["external_url"]:
+        ext_html = (
+            f'<p style="margin-top: 1.5rem;">'
+            f'<a class="btn" href="{esc(post["external_url"])}" rel="noopener noreferrer">'
+            f'{esc(post["external_label"])} &rarr;</a></p>'
+        )
+
+    ig_global_enabled = bool(profile.get("instagram", {}).get("enabled", False))
+    ig_post_enabled = bool(post.get("instagram_embed_enabled", False))
+
+    if ig_global_enabled and (ig_post_enabled or ig_items_for_post):
+        links = []
+        if post.get("instagram_post_url"):
+            links.append(
+                f'<p><a href="{esc(post["instagram_post_url"])}" rel="noopener noreferrer">'
+                f'Verknüpften Beitrag auf Instagram öffnen &rarr;</a></p>'
+            )
+        for item in ig_items_for_post:
+            perm = item.get("permalink", "")
+            cap = item.get("caption", "")
+            if perm:
+                links.append(
+                    f'<p>{esc(cap)} <a href="{esc(perm)}" rel="noopener noreferrer">Auf Instagram ansehen &rarr;</a></p>'
+                )
+        ig_slot_html = f"""<aside class="instagram-slot" aria-label="Instagram-Verknüpfung">
+  <div class="instagram-slot-head">
+    <h3>Instagram-Verknüpfung</h3>
+    <span class="tag tag-accent">Aktiv</span>
+  </div>
+  {"".join(links)}
+  <p class="meta">Kein automatischer Embed-Script-Aufruf ohne Einwilligung (Zwei-Klick-Prinzip).</p>
+</aside>"""
+    else:
+        ig_slot_html = f"""<aside class="instagram-slot" aria-label="Vorbereiteter Instagram-Slot">
+  <div class="instagram-slot-head">
+    <h3>Instagram-Anbindung (vorbereiteter Slot)</h3>
+    <span class="tag">Deaktiviert</span>
+  </div>
+  <p>{esc(profile.get("instagram", {}).get("privacy_note", "Derzeit deaktiviert."))}</p>
+  <p class="meta">Metadaten-Felder vorbereitet: <code>instagram_embed_enabled</code>, <code>instagram_post_url</code>, <code>instagram_caption</code> sowie <code>content/instagram_import.json</code>.</p>
+</aside>"""
+
+    content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zu Projekte &amp; Blog</a></div>
+
+<article>
+  <header class="article-header">
+    <div class="article-meta">
+      <span class="tag">{esc(post["category"])}</span>
+      <span class="meta">{esc(format_date_de(post["date"]))}</span>
+    </div>
+    <h1>{esc(post["title"])}</h1>
+    <p class="lead">{esc(post["summary"])}</p>
+  </header>
+
+  {cover_html}
+
+  <div class="article-body">
+{body_html}
+{ext_html}
+  </div>
+
+  {ig_slot_html}
+</article>"""
+
+    return render_layout(
+        title=post["title"],
+        description=post["summary"],
+        active_nav="projekte",
+        root_prefix=root_prefix,
+        profile=profile,
+        content_html=content,
+    )
+
+
+def load_engagements(cv: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str, Dict[str, Any]]]:
+    by_slug: Dict[str, Dict[str, Any]] = {}
+    if ENGAGEMENTS_DIR.exists():
+        for path in sorted(ENGAGEMENTS_DIR.glob("*.md")):
+            meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+            slug = str(meta.get("slug") or path.stem).strip()
+            by_slug[slug] = {
+                "slug": slug,
+                "title": str(meta.get("title") or slug),
+                "period": str(meta.get("period") or ""),
+                "role": str(meta.get("role") or ""),
+                "logo": str(meta.get("logo") or ""),
+                "website_url": str(meta.get("website_url") or ""),
+                "website_label": str(meta.get("website_label") or "Offizielle Website"),
+                "summary": str(meta.get("summary") or ""),
+                "body_md": body,
+                "source_file": path.name,
+            }
+
+    ordered: List[Dict[str, Any]] = []
+    seen = set()
+    for entry in cv.get("ausseruniversitaeres", []):
+        ds = str(entry.get("detail_slug") or "").strip()
+        if ds and ds in by_slug and ds not in seen:
+            ordered.append(by_slug[ds])
+            seen.add(ds)
+    for slug in sorted(by_slug.keys()):
+        if slug not in seen:
+            ordered.append(by_slug[slug])
+            seen.add(slug)
+    return ordered, by_slug
+
+
+def render_cv_entries(entries: List[Dict[str, Any]], engagement_slugs: set[str] | None = None) -> str:
+    engagement_slugs = engagement_slugs or set()
+    blocks = []
+    for entry in entries:
+        details_html = ""
+        if entry.get("details"):
+            items = "".join(f"<li>{esc(d)}</li>" for d in entry["details"])
+            details_html = f'\n    <ul class="cv-details">{items}</ul>'
+        inst_html = f'\n    <div class="cv-inst">{esc(entry["institution"])}</div>' if entry.get("institution") else ""
+
+        action_links: List[str] = []
+        detail_slug = str(entry.get("detail_slug") or "").strip()
+        if detail_slug and detail_slug in engagement_slugs:
+            action_links.append(f'<a href="engagements/{esc(detail_slug)}.html">Ausführliche Beschreibung &rarr;</a>')
+        website_url = str(entry.get("website_url") or "").strip()
+        if website_url:
+            website_label = str(entry.get("website_label") or "Offizielle Website")
+            action_links.append(f'<a href="{esc(website_url)}" rel="noopener noreferrer">{esc(website_label)} &nearr;</a>')
+        links_html = f'\n    <div class="cv-entry-links">{" ".join(action_links)}</div>' if action_links else ""
+
+        logo_src = entry.get("logo") or ""
+        if not logo_src:
+            logo_src = ensure_auto_logo(
+                f"cv-{entry['titel'][:18]}",
+                entry.get("institution") or entry["titel"],
+                "#1F3A52",
+            )
+        logo_alt = f"Logo {entry.get('institution') or entry['titel']}"
+        blocks.append(f"""<div class="cv-entry">
+  <div class="cv-period">{esc(entry["zeitraum"])}</div>
+  <div class="cv-logo-cell">
+    <img class="institution-logo" src="{esc(logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" loading="lazy">
+  </div>
+  <div>
+    <div class="cv-role">{esc(entry["titel"])}</div>{inst_html}{details_html}{links_html}
+  </div>
+</div>""")
+    return "\n".join(blocks)
+
+
+def build_engagement_detail_page(
+    profile: Dict[str, Any],
+    engagement: Dict[str, Any],
+    all_engagements: List[Dict[str, Any]],
+) -> str:
+    root_prefix = "../"
+    logo_html = ""
+    if engagement.get("logo"):
+        logo_html = (
+            f'<img class="engagement-logo" src="{esc(root_prefix + engagement["logo"])}" '
+            f'alt="Logo {esc(engagement["title"])}" loading="lazy">'
+        )
+
+    eyebrow = f"Engagement · {engagement['period']}" if engagement.get("period") else "Engagement"
+    role_html = f'<p class="engagement-role">{esc(engagement["role"])}</p>' if engagement.get("role") else ""
+    summary_html = f'<p class="lead">{esc(engagement["summary"])}</p>' if engagement.get("summary") else ""
+
+    ext_html = ""
+    if engagement.get("website_url"):
+        ext_html = (
+            f'<div class="engagement-actions">'
+            f'<a class="btn" href="{esc(engagement["website_url"])}" rel="noopener noreferrer">'
+            f'{esc(engagement["website_label"])} &nearr;</a></div>'
+        )
+
+    body_html = render_markdown(engagement["body_md"], root_prefix=root_prefix)
+
+    other_items = []
+    for item in all_engagements:
+        if item["slug"] == engagement["slug"]:
+            continue
+        p_txt = f' <span class="meta">({esc(item["period"])})</span>' if item.get("period") else ""
+        other_items.append(f'<li><a href="{esc(item["slug"])}.html">{esc(item["title"])}</a>{p_txt}</li>')
+    more_html = ""
+    if other_items:
+        more_html = f"""<section class="section" aria-labelledby="weitere-engagements">
+  <div class="section-header">
+    <h2 id="weitere-engagements">Weitere Engagements</h2>
+    <a class="section-link" href="../cv.html#cv-ausseruni">Alle im Lebenslauf &rarr;</a>
+  </div>
+  <ul class="engagement-more-list">
+    {"".join(other_items)}
+  </ul>
+</section>"""
+
+    content = f"""<div class="breadcrumb"><a href="../cv.html#cv-ausseruni">&larr; Zurück zum Lebenslauf (Außeruniversitäres)</a></div>
+
+<article>
+  <header class="article-header engagement-header">
+    <div class="engagement-head-row">
+      {logo_html}
+      <div>
+        <p class="eyebrow" style="margin-bottom: 0.35rem;">{esc(eyebrow)}</p>
+        <h1 style="margin-bottom: 0.35rem;">{esc(engagement["title"])}</h1>
+        {role_html}
+      </div>
+    </div>
+    {summary_html}
+    {ext_html}
+  </header>
+
+  <div class="article-body">
+{body_html}
+  </div>
+</article>
+
+{more_html}"""
+
+    return render_layout(
+        title=engagement["title"],
+        description=engagement.get("summary") or f"Engagement: {engagement['title']}",
+        active_nav="cv",
+        root_prefix=root_prefix,
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_cv_page(
+    profile: Dict[str, Any],
+    cv: Dict[str, Any],
+    engagement_slugs: set[str] | None = None,
+) -> str:
+    pdf_cfg = profile.get("cv_pdf", {})
+    pdf_rel_path = pdf_cfg.get("path", "assets/docs/cv-benedikt-meier.pdf")
+    pdf_exists = (BASE_DIR / pdf_rel_path).exists()
+
+    if pdf_exists:
+        pdf_action_html = f'<a class="btn btn-primary" href="{esc(pdf_rel_path)}" download>{esc(pdf_cfg.get("label", "PDF herunterladen"))}</a>'
+        pdf_note_html = f'<div class="cv-pdf-note">{esc(pdf_cfg.get("note", ""))}</div>' if pdf_cfg.get("note") else ""
+    else:
+        pdf_action_html = '<span class="btn btn-muted" aria-disabled="true">PDF noch nicht hinterlegt</span>'
+        pdf_note_html = f'<div class="cv-pdf-note">Lege deine PDF unter <code>website/{esc(pdf_rel_path)}</code> ab.</div>'
+
+    qual = cv.get("qualifikationen", {})
+    sprachen_text = " · ".join(f'{s["sprache"]} ({s["niveau"]})' for s in qual.get("sprachen", []))
+
+    pub_items = []
+    for pub in qual.get("publikationen", []):
+        if pub.get("url"):
+            pub_items.append(
+                f'<li>{esc(pub["zitat"])} — <a href="{esc(pub["url"])}" rel="noopener noreferrer">{esc(pub["url"])}</a></li>'
+            )
+        else:
+            pub_items.append(f'<li>{esc(pub["zitat"])}</li>')
+
+    stip_text = " · ".join(esc(s) for s in qual.get("stipendien_kurz", []))
+
+    content = f"""<div class="cv-header-bar">
+  <div>
+    <p class="eyebrow">Lebenslauf</p>
+    <h1 style="margin-bottom: 0.25rem;">{esc(cv["name"])}</h1>
+    <p class="meta" style="margin-bottom: 0;">Student der Rechtswissenschaften &middot; Stand: {esc(cv.get("stand", ""))}</p>
+  </div>
+  <div class="cv-actions">
+    {pdf_action_html}
+    <button type="button" class="btn" onclick="window.print()">Seite drucken</button>
+  </div>
+</div>
+
+{pdf_note_html}
+
+<section class="cv-section" aria-labelledby="cv-ausbildung">
+  <h2 class="cv-section-title" id="cv-ausbildung">Ausbildung</h2>
+  {render_cv_entries(cv.get("ausbildung", []))}
+</section>
+
+<section class="cv-section" aria-labelledby="cv-beruf">
+  <h2 class="cv-section-title" id="cv-beruf">Berufserfahrung</h2>
+  {render_cv_entries(cv.get("berufserfahrung", []))}
+</section>
+
+<section class="cv-section" aria-labelledby="cv-ausseruni">
+  <h2 class="cv-section-title" id="cv-ausseruni">Außeruniversitäres</h2>
+  {render_cv_entries(cv.get("ausseruniversitaeres", []), engagement_slugs=engagement_slugs)}
+</section>
+
+<section class="cv-section" aria-labelledby="cv-qual">
+  <h2 class="cv-section-title" id="cv-qual">Qualifikationen</h2>
+  <div class="cv-qual-grid">
+    <div class="cv-qual-label">Sprachen</div>
+    <div>{esc(sprachen_text)}</div>
+  </div>
+  <div class="cv-qual-grid">
+    <div class="cv-qual-label">Publikationen</div>
+    <ul class="cv-qual-list">
+      {"".join(pub_items)}
+    </ul>
+  </div>
+  <div class="cv-qual-grid">
+    <div class="cv-qual-label">Stipendien</div>
+    <div>{stip_text} &mdash; <a href="stipendien.html">Zum Stipendien-Kompass</a></div>
+  </div>"""
+    if qual.get("freizeitaktivitaeten"):
+        content += f"""
+  <div class="cv-qual-grid">
+    <div class="cv-qual-label">Freizeitaktivitäten</div>
+    <div>{esc(qual["freizeitaktivitaeten"])}</div>
+  </div>"""
+    content += f"""
+</section>
+
+<p class="cv-stand">Stand: {esc(cv.get("stand", ""))}</p>"""
+
+    return render_layout(
+        title="Lebenslauf (CV)",
+        description=f"Lebenslauf von {cv['name']} (Stand: {cv.get('stand', '')}).",
+        active_nav="cv",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> str:
+    entries = stip.get("eintraege", [])
+    eigen_count = sum(1 for e in entries if e.get("kategorie") == "eigen")
+    moeglich_count = sum(1 for e in entries if e.get("kategorie") == "moeglich")
+
+    cards = []
+    for entry in entries:
+        kat = entry.get("kategorie", "moeglich")
+        is_eigen = kat == "eigen"
+        card_cls = "scholarship-card scholarship-card--eigen" if is_eigen else "scholarship-card scholarship-card--moeglich"
+        badge_cls = "tag tag-eigen" if is_eigen else "tag tag-moeglich"
+        badge_label = "Eigene Förderung" if is_eigen else "Weitere Möglichkeit"
+        accent_hex = "#1B4D89" if is_eigen else "#A62639"
+
+        logo_src = entry.get("logo") or ensure_auto_logo(
+            entry["id"],
+            entry.get("vergabestelle") or entry.get("name", ""),
+            accent_hex,
+        )
+        top_meta = entry.get("zeitraum", "") if is_eigen else ""
+        top_meta_html = f'\n      <span class="meta">{esc(top_meta)}</span>' if top_meta else ""
+
+        dl_rows: List[str] = []
+        if entry.get("art_umfang"):
+            dl_rows.append(f"<dt>Förderung</dt><dd>{esc(entry['art_umfang'])}</dd>")
+        if entry.get("zielgruppe"):
+            dl_rows.append(f"<dt>Zielgruppe</dt><dd>{esc(entry['zielgruppe'])}</dd>")
+        if entry.get("bewerbungsfrist"):
+            dl_rows.append(f"<dt>Frist</dt><dd>{esc(entry['bewerbungsfrist'])}</dd>")
+        if is_eigen and entry.get("eigener_beitrag"):
+            dl_rows.append(f"<dt>Kontext</dt><dd>{esc(entry['eigener_beitrag'])}</dd>")
+        if entry.get("hinweis"):
+            dl_rows.append(f"<dt>Hinweis</dt><dd>{esc(entry['hinweis'])}</dd>")
+
+        info_url = entry.get("info_url", "")
+        info_label = entry.get("info_label", "Weiterführende Infos")
+        foot_left = esc(entry.get("beleg_hinweis", "Stand / Fristen online prüfen."))
+        if not is_eigen:
+            foot_left = "Offizielle Ausschreibung prüfen"
+
+        link_html = (
+            f'<a class="scholarship-info-link" href="{esc(info_url)}" rel="noopener noreferrer">{esc(info_label)} &rarr;</a>'
+            if info_url
+            else ""
+        )
+
+        search_blob = " ".join(
+            str(entry.get(k, "")) for k in ("name", "vergabestelle", "art_umfang", "zielgruppe", "bewerbungsfrist", "hinweis", "eigener_beitrag")
+        ).lower()
+
+        cards.append(f"""  <article class="{card_cls}" data-kategorie="{esc(kat)}" data-search="{esc(search_blob)}">
+    <div class="scholarship-top">
+      <span class="{badge_cls}">{esc(badge_label)}</span>{top_meta_html}
+    </div>
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="{esc(logo_src)}" alt="Logo {esc(entry.get('vergabestelle', ''))}" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>{esc(entry.get("name", ""))}</h2>
+        <div class="scholarship-inst">{esc(entry.get("vergabestelle", ""))}</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      {"".join(dl_rows)}
+    </dl>
+    <div class="scholarship-foot">
+      <span>{foot_left}</span>
+      {link_html}
+    </div>
+  </article>""")
+
+    notice_html = f'\n<div class="notice-box">\n  {esc(stip["hinweis"])}\n</div>\n' if stip.get("hinweis") else ""
+
+    content = f"""<div class="page-intro">
+  <p class="eyebrow">Stipendien-Kompass</p>
+  <h1>Stipendien &amp; Fördermöglichkeiten</h1>
+  <p class="lead">{esc(stip.get("einleitung", ""))}</p>
+</div>
+{notice_html}
+<div class="legend-bar" aria-label="Farblegende">
+  <span class="legend-item"><span class="legend-swatch legend-swatch--eigen" aria-hidden="true"></span> Eigene Förderung / eigene Station ({eigen_count})</span>
+  <span class="legend-item"><span class="legend-swatch legend-swatch--moeglich" aria-hidden="true"></span> Weitere Fördermöglichkeit zur Orientierung ({moeglich_count})</span>
+</div>
+
+<div class="scholarship-controls">
+  <div class="filter-bar" role="group" aria-label="Stipendien filtern">
+    <button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle ({len(entries)})</button>
+    <button type="button" class="filter-btn" data-filter="eigen" aria-pressed="false">Eigene Förderungen ({eigen_count})</button>
+    <button type="button" class="filter-btn" data-filter="moeglich" aria-pressed="false">Weitere Möglichkeiten ({moeglich_count})</button>
+  </div>
+  <input type="search" id="stip-search" class="search-input" placeholder="Suchen (z. B. Jura, USA, Ausland)..." aria-label="Stipendien durchsuchen">
+</div>
+
+<div class="scholarship-list">
+{chr(10).join(cards)}
+</div>"""
+
+    filter_js = """(function () {
+  var buttons = document.querySelectorAll('.filter-btn');
+  var cards = document.querySelectorAll('.scholarship-card');
+  var search = document.getElementById('stip-search');
+  var activeKat = 'alle';
+
+  function applyFilters() {
+    var query = (search ? search.value : '').trim().toLowerCase();
+    cards.forEach(function (card) {
+      var kat = card.getAttribute('data-kategorie');
+      var text = card.getAttribute('data-search') || '';
+      var matchKat = (activeKat === 'alle' || kat === activeKat);
+      var matchQuery = (!query || text.indexOf(query) !== -1);
+      card.hidden = !(matchKat && matchQuery);
+    });
+  }
+
+  buttons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      activeKat = btn.getAttribute('data-filter');
+      buttons.forEach(function (b) {
+        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
+      });
+      applyFilters();
+    });
+  });
+
+  if (search) {
+    search.addEventListener('input', applyFilters);
+  }
+})();"""
+
+    return render_layout(
+        title="Stipendien",
+        description="Stipendien-Kompass mit eigenen Stationen und weiteren Fördermöglichkeiten zur Orientierung für Studierende und Erstakademiker.",
+        active_nav="stipendien",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+        extra_script=filter_js,
+    )
+
+
+def build_impressum_page(profile: Dict[str, Any]) -> str:
+    legal = profile.get("legal", {})
+    owner = legal.get("owner_name") or profile["site_title"]
+    address = legal.get("address") or legal.get("address_placeholder", "")
+    city = legal.get("city") or legal.get("city_placeholder", "")
+    email = legal.get("email") or legal.get("email_placeholder", "")
+    phone = legal.get("phone") or ""
+
+    email_html = (
+        f'E-Mail: <a href="mailto:{esc(email)}">{esc(email)}</a>'
+        if "@" in email and not email.startswith("[")
+        else esc(email)
+    )
+    phone_html = f"<br>\n    Telefon: {esc(phone)}" if phone else ""
+
+    content = f"""<div class="page-intro">
+  <p class="eyebrow">Rechtliches</p>
+  <h1>Impressum</h1>
+  <p class="meta">Angaben gemäß § 5 DDG und § 18 Abs. 2 MStV.</p>
+</div>
+
+<div class="legal-body">
+  <h2>Angaben gemäß § 5 DDG</h2>
+  <p>
+    {esc(owner)}<br>
+    {esc(address)}<br>
+    {esc(city)}
+  </p>
+
+  <h2>Kontakt</h2>
+  <p>
+    {email_html}{phone_html}
+  </p>
+
+  <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+  <p>
+    {esc(owner)}<br>
+    Anschrift wie oben.
+  </p>
+
+  <h2>Hinweis zu externen Links</h2>
+  <p>Diese Website enthält Verweise auf externe Websites Dritter, auf deren Inhalte kein Einfluss besteht. Für die Inhalte verlinkter Seiten ist stets die jeweilige Anbieterin bzw. der jeweilige Anbieter verantwortlich.</p>
+</div>"""
+
+    return render_layout(
+        title="Impressum",
+        description="Impressum und Pflichtangaben.",
+        active_nav="",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_datenschutz_page(profile: Dict[str, Any]) -> str:
+    legal = profile.get("legal", {})
+    owner = legal.get("owner_name") or profile["site_title"]
+    address = legal.get("address") or legal.get("address_placeholder", "")
+    city = legal.get("city") or legal.get("city_placeholder", "")
+    email = legal.get("email") or legal.get("email_placeholder", "")
+    hosting = legal.get("hosting_provider") or legal.get("hosting_provider_placeholder", "GitHub Pages")
+
+    email_html = (
+        f'<a href="mailto:{esc(email)}">{esc(email)}</a>'
+        if "@" in email and not email.startswith("[")
+        else esc(email)
+    )
+
+    content = f"""<div class="page-intro">
+  <p class="eyebrow">Rechtliches</p>
+  <h1>Datenschutzerklärung</h1>
+  <p class="meta">Informationen zur Datenverarbeitung gemäß Art. 13 DSGVO.</p>
+</div>
+
+<div class="legal-body">
+  <h2>1. Verantwortliche Stelle</h2>
+  <p>
+    {esc(owner)}<br>
+    {esc(address)}<br>
+    {esc(city)}<br>
+    E-Mail: {email_html}
+  </p>
+
+  <h2>2. Hosting und Server-Logfiles</h2>
+  <p>Diese Website wird statisch ausgeliefert über {esc(hosting)}.</p>
+  <p>Beim Aufruf der Seiten können durch den Hosting-Anbieter technisch notwendige Verbindungs- und Server-Logdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Datei, übertragene Datenmenge, Browsertyp und Betriebssystem) verarbeitet werden, um die sichere und zuverlässige Bereitstellung der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+
+  <h2>3. Keine Analyse-Tracker, keine Cookies, keine externen Schrift-CDNs</h2>
+  <p>Diese Website setzt keine Werbe- oder Analyse-Cookies ein, nutzt lokale Systemschriften und lädt keine externen Skripte oder Logos von Drittanbietern.</p>
+
+  <h2>4. Kontaktaufnahme</h2>
+  <p>Bei einer Kontaktaufnahme per E-Mail werden die übermittelten Angaben ausschließlich zur Bearbeitung der Anfrage verwendet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).</p>
+
+  <h2>5. Optionale Instagram-Einbindung</h2>
+  <p>Eine Instagram-Integration ist derzeit deaktiviert. Es findet beim Seitenaufruf keine Datenübertragung an Meta/Instagram statt.</p>
+
+  <h2>6. Betroffenenrechte</h2>
+  <p>Es bestehen nach der DSGVO die Rechte auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</p>
+</div>"""
+
+    return render_layout(
+        title="Datenschutzerklärung",
+        description="Datenschutzerklärung dieser persönlichen Website.",
+        active_nav="",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def copy_assets() -> None:
+    target = SITE_DIR / "assets"
+    if target.exists():
+        shutil.rmtree(target)
+    shutil.copytree(ASSETS_DIR, target)
+
+
+def build_site() -> None:
+    profile = load_json(CONTENT_DIR / "profile.json")
+    cv = load_json(CONTENT_DIR / "cv.json")
+    stip = load_json(CONTENT_DIR / "stipendien.json")
+    posts = load_posts()
+    engagements, eng_by_slug = load_engagements(cv)
+    ig_items = load_instagram_items(profile)
+
+    if SITE_DIR.exists():
+        shutil.rmtree(SITE_DIR)
+    SITE_DIR.mkdir(parents=True, exist_ok=True)
+    (SITE_DIR / "projekte").mkdir(parents=True, exist_ok=True)
+    (SITE_DIR / "engagements").mkdir(parents=True, exist_ok=True)
+
+    copy_assets()
+
+    (SITE_DIR / "index.html").write_text(
+        build_index_page(profile, posts, len(stip.get("eintraege", []))),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "cv.html").write_text(
+        build_cv_page(profile, cv, engagement_slugs=set(eng_by_slug.keys())),
+        encoding="utf-8",
+    )
+    (SITE_DIR / "stipendien.html").write_text(build_scholarships_page(profile, stip), encoding="utf-8")
+    (SITE_DIR / "impressum.html").write_text(build_impressum_page(profile), encoding="utf-8")
+    (SITE_DIR / "datenschutz.html").write_text(build_datenschutz_page(profile), encoding="utf-8")
+    (SITE_DIR / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")
+    (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
+
+    (SITE_DIR / "projekte" / "index.html").write_text(
+        build_projects_index_page(profile, posts), encoding="utf-8"
+    )
+    for post in posts:
+        (SITE_DIR / "projekte" / f"{post['slug']}.html").write_text(
+            build_post_detail_page(profile, post, ig_items.get(post["slug"], [])),
+            encoding="utf-8",
+        )
+    for eng in engagements:
+        (SITE_DIR / "engagements" / f"{eng['slug']}.html").write_text(
+            build_engagement_detail_page(profile, eng, engagements),
+            encoding="utf-8",
+        )
+
+    print(f"Website erfolgreich erzeugt in: {SITE_DIR}")
+    print(f"Seiten: 5 Haupt-/Rechtsseiten + 1 Projektübersicht + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + robots.txt")
+
+
+if __name__ == "__main__":
+    build_site()

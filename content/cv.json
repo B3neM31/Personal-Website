@@ -1,0 +1,244 @@
+{
+  "name": "Benedikt Meier",
+  "stand": "21.12.2026",
+  "ausbildung": [
+    {
+      "zeitraum": "10 / 2026 –",
+      "titel": "Volkswirtschaftslehre (B.Sc., Zweitstudium)",
+      "institution": "Ruprecht-Karls-Universität Heidelberg",
+      "logo": "assets/images/logos/uni-heidelberg.svg",
+      "details": [
+        "Seit Wintersemester 2026/27",
+        "Aktuell 50 von 180 ECTS"
+      ]
+    },
+    {
+      "zeitraum": "06 / 2026",
+      "titel": "Sommerkurs",
+      "institution": "Akademie für Europäisches Recht am Europäischen Hochschulinstitut",
+      "logo": "assets/images/logos/eui.svg",
+      "details": [
+        "Diplom als erster Deutscher seit 2012",
+        "EU-Recht und sozialer Konflikt, insbesondere die Auswirkung des europäischen Rechts auf die Gesellschaft",
+        "unterstützt durch die Konrad-Adenauer-Stiftung"
+      ]
+    },
+    {
+      "zeitraum": "01 / 2026",
+      "titel": "Winterkurse",
+      "institution": "Haager Akademie des Völkerrechts",
+      "logo": "assets/images/logos/hague-academy.svg",
+      "details": [
+        "Internationales öffentliches Recht und Privatrecht",
+        "gefördert durch die Konrad-Adenauer-Stiftung"
+      ]
+    },
+    {
+      "zeitraum": "08 / 2025 – 06 / 2026",
+      "titel": "Auslandsjahr",
+      "institution": "Universitetet i Oslo",
+      "logo": "assets/images/logos/uio.png",
+      "details": [
+        "105 ECTS in Kursen des LL.M. in ICT-Recht sowie durch die CircleEU University Alliance an der UCLouvain",
+        "Studienarbeit betreut durch Prof. Mads Andenæs im Europäischen Gesellschaftsrecht (18 Punkte)",
+        "ERASMUS-Stipendium"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2024 – 04 / 2025",
+      "titel": "LiMUN Fellowship",
+      "institution": "be.boosted e.V.",
+      "logo": "assets/images/logos/be-boosted.png",
+      "details": [
+        "Persönlichkeitsentwicklung zur Übernahme von Verantwortung durch regelmäßige Workshops",
+        "Abschließende Veranstaltung zur praktischen Anwendung und Weitergabe an ein breites Publikum"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2022 – vrsl. 03 / 2028",
+      "titel": "1. Juristisches Staatsexamen",
+      "institution": "Ruprecht-Karls-Universität Heidelberg",
+      "logo": "assets/images/logos/uni-heidelberg.svg",
+      "details": [
+        "Aktuell 12,48 Punkte",
+        "Schwerpunkt Unternehmensrecht",
+        "Zusatzausbildung im anglo-amerikanischen Recht",
+        "Interdisziplinäres Ergänzungsstudium (Marsilius-Studien) mit einem Abschlusskolloquium zur Sozialbindung von Unternehmen",
+        "Summer School \"Public Law and Technology\" in Thessaloniki"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2014 – 07 / 2022",
+      "titel": "Abitur",
+      "institution": "Peutinger Gymnasium Ellwangen",
+      "logo": "assets/images/logos/peutinger-gymnasium.png",
+      "details": [
+        "Leistungskurse: Mathe, Physik, Altgriechisch",
+        "EnBW Sozialpreis",
+        "Ferry-Porsche-Preis",
+        "MINT-EC Zertifikat mit Auszeichnung",
+        "Preis der Stiftung Humanismus Heute"
+      ]
+    }
+  ],
+  "berufserfahrung": [
+    {
+      "zeitraum": "07 / 2026 – 08 / 2026",
+      "titel": "Praktikum",
+      "institution": "Deutsche Bundesbank",
+      "logo": "assets/images/logos/bundesbank.svg",
+      "details": [
+        "Künstliche Intelligenz in Behörden, insbes. Grundrechtefolgenabschätzung und Impact-Assessment von internen LLMs und automatisierter Protokollierung",
+        "Rechtliche Behandlung des digitalen Euros"
+      ]
+    },
+    {
+      "zeitraum": "06 / 2026 –",
+      "titel": "Studentische Hilfskraft",
+      "institution": "Universität der Bundeswehr, Prof. Mario Martini",
+      "logo": "assets/images/logos/unibw.svg",
+      "details": [
+        "Lehrstuhl für Recht und Digitalisierung",
+        "Mitarbeit an Aufsätzen, u. a. zum heimlichen Gebrauch von KI in Behörden und zu Immobilien-Token"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2024",
+      "titel": "Praktikum",
+      "institution": "Porsche Financial Services GmbH",
+      "logo": "assets/images/logos/porsche-fs.svg",
+      "details": [
+        "Bearbeitung von Zwangsvollstreckungsverfahren",
+        "Rechtliche Prüfung von Verträgen",
+        "Erstellung von Schulungsmaterialien im Kreditsicherungsrecht"
+      ]
+    },
+    {
+      "zeitraum": "07 / 2024 –",
+      "titel": "Studentische Hilfskraft",
+      "institution": "Ruprecht-Karls-Universität Heidelberg, Prof. Dr. Stefan J. Geibel",
+      "logo": "assets/images/logos/uni-heidelberg.svg",
+      "details": [
+        "Recherche zur Gesellschaft mit gebundenem Vermögen",
+        "Mitarbeit bei Forschungsprojekten des Lehrstuhls sowie im Rahmen von Veranstaltungen"
+      ]
+    },
+    {
+      "zeitraum": "05 / 2024 – 04 / 2026",
+      "titel": "Studentische Hilfskraft",
+      "institution": "MPI für ausländisches öffentliches Recht und Völkerrecht",
+      "logo": "assets/images/logos/mpi-voelkerrecht.png",
+      "details": [
+        "Redaktion der ZaöRV, insbesondere Überarbeitung von Artikeln und Vorbereitung des Peer Reviews",
+        "Recherche zur Geschichte der ZaöRV und des Nationalsozialismus in der Literatur"
+      ]
+    },
+    {
+      "zeitraum": "02 / 2024 – 03 / 2024",
+      "titel": "Praktikum",
+      "institution": "Freshfields",
+      "logo": "assets/images/logos/freshfields.svg",
+      "details": [
+        "Vorbereitung von EMTN Prospekten",
+        "Recherche im Kapitalmarktrecht (insbes. Listing Act)"
+      ]
+    }
+  ],
+  "ausseruniversitaeres": [
+    {
+      "zeitraum": "11 / 2026 –",
+      "titel": "Phi Delta Phi – Paul Kirchhof Inn Heidelberg e.V.",
+      "logo": "assets/images/logos/phi-delta-phi.png",
+      "detail_slug": "phi-delta-phi-heidelberg",
+      "website_url": "http://www.phideltaphi-heidelberg.de/",
+      "website_label": "Website von Phi Delta Phi Heidelberg",
+      "details": [
+        "Magister (seit 11/2026)"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2025 –",
+      "titel": "Studierendenforum im Tönissteiner Kreis e.V.",
+      "logo": "assets/images/logos/toenissteiner.png",
+      "detail_slug": "toenissteiner-kreis",
+      "website_url": "https://toenissteiner-studierendenforum.de/",
+      "website_label": "Website des Studierendenforums",
+      "details": [
+        "Reform und Entwicklung des \"Schülerkolleg International\""
+      ]
+    },
+    {
+      "zeitraum": "09 / 2024 –",
+      "titel": "be.boosted e.V.",
+      "logo": "assets/images/logos/be-boosted.png",
+      "detail_slug": "be-boosted",
+      "website_url": "https://www.be-boosted.org/",
+      "website_label": "Website von be.boosted",
+      "details": [
+        "Fundraising und Regionalverantwortlicher für den Großraum Frankfurt am Main"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2023 – 09 / 2026",
+      "titel": "Young European Ambassador",
+      "logo": "assets/images/logos/yea.png",
+      "detail_slug": "young-european-ambassadors",
+      "website_url": "https://euneighbourseast.eu/young-european-ambassadors/",
+      "website_label": "Website der Young European Ambassadors",
+      "details": [
+        "Veranstaltungen zu den östlichen Nachbarn",
+        "Entsendung zum European Forum of Young Leaders"
+      ]
+    },
+    {
+      "zeitraum": "04 / 2023 –",
+      "titel": "Global Shapers Heidelberg",
+      "logo": "assets/images/logos/global-shapers.png",
+      "detail_slug": "global-shapers-heidelberg",
+      "website_url": "https://www.globalshapersheidelberg.com/",
+      "website_label": "Website von Global Shapers Heidelberg",
+      "details": [
+        "Vorstandsmitglied",
+        "Curator (26/27), Impact Officer (24/25)",
+        "Projektmanagement",
+        "Vorstandsressort: Organisatorisches und Recht",
+        "Informationsveranstaltungen für benachteiligte Studenten",
+        "Verbindung mit Universität und anderen zentralen Stakeholdern in der Metropolregion Rhein-Neckar"
+      ]
+    }
+  ],
+  "qualifikationen": {
+    "sprachen": [
+      { "sprache": "Deutsch", "niveau": "Muttersprache" },
+      { "sprache": "Englisch", "niveau": "C1" },
+      { "sprache": "Norwegisch", "niveau": "B2" },
+      { "sprache": "Italienisch", "niveau": "B2" },
+      { "sprache": "Französisch", "niveau": "B1" }
+    ],
+    "publikationen": [
+      {
+        "zitat": "Benedikt Meier, Consumer Arbitration in the United States and Germany: Protecting Consumers or Corporations?, TLJ 2025, 131-134",
+        "url": ""
+      },
+      {
+        "zitat": "Stefan Geibel, Erik Urban und Benedikt Meier, Drum prüfe, wer sich testamentarisch bindet, StudZR 2025, 37-50",
+        "url": ""
+      },
+      {
+        "zitat": "Benedikt Meier, Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in Corporate Law, SSRN",
+        "url": "https://ssrn.com/abstract=6726120"
+      },
+      {
+        "zitat": "Benedikt Meier, Bericht zur Tagung der Forschungsstelle für notarielle Rechtsgestaltung an der Ruprecht-Karls-Universität Heidelberg, ZStV 2026, 227-228",
+        "url": ""
+      }
+    ],
+    "stipendien_kurz": [
+      "European Academic Foundation (08/2025–)",
+      "Konrad-Adenauer-Stiftung (06/2023–)",
+      "Stiftung der deutschen Wirtschaft (09/2022–06/2023)",
+      "Ferry-Porsche-Stiftung (09/2022–09/2023)"
+    ],
+    "freizeitaktivitaeten": "Schlagwerk und Posaune in Orchestern (u. a. Bläserphilharmonie Ostalb, Musikverein Stödtlen, Städtisches Orchester Ellwangen); Lesen verschiedener Genres; Training für Hyrox"
+  }
+}

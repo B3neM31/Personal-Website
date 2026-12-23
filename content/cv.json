@@ -236,14 +236,13 @@
   "stipendien": [
     {
       "zeitraum": "06 / 2026",
-      "titel": "Blankenburg-Stipendium",
+      "titel": "Blankenburg-Stipendium (EUI Florenz)",
       "institution": "Studierendenforum im Tönissteiner Kreis e.V.",
       "logo": "assets/images/logos/toenissteiner.png",
       "website_url": "https://www.toenissteiner-kreis.de/",
       "website_label": "Zum Tönissteiner Kreis",
-      "details": [
-        "Kurzzeit-Auslandsförderung über das Studierendenforum im Tönissteiner Kreis e.V. (u. a. Sommerkurs am Europäischen Hochschulinstitut in Florenz)"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "08 / 2025 –",
@@ -252,64 +251,58 @@
       "logo": "assets/images/logos/eaf.png",
       "website_url": "https://eaf.eu/",
       "website_label": "Zur European Academic Foundation",
-      "details": [
-        "Ideelle und akademische Förderung"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "08 / 2025 – 05 / 2026",
-      "titel": "ERASMUS+",
-      "institution": "Europäische Union (ERASMUS+)",
+      "titel": "ERASMUS+ (Oslo)",
+      "institution": "Europäische Union",
       "logo": "assets/images/logos/eu-erasmus.svg",
       "website_url": "https://erasmus-plus.ec.europa.eu/de",
       "website_label": "Infos zu ERASMUS+",
-      "details": [
-        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "2025 / 2026",
-      "titel": "Auslandsförderung",
+      "titel": "Auslandsförderung (Oslo)",
       "institution": "Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung",
       "logo": "assets/images/logos/schmittmann-wahlen.png",
       "website_url": "https://www.schmittmann-wahlen-stiftung.de/",
       "website_label": "Zur Schmittmann-Wahlen-Stiftung",
-      "details": [
-        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "2025 / 2026",
-      "titel": "Auslandsförderung",
+      "titel": "Auslandsförderung (Oslo)",
       "institution": "Kallan PartG",
       "logo": "assets/images/logos/kallan-partg.svg",
       "website_url": "https://www.kallan-legal.de/",
       "website_label": "Zu Kallan Legal",
-      "details": [
-        "Auslandsförderung für die nordischen Länder (Universitetet i Oslo)"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "2025 / 2026",
-      "titel": "Auslandsstipendium",
+      "titel": "Auslandsstipendium (Oslo)",
       "institution": "Adam-Haker-Stiftung",
       "logo": "assets/images/logos/dsz.svg",
       "website_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/adam-haker-stiftung",
       "website_label": "Zur Adam-Haker-Stiftung",
-      "details": [
-        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "2024 / 2025",
-      "titel": "Stipendium",
+      "titel": "Projektstipendium",
       "institution": "Studienstiftung ius vivum",
       "logo": "",
       "website_url": "http://studienstiftung-iusvivum.de/",
       "website_label": "Zur Studienstiftung ius vivum",
-      "details": [
-        "Projektförderung für wissenschaftliche Arbeit mit Bezug zum bürgerlichen Recht"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "2024",
@@ -318,9 +311,8 @@
       "logo": "assets/images/logos/linklaters.svg",
       "website_url": "https://careers.linklaters.com/de-de/early-careers/stipendienprogramm",
       "website_label": "Zum Linklaters-Stipendienprogramm",
-      "details": [
-        "Förderung im Rahmen des Kriteriums Social Factor"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "06 / 2023 –",
@@ -341,9 +333,8 @@
       "logo": "assets/images/logos/ferry-porsche.png",
       "website_url": "https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024",
       "website_label": "Zur Ferry-Porsche-Stiftung",
-      "details": [
-        "Anschlussförderung nach Auszeichnung mit dem Ferry-Porsche-Preis beim Abitur (Peutinger Gymnasium Ellwangen)"
-      ]
+      "compact": true,
+      "details": []
     },
     {
       "zeitraum": "09 / 2022 – 06 / 2023",
@@ -352,9 +343,8 @@
       "logo": "assets/images/logos/sdw.svg",
       "website_url": "https://www.sdw.org/",
       "website_label": "Zur Stiftung der deutschen Wirtschaft",
-      "details": [
-        "Studien- und ideelle Förderung in der Anfangsphase des Studiums vor dem Wechsel zur Konrad-Adenauer-Stiftung"
-      ]
+      "compact": true,
+      "details": []
     }
   ],
   "qualifikationen": {

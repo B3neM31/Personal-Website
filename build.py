@@ -494,7 +494,13 @@ Allow: /
 """
 
 
-def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_count: int) -> str:
+def build_index_page(
+    profile: Dict[str, Any],
+    posts: List[Dict[str, Any]],
+    stip_count: int,
+    total_blog_count: int | None = None,
+) -> str:
+    all_count = len(posts) if total_blog_count is None else total_blog_count
     portrait = profile["portrait"]
     portrait_html = render_figure(
         portrait["src"],
@@ -558,7 +564,7 @@ def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_
 <section class="section" aria-labelledby="auswahl-heading">
   <div class="section-header">
     <h2 id="auswahl-heading">Ausgewählte Projekte &amp; Beiträge</h2>
-    <a class="section-link" href="projekte/index.html">Alle Einträge ({len(posts)}) &rarr;</a>
+    <a class="section-link" href="projekte/index.html">Alle Einträge ({all_count}) &rarr;</a>
   </div>
   <div class="post-grid">
 {chr(10).join(cards_html)}
@@ -595,38 +601,188 @@ def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_
     )
 
 
-def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]]) -> str:
-    categories: List[str] = []
-    for post in posts:
-        if post["category"] not in categories:
-            categories.append(post["category"])
+def strip_markdown_for_search(md_body: str) -> str:
+    text = re.sub(r"!\[[^\]]*\]\([^)]+\)", " ", md_body or "")
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"[#*_`>]", " ", text)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
 
-    filter_buttons = ['<button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle</button>']
+
+def build_blog_entries(
+    posts: List[Dict[str, Any]],
+    books: List[Dict[str, Any]],
+    guides: List[Dict[str, Any]],
+) -> List[Dict[str, Any]]:
+    entries: List[Dict[str, Any]] = []
+
+    for post in posts:
+        date_display = format_post_date(post)
+        search_text = " ".join(
+            [
+                post["title"],
+                post["category"],
+                date_display,
+                post["summary"],
+                strip_markdown_for_search(post["body_md"]),
+            ]
+        ).lower()
+        entries.append(
+            {
+                "category": post["category"],
+                "href": f"{post['slug']}.html",
+                "link_label": "Beitrag öffnen",
+                "date": post["date"],
+                "date_display": date_display,
+                "title": post["title"],
+                "submeta": "",
+                "summary": post["summary"],
+                "badges": [],
+                "is_planned": False,
+                "cover_image": post["cover_image"],
+                "cover_alt": post["cover_alt"],
+                "cover_fit": post["cover_fit"],
+                "cover_position": post["cover_position"],
+                "search_text": search_text,
+            }
+        )
+
+    for book in books:
+        status_label = "Aktuell in Lektüre" if book["status"] == "aktuell" else "Gelesen"
+        badges = [status_label]
+        if book["placeholder"]:
+            badges.append("Beitrag in Vorbereitung")
+        submeta = " · ".join(p for p in [book["author"], book["subtitle"], book["genre"]] if p)
+        search_text = " ".join(
+            [
+                book["title"],
+                book["subtitle"],
+                book["author"],
+                book["publisher"],
+                book["year"],
+                book["genre"],
+                "Buch",
+                " ".join(badges),
+                book["summary"],
+                strip_markdown_for_search(book["body_md"]),
+            ]
+        ).lower()
+        entries.append(
+            {
+                "category": "Buch",
+                "href": f"../buecher/{book['slug']}.html",
+                "link_label": "Buchseite öffnen",
+                "date": book["date"],
+                "date_display": format_date_de(book["date"]),
+                "title": book["title"],
+                "submeta": submeta,
+                "summary": book["summary"],
+                "badges": badges,
+                "is_planned": False,
+                "cover_image": book["cover_image"],
+                "cover_alt": book["cover_alt"] or book["title"],
+                "cover_fit": "contain",
+                "cover_position": "center",
+                "search_text": search_text,
+            }
+        )
+
+    for guide in guides:
+        is_planned = guide["status"] == "geplant"
+        badges = [guide["tag"]]
+        if is_planned:
+            badges.append("Coming soon")
+        search_text = " ".join(
+            [
+                guide["title"],
+                guide["tag"],
+                "Ratgeber & Infos",
+                " ".join(badges),
+                guide["summary"],
+                strip_markdown_for_search(guide["body_md"]),
+            ]
+        ).lower()
+        entries.append(
+            {
+                "category": "Ratgeber & Infos",
+                "href": f"../stipendien-ratgeber/{guide['slug']}.html",
+                "link_label": "Vorschau ansehen" if is_planned else "Beitrag lesen",
+                "date": guide["date"],
+                "date_display": "Coming soon" if is_planned else format_date_de(guide["date"]),
+                "title": guide["title"],
+                "submeta": "",
+                "summary": guide["summary"],
+                "badges": badges,
+                "is_planned": is_planned,
+                "cover_image": "",
+                "cover_alt": "",
+                "cover_fit": "cover",
+                "cover_position": "center",
+                "search_text": search_text,
+            }
+        )
+
+    entries.sort(key=lambda e: e["title"].lower())
+    entries.sort(key=lambda e: e["date"], reverse=True)
+    entries.sort(key=lambda e: e["is_planned"])
+    return entries
+
+
+def build_projects_index_page(profile: Dict[str, Any], entries: List[Dict[str, Any]]) -> str:
+    preferred_order = ["Projekt", "Veranstaltung", "Publikation", "Buch", "Ratgeber & Infos"]
+    cat_counts: Dict[str, int] = {}
+    for entry in entries:
+        cat = entry["category"]
+        cat_counts[cat] = cat_counts.get(cat, 0) + 1
+
+    categories = [c for c in preferred_order if c in cat_counts]
+    for c in cat_counts:
+        if c not in categories:
+            categories.append(c)
+
+    filter_buttons = [
+        f'<button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle ({len(entries)})</button>'
+    ]
     for cat in categories:
         filter_buttons.append(
-            f'<button type="button" class="filter-btn" data-filter="{esc(cat)}" aria-pressed="false">{esc(cat)}</button>'
+            f'<button type="button" class="filter-btn" data-filter="{esc(cat)}" aria-pressed="false">'
+            f'{esc(cat)} ({cat_counts[cat]})</button>'
         )
 
     rows_html = []
-    for post in posts:
+    for entry in entries:
         img_block = ""
-        if post["cover_image"]:
+        row_cls = "post-row"
+        if entry["cover_image"]:
             img_block = render_figure(
-                f"../{post['cover_image']}",
-                post["cover_alt"],
+                f"../{entry['cover_image']}",
+                entry["cover_alt"],
                 "16 / 10",
                 "",
                 css_class="media-figure",
-                fit=post["cover_fit"],
-                position=post["cover_position"],
+                fit=entry["cover_fit"],
+                position=entry["cover_position"],
             )
-        rows_html.append(f"""  <article class="post-row" data-category="{esc(post["category"])}">
+        else:
+            row_cls = "post-row post-row--no-media"
+
+        badge_parts = [f'<span class="tag">{esc(entry["category"])}</span>']
+        for badge in entry["badges"]:
+            if badge in ("Coming soon", "Beitrag in Vorbereitung"):
+                badge_parts.append(f'<span class="timeline-placeholder-tag">{esc(badge)}</span>')
+            else:
+                badge_parts.append(f'<span class="tag">{esc(badge)}</span>')
+
+        date_sep = f' &middot; {esc(entry["date_display"])}' if entry["date_display"] else ""
+        submeta_html = f'\n      <div class="post-row-submeta">{esc(entry["submeta"])}</div>' if entry["submeta"] else ""
+
+        rows_html.append(f"""  <article class="{row_cls}" data-category="{esc(entry["category"])}" data-search="{esc(entry["search_text"])}">
     {img_block}
     <div class="post-row-content">
-      <div class="meta"><span class="tag">{esc(post["category"])}</span> &middot; {esc(format_post_date(post))}</div>
-      <h2><a href="{esc(post["slug"])}.html">{esc(post["title"])}</a></h2>
-      <p>{esc(post["summary"])}</p>
-      <a class="post-card-more" href="{esc(post["slug"])}.html">Beitrag öffnen &rarr;</a>
+      <div class="meta">{" ".join(badge_parts)}{date_sep}</div>
+      <h2><a href="{esc(entry["href"])}">{esc(entry["title"])}</a></h2>{submeta_html}
+      <p>{esc(entry["summary"])}</p>
+      <a class="post-card-more" href="{esc(entry["href"])}">{esc(entry["link_label"])} &rarr;</a>
     </div>
   </article>""")
 
@@ -635,35 +791,110 @@ def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any
   <h1>Projekte &amp; Blog</h1>
 </div>
 
-<div class="filter-bar" role="group" aria-label="Nach Kategorie filtern">
-  {" ".join(filter_buttons)}
-</div>
+<section class="projects-controls" aria-label="Beiträge suchen und filtern">
+  <div class="projects-search-row">
+    <div class="filter-field projects-search-field">
+      <label for="projects-search">Suche</label>
+      <input type="search" id="projects-search" class="search-input" placeholder="Stichwort (z. B. KI, Oslo, Buch, Stipendium, Gutachten)...">
+    </div>
+    <div class="projects-search-status">
+      <span id="projects-count" class="filter-count" aria-live="polite">{len(entries)} von {len(entries)} Beiträgen</span>
+      <button type="button" id="projects-reset" class="btn btn-sm">Filter zurücksetzen</button>
+    </div>
+  </div>
+  <div class="filter-bar" role="group" aria-label="Nach Kategorie filtern">
+    {" ".join(filter_buttons)}
+  </div>
+</section>
 
 <div class="post-list">
 {chr(10).join(rows_html)}
-</div>"""
+</div>
+<p id="projects-empty" class="scholarship-empty" hidden>Keine Beiträge entsprechen den aktuellen Filter- oder Suchkriterien.</p>"""
 
     filter_js = """(function () {
-  var buttons = document.querySelectorAll('.filter-btn');
-  var rows = document.querySelectorAll('.post-row');
-  if (!buttons.length) return;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
+  var rows = Array.prototype.slice.call(document.querySelectorAll('.post-row'));
+  var searchEl = document.getElementById('projects-search');
+  var countEl = document.getElementById('projects-count');
+  var emptyEl = document.getElementById('projects-empty');
+  var resetEl = document.getElementById('projects-reset');
+  var total = rows.length;
+  var activeCategory = 'alle';
+
+  function setActiveButton(cat) {
+    activeCategory = cat || 'alle';
+    buttons.forEach(function (b) {
+      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeCategory ? 'true' : 'false');
+    });
+  }
+
+  function applyFilters() {
+    var rawQuery = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    var tokens = rawQuery ? rawQuery.split(/\\s+/).filter(Boolean) : [];
+    var visible = 0;
+
+    rows.forEach(function (row) {
+      var cat = row.getAttribute('data-category');
+      var matchCat = (activeCategory === 'alle' || cat === activeCategory);
+      var text = row.getAttribute('data-search') || '';
+      var matchQuery = true;
+      for (var i = 0; i < tokens.length; i += 1) {
+        if (text.indexOf(tokens[i]) === -1) {
+          matchQuery = false;
+          break;
+        }
+      }
+      var show = matchCat && matchQuery;
+      row.hidden = !show;
+      if (show) visible += 1;
+    });
+
+    if (countEl) {
+      countEl.textContent = visible + ' von ' + total + ' Beiträgen';
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible !== 0;
+    }
+  }
+
   buttons.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var target = btn.getAttribute('data-filter');
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      rows.forEach(function (row) {
-        var cat = row.getAttribute('data-category');
-        row.hidden = (target !== 'alle' && cat !== target);
-      });
+      setActiveButton(btn.getAttribute('data-filter'));
+      applyFilters();
     });
   });
+
+  if (searchEl) {
+    searchEl.addEventListener('input', applyFilters);
+  }
+
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      if (searchEl) searchEl.value = '';
+      setActiveButton('alle');
+      applyFilters();
+    });
+  }
+
+  if (window.URLSearchParams) {
+    var params = new URLSearchParams(window.location.search);
+    var initCat = params.get('kategorie');
+    var initQ = params.get('q');
+    if (initCat && buttons.some(function (b) { return b.getAttribute('data-filter') === initCat; })) {
+      setActiveButton(initCat);
+    }
+    if (initQ && searchEl) {
+      searchEl.value = initQ;
+    }
+  }
+
+  applyFilters();
 })();"""
 
     return render_layout(
         title="Projekte & Blog",
-        description="Übersicht über Projekte, Publikationen und Notizen von Benedikt Meier.",
+        description="Übersicht über Projekte, Veranstaltungen, Publikationen, Bücher und Stipendien-Ratgeber von Benedikt Meier.",
         active_nav="projekte",
         root_prefix="../",
         profile=profile,
@@ -831,7 +1062,8 @@ def render_cv_entries(
                 "#1F3A52",
             )
         logo_alt = f"Logo {entry.get('institution') or entry['titel']}"
-        blocks.append(f"""<div class="cv-entry">
+        entry_cls = "cv-entry cv-entry--compact" if entry.get("compact") else "cv-entry"
+        blocks.append(f"""<div class="{entry_cls}">
   <div class="cv-period">{esc(entry["zeitraum"])}</div>
   <div class="cv-logo-cell">
     <img class="institution-logo" src="{esc(root_prefix + logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" loading="lazy">
@@ -1431,7 +1663,7 @@ def build_book_detail_page(
   </ul>
 </section>"""
 
-    content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zum Bücher-Blog</a> &middot; <a href="../cv.html#cv-qual">Lebenslauf</a></div>
+    content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zum Bücher-Blog</a> &middot; <a href="../projekte/index.html">Projekte &amp; Blog</a> &middot; <a href="../cv.html#cv-qual">Lebenslauf</a></div>
 
 <article>
   <header class="article-header">
@@ -1521,7 +1753,7 @@ def build_scholarship_guide_page(
   </ul>
 </section>"""
 
-    content = f"""<div class="breadcrumb"><a href="../stipendien.html">&larr; Zurück zum Stipendien-Kompass</a></div>
+    content = f"""<div class="breadcrumb"><a href="../stipendien.html">&larr; Zurück zum Stipendien-Kompass</a> &middot; <a href="../projekte/index.html">Projekte &amp; Blog</a></div>
 
 <article>
   <header class="article-header">
@@ -1946,6 +2178,7 @@ def build_site() -> None:
     music = load_music()
     books = load_books()
     guides = load_scholarship_guides()
+    blog_entries = build_blog_entries(posts, books, guides)
     ig_items = load_instagram_items(profile)
 
     if SITE_DIR.exists():
@@ -1959,7 +2192,7 @@ def build_site() -> None:
     copy_assets()
 
     (SITE_DIR / "index.html").write_text(
-        build_index_page(profile, posts, len(stip.get("eintraege", []))),
+        build_index_page(profile, posts, len(stip.get("eintraege", [])), total_blog_count=len(blog_entries)),
         encoding="utf-8",
     )
     (SITE_DIR / "cv.html").write_text(
@@ -1981,7 +2214,7 @@ def build_site() -> None:
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
     (SITE_DIR / "projekte" / "index.html").write_text(
-        build_projects_index_page(profile, posts), encoding="utf-8"
+        build_projects_index_page(profile, blog_entries), encoding="utf-8"
     )
     for post in posts:
         (SITE_DIR / "projekte" / f"{post['slug']}.html").write_text(
@@ -2016,7 +2249,7 @@ def build_site() -> None:
         )
 
     print(f"Website erfolgreich erzeugt in: {SITE_DIR}")
-    print(f"Seiten: 6 Haupt-/Rechtsseiten + 1 Projektübersicht + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + {len(books)} Buchseiten + robots.txt")
+    print(f"Seiten: 6 Haupt-/Rechtsseiten + 1 Projektübersicht ({len(blog_entries)} Einträge) + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + {len(books)} Buchseiten + {len(guides)} Stipendien-Ratgeber + robots.txt")
 
 
 if __name__ == "__main__":

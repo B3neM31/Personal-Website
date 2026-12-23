@@ -31,6 +31,7 @@ SITE_DIR = BASE_DIR / "site"
 AUTO_LOGOS_DIR = SITE_DIR / "assets" / "images" / "logos" / "auto"
 
 _CSS_VERSION = ""
+_JS_VERSION = ""
 _IMG_DIM_CACHE: Dict[str, Tuple[int, int] | None] = {}
 
 GERMAN_MONTHS = {
@@ -423,30 +424,11 @@ def load_posts() -> List[Dict[str, Any]]:
             "cover_caption": str(meta.get("cover_caption") or ""),
             "external_url": str(meta.get("external_url") or ""),
             "external_label": str(meta.get("external_label") or "Externer Link"),
-            "instagram_embed_enabled": bool(meta.get("instagram_embed_enabled", False)),
-            "instagram_post_url": str(meta.get("instagram_post_url") or ""),
-            "instagram_caption": str(meta.get("instagram_caption") or ""),
             "body_md": body,
             "source_file": path.name,
         })
     posts.sort(key=lambda p: (p["date"], p["title"]), reverse=True)
     return posts
-
-
-def load_instagram_items(profile: Dict[str, Any]) -> Dict[str, List[Dict[str, Any]]]:
-    ig_cfg = profile.get("instagram", {})
-    if not ig_cfg.get("enabled"):
-        return {}
-    import_path = BASE_DIR / ig_cfg.get("import_file", "content/instagram_import.json")
-    if not import_path.exists():
-        return {}
-    data = load_json(import_path)
-    grouped: Dict[str, List[Dict[str, Any]]] = {}
-    for item in data.get("posts", []):
-        slug = str(item.get("linked_post_slug") or "").strip()
-        if slug:
-            grouped.setdefault(slug, []).append(item)
-    return grouped
 
 
 def render_layout(
@@ -457,7 +439,8 @@ def render_layout(
     root_prefix: str,
     profile: Dict[str, Any],
     content_html: str,
-    extra_script: str = "",
+    include_site_js: bool = False,
+    robots: str = "index, follow, noai, noimageai",
 ) -> str:
     site_title = profile["site_title"]
     subtitle = profile["subtitle"]
@@ -472,8 +455,13 @@ def render_layout(
         current_attr = ' aria-current="page"' if key == active_nav else ""
         nav_parts.append(f'<a href="{esc(href)}"{current_attr}>{esc(label)}</a>')
     nav_html = "\n        ".join(nav_parts)
-    script_tag = f"\n<script>\n{extra_script}\n</script>" if extra_script else ""
     css_href = f"{root_prefix}assets/css/style.css?v={_CSS_VERSION}" if _CSS_VERSION else f"{root_prefix}assets/css/style.css"
+    js_href = f"{root_prefix}assets/js/site.js?v={_JS_VERSION}" if _JS_VERSION else f"{root_prefix}assets/js/site.js"
+    script_tag = f'\n  <script defer src="{esc(js_href)}"></script>' if include_site_js else ""
+    csp = (
+        "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; "
+        "img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"
+    )
 
     return f"""<!DOCTYPE html>
 <html lang="de">
@@ -482,8 +470,10 @@ def render_layout(
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{esc(title)} — {esc(site_title)}</title>
   <meta name="description" content="{esc(description)}">
-  <meta name="robots" content="index, follow, noai, noimageai">
-  <link rel="stylesheet" href="{esc(css_href)}">
+  <meta name="robots" content="{esc(robots)}">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="{esc(csp)}">
+  <link rel="stylesheet" href="{esc(css_href)}">{script_tag}
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -514,7 +504,7 @@ def render_layout(
         <a href="{esc(root_prefix)}datenschutz.html">Datenschutz</a>
       </div>
     </div>
-  </footer>{script_tag}
+  </footer>
 </body>
 </html>
 """
@@ -920,86 +910,6 @@ def build_projects_index_page(profile: Dict[str, Any], entries: List[Dict[str, A
 </div>
 <p id="projects-empty" class="scholarship-empty" hidden>Keine Beiträge entsprechen den aktuellen Filter- oder Suchkriterien.</p>"""
 
-    filter_js = """(function () {
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.post-row'));
-  var searchEl = document.getElementById('projects-search');
-  var countEl = document.getElementById('projects-count');
-  var emptyEl = document.getElementById('projects-empty');
-  var resetEl = document.getElementById('projects-reset');
-  var total = rows.length;
-  var activeCategory = 'alle';
-
-  function setActiveButton(cat) {
-    activeCategory = cat || 'alle';
-    buttons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeCategory ? 'true' : 'false');
-    });
-  }
-
-  function applyFilters() {
-    var rawQuery = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    var tokens = rawQuery ? rawQuery.split(/\\s+/).filter(Boolean) : [];
-    var visible = 0;
-
-    rows.forEach(function (row) {
-      var cat = row.getAttribute('data-category');
-      var matchCat = (activeCategory === 'alle' || cat === activeCategory);
-      var text = row.getAttribute('data-search') || '';
-      var matchQuery = true;
-      for (var i = 0; i < tokens.length; i += 1) {
-        if (text.indexOf(tokens[i]) === -1) {
-          matchQuery = false;
-          break;
-        }
-      }
-      var show = matchCat && matchQuery;
-      row.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (countEl) {
-      countEl.textContent = visible + ' von ' + total + ' Beiträgen';
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visible !== 0;
-    }
-  }
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setActiveButton(btn.getAttribute('data-filter'));
-      applyFilters();
-    });
-  });
-
-  if (searchEl) {
-    searchEl.addEventListener('input', applyFilters);
-  }
-
-  if (resetEl) {
-    resetEl.addEventListener('click', function () {
-      if (searchEl) searchEl.value = '';
-      setActiveButton('alle');
-      applyFilters();
-    });
-  }
-
-  if (window.URLSearchParams) {
-    var params = new URLSearchParams(window.location.search);
-    var initCat = params.get('kategorie');
-    var initQ = params.get('q');
-    if (initCat && buttons.some(function (b) { return b.getAttribute('data-filter') === initCat; })) {
-      setActiveButton(initCat);
-    }
-    if (initQ && searchEl) {
-      searchEl.value = initQ;
-    }
-  }
-
-  applyFilters();
-})();"""
-
     return render_layout(
         title="Projekte & Blog",
         description="Übersicht über Projekte, Veranstaltungen, Publikationen, Bücher und Stipendien-Ratgeber von Benedikt Meier.",
@@ -1007,14 +917,13 @@ def build_projects_index_page(profile: Dict[str, Any], entries: List[Dict[str, A
         root_prefix="../",
         profile=profile,
         content_html=content,
-        extra_script=filter_js,
+        include_site_js=True,
     )
 
 
 def build_post_detail_page(
     profile: Dict[str, Any],
     post: Dict[str, Any],
-    ig_items_for_post: List[Dict[str, Any]],
 ) -> str:
     root_prefix = "../"
     cover_html = ""
@@ -1045,32 +954,6 @@ def build_post_detail_page(
             f'{esc(post["external_label"])} &rarr;</a></p>'
         )
 
-    ig_global_enabled = bool(profile.get("instagram", {}).get("enabled", False))
-    ig_post_enabled = bool(post.get("instagram_embed_enabled", False))
-
-    if ig_global_enabled and (ig_post_enabled or ig_items_for_post):
-        links = []
-        if post.get("instagram_post_url"):
-            links.append(
-                f'<p><a href="{esc(post["instagram_post_url"])}" rel="noopener noreferrer">'
-                f'Verknüpften Beitrag auf Instagram öffnen &rarr;</a></p>'
-            )
-        for item in ig_items_for_post:
-            perm = item.get("permalink", "")
-            cap = item.get("caption", "")
-            if perm:
-                links.append(
-                    f'<p>{esc(cap)} <a href="{esc(perm)}" rel="noopener noreferrer">Auf Instagram ansehen &rarr;</a></p>'
-                )
-        ig_slot_html = f"""<aside class="instagram-slot" aria-label="Instagram-Verknüpfung">
-  <div class="instagram-slot-head">
-    <h3>Instagram</h3>
-  </div>
-  {"".join(links)}
-</aside>"""
-    else:
-        ig_slot_html = ""
-
     content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zu Projekte &amp; Blog</a></div>
 
 <article>
@@ -1089,8 +972,6 @@ def build_post_detail_page(
 {body_html}
 {ext_html}
   </div>
-
-  {ig_slot_html}
 </article>"""
 
     return render_layout(
@@ -1469,7 +1350,7 @@ def build_cv_page(
   </div>
   <div class="cv-actions">
     {pdf_action_html}
-    <button type="button" class="btn" onclick="window.print()">Seite drucken</button>
+    <button type="button" class="btn" id="cv-print-btn">Seite drucken</button>
   </div>
 </div>
 
@@ -1536,6 +1417,7 @@ def build_cv_page(
         root_prefix="",
         profile=profile,
         content_html=content,
+        include_site_js=True,
     )
 
 
@@ -2079,88 +1961,6 @@ def build_scholarships_page(
 </div>
 <p id="stip-empty" class="scholarship-empty" hidden>Keine Programme entsprechen den aktuellen Filterkriterien.</p>"""
 
-    filter_js = """(function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.scholarship-card'));
-  var searchEl = document.getElementById('stip-search');
-  var foerderartEl = document.getElementById('filter-foerderart');
-  var fachEl = document.getElementById('filter-fachrichtung');
-  var phaseEl = document.getElementById('filter-studienphase');
-  var regionEl = document.getElementById('filter-region');
-  var fristEl = document.getElementById('filter-frist');
-  var includeAllEl = document.getElementById('filter-include-all-fields');
-  var countEl = document.getElementById('stip-count');
-  var emptyEl = document.getElementById('stip-empty');
-  var resetEl = document.getElementById('stip-reset');
-  var total = cards.length;
-
-  function hasToken(attrValue, target) {
-    if (!target) return true;
-    if (!attrValue) return false;
-    return attrValue.split('|').indexOf(target) !== -1;
-  }
-
-  function applyFilters() {
-    var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    var tokens = query ? query.split(/\\s+/).filter(Boolean) : [];
-    var foerderart = foerderartEl ? foerderartEl.value : '';
-    var fach = fachEl ? fachEl.value : '';
-    var phase = phaseEl ? phaseEl.value : '';
-    var region = regionEl ? regionEl.value : '';
-    var frist = fristEl ? fristEl.value : '';
-    var includeAll = includeAllEl ? includeAllEl.checked : true;
-    var visible = 0;
-
-    cards.forEach(function (card) {
-      var matchFoerder = hasToken(card.getAttribute('data-foerderart'), foerderart);
-      var matchFach = true;
-      if (fach) {
-        var fachAttr = card.getAttribute('data-fachrichtung');
-        matchFach = hasToken(fachAttr, fach) || (includeAll && fach !== 'Alle Fachrichtungen' && hasToken(fachAttr, 'Alle Fachrichtungen'));
-      }
-      var matchPhase = hasToken(card.getAttribute('data-studienphase'), phase);
-      var matchRegion = hasToken(card.getAttribute('data-region'), region);
-      var matchFrist = !frist || card.getAttribute('data-frist') === frist;
-      var text = card.getAttribute('data-search') || '';
-      var matchQuery = true;
-      for (var i = 0; i < tokens.length; i += 1) {
-        if (text.indexOf(tokens[i]) === -1) {
-          matchQuery = false;
-          break;
-        }
-      }
-
-      var show = matchFoerder && matchFach && matchPhase && matchRegion && matchFrist && matchQuery;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (countEl) {
-      countEl.textContent = visible + ' von ' + total + ' Programmen';
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visible !== 0;
-    }
-  }
-
-  [searchEl, foerderartEl, fachEl, phaseEl, regionEl, fristEl, includeAllEl].forEach(function (el) {
-    if (!el) return;
-    el.addEventListener(el === searchEl ? 'input' : 'change', applyFilters);
-  });
-
-  if (resetEl) {
-    resetEl.addEventListener('click', function () {
-      if (searchEl) searchEl.value = '';
-      [foerderartEl, fachEl, phaseEl, regionEl, fristEl].forEach(function (el) {
-        if (el) el.value = '';
-      });
-      if (includeAllEl) includeAllEl.checked = true;
-      applyFilters();
-    });
-  }
-
-  applyFilters();
-})();"""
-
     return render_layout(
         title="Stipendien",
         description="Filterbare Übersicht zu Stipendien und Förderprogrammen für Studierende, Promovierende und Erstakademiker:innen.",
@@ -2168,7 +1968,31 @@ def build_scholarships_page(
         root_prefix="",
         profile=profile,
         content_html=content,
-        extra_script=filter_js,
+        include_site_js=True,
+    )
+
+
+def build_404_page(profile: Dict[str, Any]) -> str:
+    content = """<div class="page-intro">
+  <p class="eyebrow">Fehler 404</p>
+  <h1>Seite nicht gefunden</h1>
+  <p class="lead">Die aufgerufene Adresse existiert nicht oder wurde verschoben.</p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="/index.html">Zur Startseite</a>
+    <a class="btn" href="/projekte/index.html">Projekte &amp; Blog</a>
+    <a class="btn" href="/cv.html">Lebenslauf</a>
+    <a class="btn" href="/stipendien.html">Stipendien</a>
+  </div>
+</div>"""
+
+    return render_layout(
+        title="Seite nicht gefunden",
+        description="Die angeforderte Seite konnte nicht gefunden werden.",
+        active_nav="",
+        root_prefix="/",
+        profile=profile,
+        content_html=content,
+        robots="noindex, nofollow, noai, noimageai",
     )
 
 
@@ -2222,6 +2046,7 @@ def build_impressum_page(profile: Dict[str, Any]) -> str:
         root_prefix="",
         profile=profile,
         content_html=content,
+        robots="noindex, nofollow, noai, noimageai",
     )
 
 
@@ -2232,6 +2057,8 @@ def build_datenschutz_page(profile: Dict[str, Any]) -> str:
     city = legal.get("city") or legal.get("city_placeholder", "")
     email = legal.get("email") or legal.get("email_placeholder", "")
     hosting = legal.get("hosting_provider") or legal.get("hosting_provider_placeholder", "GitHub Pages")
+    hosting_note = legal.get("hosting_country_note") or ""
+    hosting_note_html = f"\n  <p>{esc(hosting_note)}</p>" if hosting_note else ""
 
     email_html = (
         f'<a href="mailto:{esc(email)}">{esc(email)}</a>'
@@ -2254,19 +2081,18 @@ def build_datenschutz_page(profile: Dict[str, Any]) -> str:
   </p>
 
   <h2>2. Hosting und Server-Logfiles</h2>
-  <p>Diese Website wird statisch ausgeliefert über {esc(hosting)}.</p>
-  <p>Beim Aufruf der Seiten können durch den Hosting-Anbieter technisch notwendige Verbindungs- und Server-Logdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Datei, übertragene Datenmenge, Browsertyp und Betriebssystem) verarbeitet werden, um die sichere und zuverlässige Bereitstellung der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p>Diese Website wird statisch ausgeliefert über {esc(hosting)}.</p>{hosting_note_html}
+  <p>Beim Aufruf der Seiten können durch den Hosting-Anbieter technisch notwendige Verbindungs- und Server-Logdaten (z. B. IP-Adresse, Zeitpunkt des Zugriffs, aufgerufene Datei, übertragene Datenmenge, Browsertyp und Betriebssystem) verarbeitet werden, um die sichere und zuverlässige Bereitstellung der Website zu gewährleisten (Art. 6 Abs. 1 lit. f DSGVO). Es werden durch mich keine Besucherprofile erstellt und keine Logdaten zu Analysezwecken ausgewertet.</p>
 
-  <h2>3. Keine Analyse-Tracker, keine Cookies, keine externen Schrift-CDNs</h2>
-  <p>Diese Website setzt keine Werbe- oder Analyse-Cookies ein, nutzt lokale Systemschriften und lädt keine externen Skripte oder Logos von Drittanbietern.</p>
+  <h2>3. Keine Cookies, keine lokale Speicherung, kein Tracking</h2>
+  <p>Diese Website setzt keine Cookies (§ 25 TDDDG) und speichert keine Informationen auf deinem Endgerät (kein <code>localStorage</code>, kein <code>sessionStorage</code>, keine <code>IndexedDB</code>).</p>
+  <p>Es kommen weder Analyse- oder Reichweitenmessung noch Werbe-Tracker, Social-Media-Einbettungen (z. B. YouTube-Iframes oder Instagram-Feeds) oder Kontaktformulare zum Einsatz. Alle Schriftarten sind lokale Systemschriften; sämtliche Bilder, Logos und Skripte werden ausschließlich vom eigenen Server ausgeliefert. Dies wird technisch durch eine restriktive <code>Content-Security-Policy</code> sowie <code>Referrer-Policy: no-referrer</code> abgesichert.</p>
+  <p>Verweise auf andere Websites sind reine Links (mit <code>rel="noopener noreferrer"</code>), sodass erst beim aktiven Anklicken eine Verbindung zur jeweiligen Zielseite entsteht.</p>
 
   <h2>4. Kontaktaufnahme</h2>
   <p>Bei einer Kontaktaufnahme per E-Mail werden die übermittelten Angaben ausschließlich zur Bearbeitung der Anfrage verwendet (Art. 6 Abs. 1 lit. b bzw. lit. f DSGVO).</p>
 
-  <h2>5. Optionale Instagram-Einbindung</h2>
-  <p>Eine Instagram-Integration ist derzeit deaktiviert. Es findet beim Seitenaufruf keine Datenübertragung an Meta/Instagram statt.</p>
-
-  <h2>6. Betroffenenrechte</h2>
+  <h2>5. Betroffenenrechte</h2>
   <p>Es bestehen nach der DSGVO die Rechte auf Auskunft (Art. 15), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch (Art. 21) sowie ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde (Art. 77 DSGVO).</p>
 </div>"""
 
@@ -2277,6 +2103,7 @@ def build_datenschutz_page(profile: Dict[str, Any]) -> str:
         root_prefix="",
         profile=profile,
         content_html=content,
+        robots="noindex, nofollow, noai, noimageai",
     )
 
 
@@ -2288,9 +2115,11 @@ def copy_assets() -> None:
 
 
 def build_site() -> None:
-    global _CSS_VERSION
+    global _CSS_VERSION, _JS_VERSION
     _IMG_DIM_CACHE.clear()
     _CSS_VERSION = hashlib.sha256((ASSETS_DIR / "css" / "style.css").read_bytes()).hexdigest()[:8]
+    js_path = ASSETS_DIR / "js" / "site.js"
+    _JS_VERSION = hashlib.sha256(js_path.read_bytes()).hexdigest()[:8] if js_path.exists() else ""
 
     profile = load_json(CONTENT_DIR / "profile.json")
     cv = load_json(CONTENT_DIR / "cv.json")
@@ -2303,7 +2132,6 @@ def build_site() -> None:
     books = load_books()
     guides = load_scholarship_guides()
     blog_entries = build_blog_entries(posts, books, guides)
-    ig_items = load_instagram_items(profile)
 
     if SITE_DIR.exists():
         shutil.rmtree(SITE_DIR)
@@ -2334,6 +2162,7 @@ def build_site() -> None:
         )
     (SITE_DIR / "impressum.html").write_text(build_impressum_page(profile), encoding="utf-8")
     (SITE_DIR / "datenschutz.html").write_text(build_datenschutz_page(profile), encoding="utf-8")
+    (SITE_DIR / "404.html").write_text(build_404_page(profile), encoding="utf-8")
     (SITE_DIR / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")
     (SITE_DIR / ".nojekyll").write_text("", encoding="utf-8")
 
@@ -2342,7 +2171,7 @@ def build_site() -> None:
     )
     for post in posts:
         (SITE_DIR / "projekte" / f"{post['slug']}.html").write_text(
-            build_post_detail_page(profile, post, ig_items.get(post["slug"], [])),
+            build_post_detail_page(profile, post),
             encoding="utf-8",
         )
     (SITE_DIR / "engagements" / "ehemalige.html").write_text(
@@ -2373,7 +2202,7 @@ def build_site() -> None:
         )
 
     print(f"Website erfolgreich erzeugt in: {SITE_DIR}")
-    print(f"Seiten: 6 Haupt-/Rechtsseiten + 1 Projektübersicht ({len(blog_entries)} Einträge) + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + {len(books)} Buchseiten + {len(guides)} Stipendien-Ratgeber + robots.txt")
+    print(f"Seiten: 7 Haupt-/Rechts-/404-Seiten + 1 Projektübersicht ({len(blog_entries)} Einträge) + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + {len(books)} Buchseiten + {len(guides)} Stipendien-Ratgeber + robots.txt")
 
 
 if __name__ == "__main__":

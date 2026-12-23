@@ -6,7 +6,10 @@
   <title>Stipendien — Benedikt Meier</title>
   <meta name="description" content="Filterbare Übersicht zu Stipendien und Förderprogrammen für Studierende, Promovierende und Erstakademiker:innen.">
   <meta name="robots" content="index, follow, noai, noimageai">
-  <link rel="stylesheet" href="assets/css/style.css?v=cc9ef781">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;">
+  <link rel="stylesheet" href="assets/css/style.css?v=d210b404">
+  <script defer src="assets/js/site.js?v=b935edd1"></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -1037,88 +1040,5 @@
       </div>
     </div>
   </footer>
-<script>
-(function () {
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.scholarship-card'));
-  var searchEl = document.getElementById('stip-search');
-  var foerderartEl = document.getElementById('filter-foerderart');
-  var fachEl = document.getElementById('filter-fachrichtung');
-  var phaseEl = document.getElementById('filter-studienphase');
-  var regionEl = document.getElementById('filter-region');
-  var fristEl = document.getElementById('filter-frist');
-  var includeAllEl = document.getElementById('filter-include-all-fields');
-  var countEl = document.getElementById('stip-count');
-  var emptyEl = document.getElementById('stip-empty');
-  var resetEl = document.getElementById('stip-reset');
-  var total = cards.length;
-
-  function hasToken(attrValue, target) {
-    if (!target) return true;
-    if (!attrValue) return false;
-    return attrValue.split('|').indexOf(target) !== -1;
-  }
-
-  function applyFilters() {
-    var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    var tokens = query ? query.split(/\s+/).filter(Boolean) : [];
-    var foerderart = foerderartEl ? foerderartEl.value : '';
-    var fach = fachEl ? fachEl.value : '';
-    var phase = phaseEl ? phaseEl.value : '';
-    var region = regionEl ? regionEl.value : '';
-    var frist = fristEl ? fristEl.value : '';
-    var includeAll = includeAllEl ? includeAllEl.checked : true;
-    var visible = 0;
-
-    cards.forEach(function (card) {
-      var matchFoerder = hasToken(card.getAttribute('data-foerderart'), foerderart);
-      var matchFach = true;
-      if (fach) {
-        var fachAttr = card.getAttribute('data-fachrichtung');
-        matchFach = hasToken(fachAttr, fach) || (includeAll && fach !== 'Alle Fachrichtungen' && hasToken(fachAttr, 'Alle Fachrichtungen'));
-      }
-      var matchPhase = hasToken(card.getAttribute('data-studienphase'), phase);
-      var matchRegion = hasToken(card.getAttribute('data-region'), region);
-      var matchFrist = !frist || card.getAttribute('data-frist') === frist;
-      var text = card.getAttribute('data-search') || '';
-      var matchQuery = true;
-      for (var i = 0; i < tokens.length; i += 1) {
-        if (text.indexOf(tokens[i]) === -1) {
-          matchQuery = false;
-          break;
-        }
-      }
-
-      var show = matchFoerder && matchFach && matchPhase && matchRegion && matchFrist && matchQuery;
-      card.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (countEl) {
-      countEl.textContent = visible + ' von ' + total + ' Programmen';
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visible !== 0;
-    }
-  }
-
-  [searchEl, foerderartEl, fachEl, phaseEl, regionEl, fristEl, includeAllEl].forEach(function (el) {
-    if (!el) return;
-    el.addEventListener(el === searchEl ? 'input' : 'change', applyFilters);
-  });
-
-  if (resetEl) {
-    resetEl.addEventListener('click', function () {
-      if (searchEl) searchEl.value = '';
-      [foerderartEl, fachEl, phaseEl, regionEl, fristEl].forEach(function (el) {
-        if (el) el.value = '';
-      });
-      if (includeAllEl) includeAllEl.checked = true;
-      applyFilters();
-    });
-  }
-
-  applyFilters();
-})();
-</script>
 </body>
 </html>

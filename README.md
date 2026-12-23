@@ -26,11 +26,17 @@ python3 -m http.server --directory site 8000
 4. **Stipendien-Kompass & Ratgeber pflegen:**
    - Bearbeite `content/stipendien.json` (`eintraege` mit einheitlichen Filterfeldern `foerderart`, `fachrichtung`, `studienphase`, `region` und `frist_typ`; eigene Stationen zusätzlich im Lebenslauf unter `content/cv.json`). Jeder Eintrag verweist über `info_url` direkt auf die offizielle Vergabestelle.
    - Leitfäden und Ratgeber liegen als Markdown unter `content/stipendien_guides/*.md` und erscheinen sowohl über der Filtermaske auf `stipendien.html` als auch unter **Projekte & Blog** (`Ratgeber & Infos`).
-5. **Instagram-Integration (später optional):**
-   - Solange `instagram.enabled` in `content/profile.json` auf `false` steht, bleibt die Anbindung deaktiviert.
-6. **Rechtliches & GitHub Pages:**
+5. **Rechtliches & GitHub Pages:**
    - `impressum.html` und `datenschutz.html` beziehen die Angaben aus `content/profile.json` (`legal`).
    - Beim Push auf `main` baut `.github/workflows/pages.yml` die Seite automatisch via `python3 build.py` und veröffentlicht `site/` auf GitHub Pages.
+   - Die Website setzt **keine Cookies**, nutzt **keine Browser-Speicher** (`localStorage`/`sessionStorage`), **keine externen CDNs/Schriften/Iframes** und nur ein einziges lokales Skript (`assets/js/site.js`, nur auf den 3 Filter-/Druckseiten). Alle Seiten tragen eine restriktive Content-Security-Policy sowie `Referrer-Policy: no-referrer`.
+6. **Umzug auf eigene Domain / IONOS (datensparsam):**
+   - **Option A — IONOS Webhosting (vollständig in Deutschland/EU):**
+     1. In `content/profile.json` unter `legal` `hosting_provider` auf `"IONOS SE, Elgendorfer Str. 57, 56410 Montabaur, Deutschland"` und `hosting_country_note` auf `"Die Auslieferung erfolgt auf Servern in Deutschland/EU im Rahmen eines Auftragsverarbeitungsvertrags (Art. 28 DSGVO)."` ändern, dann `python3 build.py` ausführen.
+     2. Den Inhalt von `site/` **sowie** `deploy/ionos/.htaccess` (umgenannt zu `.htaccess`) in das Stammverzeichnis des IONOS-Webspaces hochladen.
+     3. Im IONOS Control Center: **AVV (Art. 28 DSGVO)** abschließen, **SSL/TLS-Zertifikat** aktivieren, **IONOS WebAnalytics deaktivieren** (bzw. Log-Anonymisierung prüfen). Sobald HTTPS stabil läuft, die HSTS-Zeile in `.htaccess` einkommentieren.
+   - **Option B — Nur Domain bei IONOS + Hosting weiter über GitHub Pages:**
+     - DNS-Records (`A`/`AAAA`/`CNAME`) bei IONOS auf GitHub Pages zeigen lassen und die Custom Domain in den GitHub-Pages-Einstellungen eintragen (`hosting_provider` bleibt in diesem Fall GitHub Pages).
 7. **Crawler-Steuerung (`robots.txt`):**
    - `build.py` erzeugt `site/robots.txt` (Suchmaschinen erlaubt, bekannte Trainings-Crawler per `Disallow: /` ausgeschlossen). Hinweis: Policy-Signal — server-/CDN-seitige Regeln (z. B. Cloudflare) zusätzlich prüfen.
 8. **Detailseiten für Engagements:**

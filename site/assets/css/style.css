@@ -546,7 +546,7 @@ p {
 }
 
 /* ==========================================================================
-   Artikel-Detailseite & Instagram-Slot
+   Artikel-Detailseite
    ========================================================================== */
 
 .breadcrumb {
@@ -613,40 +613,6 @@ p {
   background-color: var(--bg-subtle);
   border: 1px solid var(--line);
   padding: 0.08rem 0.32rem;
-}
-
-.instagram-slot {
-  margin-top: 2.75rem;
-  padding: 1.25rem 1.4rem;
-  border: 1px dashed var(--line);
-  background-color: var(--bg-subtle);
-  max-width: var(--measure);
-}
-
-.instagram-slot-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-}
-
-.instagram-slot h3 {
-  font-family: var(--font-mono);
-  font-size: 0.84rem;
-  font-weight: 600;
-  margin: 0;
-}
-
-.instagram-slot p {
-  font-size: 0.9rem;
-  color: var(--ink-muted);
-  margin-bottom: 0.5rem;
-}
-
-.instagram-slot p:last-child {
-  margin-bottom: 0;
 }
 
 /* ==========================================================================
@@ -1542,8 +1508,7 @@ p {
   .projects-controls,
   .scholarship-filters,
   .cv-entry-links,
-  .cv-section-more,
-  .instagram-slot {
+  .cv-section-more {
     display: none !important;
   }
 

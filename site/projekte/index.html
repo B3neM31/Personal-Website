@@ -6,7 +6,10 @@
   <title>Projekte &amp; Blog — Benedikt Meier</title>
   <meta name="description" content="Übersicht über Projekte, Veranstaltungen, Publikationen, Bücher und Stipendien-Ratgeber von Benedikt Meier.">
   <meta name="robots" content="index, follow, noai, noimageai">
-  <link rel="stylesheet" href="../assets/css/style.css?v=cc9ef781">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src &#x27;none&#x27;; script-src &#x27;self&#x27;; style-src &#x27;self&#x27; &#x27;unsafe-inline&#x27;; img-src &#x27;self&#x27; data:; font-src &#x27;self&#x27;; base-uri &#x27;none&#x27;; form-action &#x27;none&#x27;; object-src &#x27;none&#x27;">
+  <link rel="stylesheet" href="../assets/css/style.css?v=d210b404">
+  <script defer src="../assets/js/site.js?v=b935edd1"></script>
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -371,86 +374,5 @@
       </div>
     </div>
   </footer>
-<script>
-(function () {
-  var buttons = Array.prototype.slice.call(document.querySelectorAll('.filter-btn'));
-  var rows = Array.prototype.slice.call(document.querySelectorAll('.post-row'));
-  var searchEl = document.getElementById('projects-search');
-  var countEl = document.getElementById('projects-count');
-  var emptyEl = document.getElementById('projects-empty');
-  var resetEl = document.getElementById('projects-reset');
-  var total = rows.length;
-  var activeCategory = 'alle';
-
-  function setActiveButton(cat) {
-    activeCategory = cat || 'alle';
-    buttons.forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeCategory ? 'true' : 'false');
-    });
-  }
-
-  function applyFilters() {
-    var rawQuery = (searchEl ? searchEl.value : '').trim().toLowerCase();
-    var tokens = rawQuery ? rawQuery.split(/\s+/).filter(Boolean) : [];
-    var visible = 0;
-
-    rows.forEach(function (row) {
-      var cat = row.getAttribute('data-category');
-      var matchCat = (activeCategory === 'alle' || cat === activeCategory);
-      var text = row.getAttribute('data-search') || '';
-      var matchQuery = true;
-      for (var i = 0; i < tokens.length; i += 1) {
-        if (text.indexOf(tokens[i]) === -1) {
-          matchQuery = false;
-          break;
-        }
-      }
-      var show = matchCat && matchQuery;
-      row.hidden = !show;
-      if (show) visible += 1;
-    });
-
-    if (countEl) {
-      countEl.textContent = visible + ' von ' + total + ' Beiträgen';
-    }
-    if (emptyEl) {
-      emptyEl.hidden = visible !== 0;
-    }
-  }
-
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      setActiveButton(btn.getAttribute('data-filter'));
-      applyFilters();
-    });
-  });
-
-  if (searchEl) {
-    searchEl.addEventListener('input', applyFilters);
-  }
-
-  if (resetEl) {
-    resetEl.addEventListener('click', function () {
-      if (searchEl) searchEl.value = '';
-      setActiveButton('alle');
-      applyFilters();
-    });
-  }
-
-  if (window.URLSearchParams) {
-    var params = new URLSearchParams(window.location.search);
-    var initCat = params.get('kategorie');
-    var initQ = params.get('q');
-    if (initCat && buttons.some(function (b) { return b.getAttribute('data-filter') === initCat; })) {
-      setActiveButton(initCat);
-    }
-    if (initQ && searchEl) {
-      searchEl.value = initQ;
-    }
-  }
-
-  applyFilters();
-})();
-</script>
 </body>
 </html>

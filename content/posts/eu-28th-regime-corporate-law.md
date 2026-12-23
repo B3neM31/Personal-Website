@@ -3,22 +3,29 @@ title: Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in
 slug: eu-28th-regime-corporate-law
 date: 2026-06-01
 category: Projekt
-summary: Studienarbeit im Europäischen Gesellschaftsrecht, verfasst während des Auslandsjahres an der Universitetet i Oslo und betreut durch Prof. Mads Andenæs.
+summary: Studienarbeit und SSRN-Arbeitspapier zur geplanten 28. europäischen Gesellschaftsform als Antwort auf die Fragmentierung des Binnenmarkts für Wachstumsunternehmen, betreut durch Prof. Mads Andenæs (Universitetet i Oslo).
 cover_image: assets/images/project-corporate-law.svg
 cover_alt: Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in Corporate Law
 cover_aspect: 16 / 10
 cover_caption: ""
 external_url: https://ssrn.com/abstract=6726120
 external_label: Arbeit auf SSRN aufrufen
-instagram_embed_enabled: false
-instagram_post_url: ""
-instagram_caption: ""
 ---
 
-## Einordnung
+## Fragestellung und Hintergrund
 
-Im Rahmen meines Auslandsjahres an der Universitetet i Oslo (08 / 2025 – 06 / 2026) entstand die Studienarbeit *Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in Corporate Law*, betreut durch Prof. Mads Andenæs im Europäischen Gesellschaftsrecht (18 Punkte).
+Warum fällt es innovativen Wachstumsunternehmen und Start-ups in der Europäischen Union nach wie vor deutlich schwerer als etwa in den Vereinigten Staaten, grenzüberschreitend zu skalieren und Wagniskapital aufzunehmen? Ein wesentlicher struktureller Grund liegt in der rechtlichen Fragmentierung des europäischen Binnenmarkts in 27 nationale Gesellschafts-, Insolvenz- und Arbeitsrechtsordnungen.
 
-## Veröffentlichung
+Im Rahmen meines Auslandsjahres an der **Universitetet i Oslo** habe ich unter der Betreuung von **Prof. Mads Andenæs** die Studienarbeit *Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in Corporate Law* verfasst (bewertet mit **18 Punkten**). Die Arbeit untersucht den jüngsten europäischen Reformvorstoß für ein sogenanntes **28. Regime** im Gesellschaftsrecht: eine optionale, unionsweit einheitliche Rechtsform für innovative Unternehmen, die neben die nationalen Gesellschaftsformen tritt, ohne diese zu verdrängen.
 
-Der Text ist als Arbeitspapier auf SSRN abrufbar: [ssrn.com/abstract=6726120](https://ssrn.com/abstract=6726120).
+## Zentrale Untersuchungslinien
+
+Die Arbeit beleuchtet das Vorhaben aus gesellschaftsrechtlicher und rechtsökonomischer Perspektive:
+
+- **Historische Lehren im Europäischen Gesellschaftsrecht:** Warum frühere europäische Rechtsformen wie die *Societas Europaea (SE)* für junge Wachstumsunternehmen kaum praktikabel sind und woran Projekte wie die *Societas Privata Europaea (SPE)* politisch scheiterten.
+- **Rechtsgrundlage und Ausgestaltung:** Welche Anforderungen an Gründungsverfahren, Kapitalstruktur, digitale Registerführung und Mitarbeiterbeteiligung gestellt werden müssen, damit ein 28. Regime in der Praxis tatsächlich Transaktionskosten senkt.
+- **Spannungsfeld nationaler Schutzstandards:** Wie sich ein einheitliches europäisches Gesellschaftsstatut zu mitgliedstaatlichen Regelungen der Unternehmensmitbestimmung, des Gläubigerschutzes und des Steuerrechts verhält.
+
+## Veröffentlichung als Arbeitspapier
+
+Die Arbeit ist öffentlich als Working Paper über **SSRN** zugänglich: [ssrn.com/abstract=6726120](https://ssrn.com/abstract=6726120).

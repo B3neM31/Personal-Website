@@ -149,13 +149,41 @@ def render_inline_md(text: str) -> str:
     return work
 
 
-def render_figure(src: str, alt: str, aspect: str = "16 / 10", caption: str = "", css_class: str = "media-figure") -> str:
+def is_portrait_or_square(aspect_css: str) -> bool:
+    parts = [p.strip() for p in aspect_css.split("/")]
+    if len(parts) == 2:
+        try:
+            return float(parts[0]) <= float(parts[1])
+        except ValueError:
+            return False
+    return False
+
+
+def render_figure(
+    src: str,
+    alt: str,
+    aspect: str = "16 / 10",
+    caption: str = "",
+    css_class: str = "media-figure",
+    fit: str = "cover",
+    position: str = "center",
+    constrain_portrait: bool = False,
+) -> str:
     aspect_css = normalize_aspect(aspect)
+    frame_cls = "media-frame"
+    if constrain_portrait and is_portrait_or_square(aspect_css):
+        frame_cls += " media-frame--compact"
+    img_styles = []
+    if fit and fit != "cover":
+        img_styles.append(f"object-fit: {esc(fit)};")
+    if position and position != "center":
+        img_styles.append(f"object-position: {esc(position)};")
+    img_style_attr = f' style="{" ".join(img_styles)}"' if img_styles else ""
     cap_html = f"\n  <figcaption>{esc(caption)}</figcaption>" if caption else ""
     return (
         f'<figure class="{esc(css_class)}">\n'
-        f'  <div class="media-frame" style="aspect-ratio: {esc(aspect_css)};">\n'
-        f'    <img src="{esc(src)}" alt="{esc(alt)}" loading="lazy">\n'
+        f'  <div class="{frame_cls}" style="aspect-ratio: {esc(aspect_css)};">\n'
+        f'    <img src="{esc(src)}" alt="{esc(alt)}"{img_style_attr} loading="lazy">\n'
         f'  </div>{cap_html}\n'
         f'</figure>'
     )
@@ -209,7 +237,16 @@ def render_markdown(md_body: str, root_prefix: str = "") -> str:
             aspect = parts[1] if len(parts) >= 2 and parts[1] else "16 / 10"
             caption = parts[2] if len(parts) >= 3 else ""
             resolved_src = img_path if img_path.startswith(("http://", "https://")) else f"{root_prefix}{img_path}"
-            blocks.append(render_figure(resolved_src, alt_text, aspect, caption, css_class="media-figure article-figure"))
+            blocks.append(
+                render_figure(
+                    resolved_src,
+                    alt_text,
+                    aspect,
+                    caption,
+                    css_class="media-figure article-figure",
+                    constrain_portrait=True,
+                )
+            )
             continue
 
         if line.startswith("### "):
@@ -259,6 +296,8 @@ def load_posts() -> List[Dict[str, Any]]:
             "cover_image": str(meta.get("cover_image") or ""),
             "cover_alt": str(meta.get("cover_alt") or ""),
             "cover_aspect": str(meta.get("cover_aspect") or "16 / 10"),
+            "cover_fit": str(meta.get("cover_fit") or "cover"),
+            "cover_position": str(meta.get("cover_position") or "center"),
             "cover_caption": str(meta.get("cover_caption") or ""),
             "external_url": str(meta.get("external_url") or ""),
             "external_label": str(meta.get("external_label") or "Externer Link"),
@@ -458,9 +497,11 @@ def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_
             img_block = render_figure(
                 post["cover_image"],
                 post["cover_alt"],
-                post["cover_aspect"],
+                "16 / 10",
                 "",
                 css_class="media-figure",
+                fit=post["cover_fit"],
+                position=post["cover_position"],
             )
         cards_html.append(f"""  <article class="post-card">
     {img_block}
@@ -557,9 +598,11 @@ def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any
             img_block = render_figure(
                 f"../{post['cover_image']}",
                 post["cover_alt"],
-                post["cover_aspect"],
+                "16 / 10",
                 "",
                 css_class="media-figure",
+                fit=post["cover_fit"],
+                position=post["cover_position"],
             )
         rows_html.append(f"""  <article class="post-row" data-category="{esc(post["category"])}">
     {img_block}
@@ -627,6 +670,9 @@ def build_post_detail_page(
             post["cover_aspect"],
             post["cover_caption"],
             css_class="media-figure article-figure",
+            fit=post["cover_fit"],
+            position=post["cover_position"],
+            constrain_portrait=True,
         )
 
     body_html = render_markdown(post["body_md"], root_prefix=root_prefix)

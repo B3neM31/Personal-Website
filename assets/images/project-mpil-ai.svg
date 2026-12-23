@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="AI Lunchbreak am Max-Planck-Institut">
+  <rect width="800" height="500" fill="#F1EFEA"/>
+  <rect x="24" y="24" width="752" height="452" fill="none" stroke="#D6D2C9" stroke-width="1"/>
+  <line x1="230" y1="262" x2="570" y2="262" stroke="#1F3A52" stroke-width="1.5"/>
+  <text x="400" y="238" text-anchor="middle" font-family="Georgia, serif" font-size="24" fill="#1C1B19">AI in Empirical Legal Research</text>
+  <text x="400" y="288" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1.2">MPIL AI LUNCHBREAK · ECTHR CASE STUDY</text>
+</svg>

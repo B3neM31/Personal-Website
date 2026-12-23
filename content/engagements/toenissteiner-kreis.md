@@ -11,7 +11,7 @@ summary: Engagement im Studierendenforum im Tönissteiner Kreis e.V. mit Fokus a
 
 ## Überblick
 
-Seit September 2025 bin ich im **Studierendenforum im Tönissteiner Kreis e.V.** aktiv.
+Seit September 2025 bin ich im Studierendenforum im Tönissteiner Kreis e.V. aktiv.
 
 ## Schwerpunkte & Aufgaben
 

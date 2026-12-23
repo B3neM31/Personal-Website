@@ -55,6 +55,13 @@ def format_date_de(iso_date: str) -> str:
     return f"{day}. {month_name} {year}"
 
 
+def format_post_date(post: Dict[str, Any]) -> str:
+    period = str(post.get("period") or "").strip()
+    if period:
+        return period
+    return format_date_de(post.get("date", ""))
+
+
 def normalize_aspect(raw: str) -> str:
     s = (raw or "16 / 10").strip().replace(":", " / ")
     if re.fullmatch(r"\d+(\.\d+)?\s*/\s*\d+(\.\d+)?", s):
@@ -136,9 +143,15 @@ def render_inline_md(text: str) -> str:
     work = re.sub(r"`([^`]+)`", _stash_code, text)
     work = esc(work)
 
+    def _replace_link(match: re.Match) -> str:
+        label, url = match.group(1), match.group(2)
+        if url.startswith(("http://", "https://", "mailto:")):
+            return f'<a href="{url}" rel="noopener noreferrer">{label}</a>'
+        return f'<a href="{url}">{label}</a>'
+
     work = re.sub(
-        r"\[([^\]]+)\]\((https?://[^)\s]+|mailto:[^)\s]+)\)",
-        lambda m: f'<a href="{m.group(2)}" rel="noopener noreferrer">{m.group(1)}</a>',
+        r"\[([^\]]+)\]\(((?:https?://|mailto:)[^)\s]+|[A-Za-z0-9_./#-]+\.(?:html|pdf)(?:#[A-Za-z0-9_-]+)?)\)",
+        _replace_link,
         work,
     )
     work = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", work)
@@ -291,6 +304,7 @@ def load_posts() -> List[Dict[str, Any]]:
             "slug": slug,
             "title": str(meta.get("title") or slug),
             "date": str(meta.get("date") or ""),
+            "period": str(meta.get("period") or "").strip(),
             "category": str(meta.get("category") or "Notiz"),
             "summary": str(meta.get("summary") or ""),
             "cover_image": str(meta.get("cover_image") or ""),
@@ -506,7 +520,7 @@ def build_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any]], stip_
         cards_html.append(f"""  <article class="post-card">
     {img_block}
     <div class="post-card-body">
-      <div class="meta">{esc(post["category"])} &middot; {esc(format_date_de(post["date"]))}</div>
+      <div class="meta">{esc(post["category"])} &middot; {esc(format_post_date(post))}</div>
       <h3><a href="projekte/{esc(post["slug"])}.html">{esc(post["title"])}</a></h3>
       <p>{esc(post["summary"])}</p>
       <a class="post-card-more" href="projekte/{esc(post["slug"])}.html">Weiterlesen &rarr;</a>
@@ -607,7 +621,7 @@ def build_projects_index_page(profile: Dict[str, Any], posts: List[Dict[str, Any
         rows_html.append(f"""  <article class="post-row" data-category="{esc(post["category"])}">
     {img_block}
     <div class="post-row-content">
-      <div class="meta"><span class="tag">{esc(post["category"])}</span> &middot; {esc(format_date_de(post["date"]))}</div>
+      <div class="meta"><span class="tag">{esc(post["category"])}</span> &middot; {esc(format_post_date(post))}</div>
       <h2><a href="{esc(post["slug"])}.html">{esc(post["title"])}</a></h2>
       <p>{esc(post["summary"])}</p>
       <a class="post-card-more" href="{esc(post["slug"])}.html">Beitrag öffnen &rarr;</a>
@@ -679,9 +693,13 @@ def build_post_detail_page(
 
     ext_html = ""
     if post["external_url"]:
+        raw_url = post["external_url"].strip()
+        is_external = raw_url.startswith(("http://", "https://", "mailto:"))
+        href = raw_url if is_external else f"{root_prefix}{raw_url}"
+        rel_attr = ' rel="noopener noreferrer"' if is_external else ""
         ext_html = (
             f'<p style="margin-top: 1.5rem;">'
-            f'<a class="btn" href="{esc(post["external_url"])}" rel="noopener noreferrer">'
+            f'<a class="btn" href="{esc(href)}"{rel_attr}>'
             f'{esc(post["external_label"])} &rarr;</a></p>'
         )
 
@@ -717,7 +735,7 @@ def build_post_detail_page(
   <header class="article-header">
     <div class="article-meta">
       <span class="tag">{esc(post["category"])}</span>
-      <span class="meta">{esc(format_date_de(post["date"]))}</span>
+      <span class="meta">{esc(format_post_date(post))}</span>
     </div>
     <h1>{esc(post["title"])}</h1>
     <p class="lead">{esc(post["summary"])}</p>

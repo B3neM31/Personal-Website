@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Tagungsbericht NotaReG – ZStV 2026, 227–228">
+  <rect width="800" height="500" fill="#F1EFEA"/>
+  <rect x="28" y="28" width="744" height="444" fill="none" stroke="#D6D2C9" stroke-width="1"/>
+  <line x1="280" y1="264" x2="520" y2="264" stroke="#1b4d89" stroke-width="2"/>
+  <text x="400" y="206" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="13" fill="#1b4d89" letter-spacing="1.8">PUBLIKATION · ZSTV 2026</text>
+  <text x="400" y="246" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#1C1B19">Tagungsbericht NotaReG</text>
+  <text x="400" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="#57534E">Forschungsstelle für notarielle Rechtsgestaltung · Heidelberg</text>
+  <text x="400" y="322" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#57534E" letter-spacing="1.0">ZStV 2026, 227–228</text>
+</svg>

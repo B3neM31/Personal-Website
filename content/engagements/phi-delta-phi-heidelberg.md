@@ -11,7 +11,7 @@ summary: Leitungsamt als Magister beim Paul Kirchhof Inn Heidelberg e.V., dem He
 
 ## Überblick
 
-Seit November 2026 engagiere ich mich als **Magister** des **Phi Delta Phi – Paul Kirchhof Inn Heidelberg e.V.**
+Seit November 2026 engagiere ich mich als Magister des Phi Delta Phi – Paul Kirchhof Inn Heidelberg e.V.
 
 ## Schwerpunkte & Aufgaben
 

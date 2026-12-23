@@ -11,7 +11,7 @@ summary: Vorstands- und Projektarbeit beim Heidelberger Hub der Global Shapers C
 
 ## Überblick
 
-Seit April 2023 engagiere ich mich bei **Global Shapers Heidelberg** und übernehme dort Verantwortung im Vorstand (u. a. als **Impact Officer 24/25** und **Curator 26/27**).
+Seit April 2023 engagiere ich mich bei Global Shapers Heidelberg und übernehme dort Verantwortung im Vorstand (u. a. als Impact Officer 24/25 und Curator 26/27).
 
 ## Schwerpunkte & Aufgaben
 

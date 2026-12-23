@@ -14,10 +14,10 @@ external_label: Zu Global Shapers Heidelberg
 
 ## Junge Perspektiven für Deutschlands jüngste Stadt
 
-Auf Einladung von Heidelbergs Oberbürgermeister **Prof. Dr. Eckart Würzner** kamen wir als **WEF Global Shapers Heidelberg** mit ihm sowie **Benjamin Zierock** und **Mareike Rimmler** vom städtischen Innovationsteam zu einem intensiven Arbeits- und Ideenworkshop zusammen.
+Auf Einladung von Heidelbergs Oberbürgermeister Prof. Dr. Eckart Würzner kamen wir als WEF Global Shapers Heidelberg mit ihm sowie Benjamin Zierock und Mareike Rimmler vom städtischen Innovationsteam zu einem intensiven Arbeits- und Ideenworkshop zusammen.
 
 Gerade in Heidelberg – gemessen am Durchschnittsalter der Bevölkerung die jüngste Stadt Deutschlands – liegt enormes Potenzial darin, studentisches und junges berufliches Engagement eng mit kommunalen Entscheidungs- und Innovationsprozessen zu verzahnen.
 
 ## Von Nachhaltigkeit bis zu praxisorientierten „Do-Tank“-Formaten
 
-In der offenen Diskussionsrunde spannten wir den Bogen von kommunaler Nachhaltigkeit und struktureller Transformation über zeitgemäße politische Kommunikation bis hin zu konkreten **Do-Tank-Formaten**, mit denen junge Menschen eigene Lösungsansätze direkt in der Stadtgesellschaft erproben können. Dieser kontinuierliche Austausch mit der Stadtspitze, der Universität und weiteren Akteuren in der **Metropolregion Rhein-Neckar** bildet bis heute einen wichtigen Pfeiler unserer Arbeit im Heidelberger Global-Shapers-Hub.
+In der offenen Diskussionsrunde spannten wir den Bogen von kommunaler Nachhaltigkeit und struktureller Transformation über zeitgemäße politische Kommunikation bis hin zu konkreten Do-Tank-Formaten, mit denen junge Menschen eigene Lösungsansätze direkt in der Stadtgesellschaft erproben können. Dieser kontinuierliche Austausch mit der Stadtspitze, der Universität und weiteren Akteuren in der Metropolregion Rhein-Neckar bildet bis heute einen wichtigen Pfeiler unserer Arbeit im Heidelberger Global-Shapers-Hub.

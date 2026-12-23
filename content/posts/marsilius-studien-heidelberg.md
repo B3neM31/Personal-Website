@@ -17,11 +17,11 @@ external_label: ""
 
 Gesetze regeln nahezu jeden Lebensbereich – doch im klassischen juristischen Studium bleibt der systematische Blick auf die gesellschaftlichen, wirtschaftlichen und naturwissenschaftlichen Realitäten, die das Recht steuern soll, häufig im Hintergrund. Dabei lässt sich gutes Recht weder überzeugend auslegen noch klug fortentwickeln, wenn man die Funktionslogik der geregelten Sachbereiche kaum kennt.
 
-Um diese Brücke bewusst zu schlagen, habe ich über zwei Jahre hinweg das interdisziplinäre Ergänzungsstudium (**Marsilius-Studien**) am **Marsilius-Kolleg der Universität Heidelberg** absolviert.
+Um diese Brücke bewusst zu schlagen, habe ich über zwei Jahre hinweg das interdisziplinäre Ergänzungsstudium (Marsilius-Studien) am Marsilius-Kolleg der Universität Heidelberg absolviert.
 
 ## Ökonomie, Nachhaltigkeit und Sozialbindung von Unternehmen
 
-Statt reiner Normexegese standen in den Seminaren und Arbeitsphasen unter anderem **Volkswirtschaftslehre** und **Nachhaltigkeitsstrategien** im Mittelpunkt – ein Impuls, der später auch in meinen Entschluss mündete, Volkswirtschaftslehre als reguläres Zweitstudium aufzunehmen. Den inhaltlichen Schlusspunkt bildete ein **Abschlusskolloquium zu sozialen Unternehmen und der Sozialbindung von Unternehmen**, in dem gesellschaftsrechtliche Organisationsformen unmittelbar mit ökonomischen Anreizstrukturen und gesellschaftlicher Wirkung zusammengeführt wurden.
+Statt reiner Normexegese standen in den Seminaren und Arbeitsphasen unter anderem Volkswirtschaftslehre und Nachhaltigkeitsstrategien im Mittelpunkt – ein Impuls, der später auch in meinen Entschluss mündete, Volkswirtschaftslehre als reguläres Zweitstudium aufzunehmen. Den inhaltlichen Schlusspunkt bildete ein Abschlusskolloquium zu sozialen Unternehmen und der Sozialbindung von Unternehmen, in dem gesellschaftsrechtliche Organisationsformen unmittelbar mit ökonomischen Anreizstrukturen und gesellschaftlicher Wirkung zusammengeführt wurden.
 
 ## Fazit für das eigene Rechtsverständnis
 

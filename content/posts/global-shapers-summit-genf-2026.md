@@ -14,7 +14,7 @@ external_label: Zu Global Shapers Heidelberg
 
 ## Auftakt zum Amtsjahr als Curator (2026/27)
 
-Mit dem 1. Juli 2026 begann mein Amtsjahr als **Curator** des **Global Shapers Heidelberg Hub**. Unmittelbar zum Start dieses Jahres kam die weltweite Gemeinschaft neu gewählter Kuratorinnen und Kuratoren in Genf zum **Global Shapers Annual Summit 2026 (#GSAS2026)** zusammen, ausgerichtet von der **World Intellectual Property Organization (WIPO)** und dem **World Economic Forum (WEF)**.
+Mit dem 1. Juli 2026 begann mein Amtsjahr als Curator des Global Shapers Heidelberg Hub. Unmittelbar zum Start dieses Jahres kam die weltweite Gemeinschaft neu gewählter Kuratorinnen und Kuratoren in Genf zum Global Shapers Annual Summit 2026 (#GSAS2026) zusammen, ausgerichtet von der World Intellectual Property Organization (WIPO) und dem World Economic Forum (WEF).
 
 ## Lokale Wirkung und internationale Vernetzung
 
@@ -24,4 +24,4 @@ Das Treffen in Genf führte eindrücklich vor Augen, was die Global Shapers Comm
 
 ## Schwerpunkte für die Arbeit in Heidelberg und der Region
 
-Aus Genf habe ich vor allem konkrete Impulse für die Weiterentwicklung unserer Hub-Arbeit in Heidelberg mitgenommen. Neben bestehenden Initiativen – von Informationsveranstaltungen für benachteiligte Studierende bis hin zu Projekten wie dem *Heidelberg Biotech Simulator* – steht im Amtsjahr 2026/27 insbesondere die engere regionale Zusammenarbeit innerhalb der *Alpine-Arc*-Region im Fokus, allen voran mit unseren eng verbundenen Nachbar-Hubs in **Frankfurt** und **Stuttgart**.
+Aus Genf habe ich vor allem konkrete Impulse für die Weiterentwicklung unserer Hub-Arbeit in Heidelberg mitgenommen. Neben bestehenden Initiativen – von Informationsveranstaltungen für benachteiligte Studierende bis hin zu Projekten wie dem *Heidelberg Biotech Simulator* – steht im Amtsjahr 2026/27 insbesondere die engere regionale Zusammenarbeit innerhalb der *Alpine-Arc*-Region im Fokus, allen voran mit unseren eng verbundenen Nachbar-Hubs in Frankfurt und Stuttgart.

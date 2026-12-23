@@ -11,7 +11,7 @@ summary: Engagement bei be.boosted e.V. im Fundraising und als Regionalverantwor
 
 ## Überblick
 
-Seit September 2024 engagiere ich mich bei **be.boosted e.V.** und habe von **09/2024 bis 04/2025** das **LiMUN Fellowship** absolviert.
+Seit September 2024 engagiere ich mich bei be.boosted e.V. und habe von 09/2024 bis 04/2025 das LiMUN Fellowship absolviert.
 
 ## Schwerpunkte & Aufgaben
 

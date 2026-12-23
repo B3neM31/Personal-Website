@@ -15,10 +15,10 @@ external_label: ""
 
 ## Politikberatung aus junger Perspektive
 
-Im Rahmen der **Jugend-Enquete-Kommission 2022** des **Jugend-Enquete-Kommission e.V.** erarbeiteten wir über mehrere Monate hinweg ein umfassendes **Policy Paper zum Thema Cybermobbing** mit konkreten rechtspolitischen, präventiven und pädagogischen Handlungsempfehlungen.
+Im Rahmen der Jugend-Enquete-Kommission 2022 des Jugend-Enquete-Kommission e.V. erarbeiteten wir über mehrere Monate hinweg ein umfassendes Policy Paper zum Thema Cybermobbing mit konkreten rechtspolitischen, präventiven und pädagogischen Handlungsempfehlungen.
 
-Am **17. März 2023** durften wir unsere Ergebnisse in Berlin im Deutschen Bundestag persönlich an die Bundestagsabgeordneten **Emilia Fester** (Bündnis 90/Die Grünen) und **Daniel Baldy** (SPD) übergeben und im Detail vorstellen.
+Am 17. März 2023 durften wir unsere Ergebnisse in Berlin im Deutschen Bundestag persönlich an die Bundestagsabgeordneten Emilia Fester (Bündnis 90/Die Grünen) und Daniel Baldy (SPD) übergeben und im Detail vorstellen.
 
 ## Schutz im digitalen Raum und strukturelle Jugendpartizipation
 
-Neben den konkreten Regelungs- und Präventionsvorschlägen gegen digitale Gewalt im Netz stand im Gespräch mit den Abgeordneten eine grundsätzliche institutionelle Frage im Raum: Wie lässt sich **Jugendpartizipation in der Bundespolitik** dauerhaft so verankern, dass junge Menschen bei Gesetzgebungsvorhaben, die ihre digitale und schulische Lebenswelt unmittelbar betreffen, frühzeitig und substanziell gehört werden? Die Übergabe im Bundestag war für mich ein früher und prägender Berührungspunkt an der Schnittstelle von Digitalpolitik, Rechtsetzung und zivilgesellschaftlichem Engagement.
+Neben den konkreten Regelungs- und Präventionsvorschlägen gegen digitale Gewalt im Netz stand im Gespräch mit den Abgeordneten eine grundsätzliche institutionelle Frage im Raum: Wie lässt sich Jugendpartizipation in der Bundespolitik dauerhaft so verankern, dass junge Menschen bei Gesetzgebungsvorhaben, die ihre digitale und schulische Lebenswelt unmittelbar betreffen, frühzeitig und substanziell gehört werden? Die Übergabe im Bundestag war für mich ein früher und prägender Berührungspunkt an der Schnittstelle von Digitalpolitik, Rechtsetzung und zivilgesellschaftlichem Engagement.

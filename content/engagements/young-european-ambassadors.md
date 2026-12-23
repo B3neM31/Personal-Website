@@ -11,7 +11,7 @@ summary: Engagement als Young European Ambassador (09/2023 – 09/2026) zu europ
 
 ## Überblick
 
-Von September 2023 bis September 2026 war ich als **Young European Ambassador** aktiv.
+Von September 2023 bis September 2026 war ich als Young European Ambassador aktiv.
 
 ## Schwerpunkte & Aufgaben
 

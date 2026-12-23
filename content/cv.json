@@ -179,18 +179,6 @@
       ]
     },
     {
-      "zeitraum": "09 / 2023 – 09 / 2026",
-      "titel": "Young European Ambassador",
-      "logo": "assets/images/logos/yea.png",
-      "detail_slug": "young-european-ambassadors",
-      "website_url": "https://euneighbourseast.eu/young-european-ambassadors/",
-      "website_label": "Website der Young European Ambassadors",
-      "details": [
-        "Veranstaltungen zu den östlichen Nachbarn",
-        "Entsendung zum European Forum of Young Leaders"
-      ]
-    },
-    {
       "zeitraum": "04 / 2023 –",
       "titel": "Global Shapers Heidelberg",
       "logo": "assets/images/logos/global-shapers.png",
@@ -204,6 +192,167 @@
         "Vorstandsressort: Organisatorisches und Recht",
         "Informationsveranstaltungen für benachteiligte Studenten",
         "Verbindung mit Universität und anderen zentralen Stakeholdern in der Metropolregion Rhein-Neckar"
+      ]
+    }
+  ],
+  "ehemalige_engagements": [
+    {
+      "zeitraum": "09 / 2023 – 09 / 2026",
+      "titel": "Young European Ambassador",
+      "logo": "assets/images/logos/yea.png",
+      "detail_slug": "young-european-ambassadors",
+      "website_url": "https://euneighbourseast.eu/young-european-ambassadors/",
+      "website_label": "Website der Young European Ambassadors",
+      "details": [
+        "Veranstaltungen zu den östlichen Nachbarn",
+        "Entsendung zum European Forum of Young Leaders"
+      ]
+    },
+    {
+      "zeitraum": "[Zeitraum ergänzen]",
+      "titel": "Zukunftstag",
+      "institution": "Initiative für wirtschaftliche Jugendbildung",
+      "logo": "assets/images/logos/zukunftstag.svg",
+      "detail_slug": "zukunftstag",
+      "website_url": "https://www.zukunftstag.org/",
+      "website_label": "Website des Zukunftstags",
+      "details": [
+        "Kurzbeschreibung folgt"
+      ]
+    },
+    {
+      "zeitraum": "[Zeitraum ergänzen]",
+      "titel": "Young European Professionals",
+      "logo": "assets/images/logos/yep.png",
+      "detail_slug": "young-european-professionals",
+      "website_url": "https://youngeuropeanprofessionals.de/",
+      "website_label": "Website der Young European Professionals",
+      "details": [
+        "Kurzbeschreibung folgt"
+      ]
+    }
+  ],
+  "stipendien": [
+    {
+      "zeitraum": "06 / 2026",
+      "titel": "Blankenburg-Stipendium",
+      "institution": "Studierendenforum im Tönissteiner Kreis e.V.",
+      "logo": "assets/images/logos/toenissteiner.png",
+      "website_url": "https://www.toenissteiner-kreis.de/",
+      "website_label": "Zum Tönissteiner Kreis",
+      "details": [
+        "Kurzzeit-Auslandsförderung über das Studierendenforum im Tönissteiner Kreis e.V. (u. a. Sommerkurs am Europäischen Hochschulinstitut in Florenz)"
+      ]
+    },
+    {
+      "zeitraum": "08 / 2025 –",
+      "titel": "Stipendium",
+      "institution": "European Academic Foundation",
+      "logo": "assets/images/logos/eaf.png",
+      "website_url": "https://eaf.eu/",
+      "website_label": "Zur European Academic Foundation",
+      "details": [
+        "Ideelle und akademische Förderung"
+      ]
+    },
+    {
+      "zeitraum": "08 / 2025 – 05 / 2026",
+      "titel": "ERASMUS+",
+      "institution": "Europäische Union (ERASMUS+)",
+      "logo": "assets/images/logos/eu-erasmus.svg",
+      "website_url": "https://erasmus-plus.ec.europa.eu/de",
+      "website_label": "Infos zu ERASMUS+",
+      "details": [
+        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
+      ]
+    },
+    {
+      "zeitraum": "2025 / 2026",
+      "titel": "Auslandsförderung",
+      "institution": "Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung",
+      "logo": "assets/images/logos/schmittmann-wahlen.png",
+      "website_url": "https://www.schmittmann-wahlen-stiftung.de/",
+      "website_label": "Zur Schmittmann-Wahlen-Stiftung",
+      "details": [
+        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
+      ]
+    },
+    {
+      "zeitraum": "2025 / 2026",
+      "titel": "Auslandsförderung",
+      "institution": "Kallan PartG",
+      "logo": "assets/images/logos/kallan-partg.svg",
+      "website_url": "https://www.kallan-legal.de/",
+      "website_label": "Zu Kallan Legal",
+      "details": [
+        "Auslandsförderung für die nordischen Länder (Universitetet i Oslo)"
+      ]
+    },
+    {
+      "zeitraum": "2025 / 2026",
+      "titel": "Auslandsstipendium",
+      "institution": "Adam-Haker-Stiftung",
+      "logo": "assets/images/logos/dsz.svg",
+      "website_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/adam-haker-stiftung",
+      "website_label": "Zur Adam-Haker-Stiftung",
+      "details": [
+        "Auslandsförderung für das Studienjahr an der Universitetet i Oslo"
+      ]
+    },
+    {
+      "zeitraum": "2024 / 2025",
+      "titel": "Stipendium",
+      "institution": "Studienstiftung ius vivum",
+      "logo": "",
+      "website_url": "http://studienstiftung-iusvivum.de/",
+      "website_label": "Zur Studienstiftung ius vivum",
+      "details": [
+        "Projektförderung für wissenschaftliche Arbeit mit Bezug zum bürgerlichen Recht"
+      ]
+    },
+    {
+      "zeitraum": "2024",
+      "titel": "Stipendium (Social Factor)",
+      "institution": "Linklaters",
+      "logo": "assets/images/logos/linklaters.svg",
+      "website_url": "https://careers.linklaters.com/de-de/early-careers/stipendienprogramm",
+      "website_label": "Zum Linklaters-Stipendienprogramm",
+      "details": [
+        "Förderung im Rahmen des Kriteriums Social Factor"
+      ]
+    },
+    {
+      "zeitraum": "06 / 2023 –",
+      "titel": "Studienförderung",
+      "institution": "Konrad-Adenauer-Stiftung",
+      "logo": "assets/images/logos/kas.svg",
+      "website_url": "https://campus.kas.de/de/home",
+      "website_label": "Zur Konrad-Adenauer-Stiftung",
+      "details": [
+        "Studien-, Lebenshaltungs-, Auslands- und ideelle Förderung",
+        "U. a. Unterstützung des Sommerkurses am Europäischen Hochschulinstitut (06/2026) und der Winterkurse an der Haager Akademie für Völkerrecht (01/2026)"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2022 – 09 / 2023",
+      "titel": "Stipendium",
+      "institution": "Ferry-Porsche-Stiftung",
+      "logo": "assets/images/logos/ferry-porsche.png",
+      "website_url": "https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024",
+      "website_label": "Zur Ferry-Porsche-Stiftung",
+      "details": [
+        "Anschlussförderung nach Auszeichnung mit dem Ferry-Porsche-Preis beim Abitur (Peutinger Gymnasium Ellwangen)"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2022 – 06 / 2023",
+      "titel": "Studienförderung",
+      "institution": "Stiftung der deutschen Wirtschaft (sdw)",
+      "logo": "assets/images/logos/sdw.svg",
+      "website_url": "https://www.sdw.org/",
+      "website_label": "Zur Stiftung der deutschen Wirtschaft",
+      "details": [
+        "Studien- und ideelle Förderung in der Anfangsphase des Studiums vor dem Wechsel zur Konrad-Adenauer-Stiftung"
       ]
     }
   ],
@@ -233,12 +382,21 @@
         "url": ""
       }
     ],
-    "stipendien_kurz": [
-      "European Academic Foundation (08/2025–)",
-      "Konrad-Adenauer-Stiftung (06/2023–)",
-      "Stiftung der deutschen Wirtschaft (09/2022–06/2023)",
-      "Ferry-Porsche-Stiftung (09/2022–09/2023)"
-    ],
-    "freizeitaktivitaeten": "Schlagwerk und Posaune in Orchestern (u. a. Bläserphilharmonie Ostalb, Musikverein Stödtlen, Städtisches Orchester Ellwangen); Lesen verschiedener Genres; Training für Hyrox"
+    "freizeitaktivitaeten": "Schlagwerk und Posaune in Orchestern (u. a. Bläserphilharmonie Ostalb, Musikverein Stödtlen, Städtisches Orchester Ellwangen); Lesen verschiedener Genres; Training für Hyrox",
+    "freizeitaktivitaeten_items": [
+      {
+        "text": "Schlagwerk und Posaune in Orchestern (u. a. Bläserphilharmonie Ostalb, Musikverein Stödtlen, Städtisches Orchester Ellwangen)",
+        "link_url": "musik.html",
+        "link_label": "Bilder & Eindrücke"
+      },
+      {
+        "text": "Lesen verschiedener Genres",
+        "link_url": "buecher/index.html",
+        "link_label": "Bücher-Blog"
+      },
+      {
+        "text": "Training für Hyrox"
+      }
+    ]
   }
 }

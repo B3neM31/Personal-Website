@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Stipendien — Benedikt Meier</title>
-  <meta name="description" content="Stipendien-Kompass mit eigenen Stationen und weiteren Fördermöglichkeiten zur Orientierung für Studierende und Erstakademiker.">
+  <meta name="description" content="Filterbare Übersicht zu Stipendien und Förderprogrammen für Studierende, Promovierende und Erstakademiker:innen.">
   <meta name="robots" content="index, follow, noai, noimageai">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
@@ -31,124 +31,64 @@
 <div class="page-intro">
   <p class="eyebrow">Stipendien-Kompass</p>
   <h1>Stipendien &amp; Fördermöglichkeiten</h1>
-  <p class="lead">Als Erstakademiker habe ich früh gemerkt, dass der Zugang zu Stipendien oft nicht an der Eignung scheitert, sondern daran, dass man die Programme schlicht nicht kennt. Diese Sammlung soll dir Orientierung geben und zur Bewerbung ermutigen: Sie verbindet eigene Stationen mit weiteren Programmen aus meiner Recherche – jeweils mit einem direkten Link zu offiziellen Informationen.</p>
+  <p class="lead">Als Erstakademiker habe ich früh gemerkt, dass der Zugang zu Stipendien oft nicht an der Eignung scheitert, sondern daran, dass man die Programme schlicht nicht kennt. Diese Sammlung soll dir Orientierung geben und zur Bewerbung ermutigen.</p>
 </div>
 
-<div class="legend-bar" aria-label="Farblegende">
-  <span class="legend-item"><span class="legend-swatch legend-swatch--eigen" aria-hidden="true"></span> Eigene Förderung / eigene Station (11)</span>
-  <span class="legend-item"><span class="legend-swatch legend-swatch--moeglich" aria-hidden="true"></span> Weitere Fördermöglichkeit zur Orientierung (49)</span>
+<div class="notice-box" role="note">
+  Hinweis (ohne Gewähr): Alle Angaben zu Programmen, Förderkriterien, Zielgruppen und Bewerbungsfristen wurden nach bestem Wissen zusammengestellt, erfolgen jedoch ohne Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Maßgeblich sind ausschließlich die offiziellen Informationen der jeweiligen Vergabestellen.
 </div>
 
-<div class="scholarship-controls">
-  <div class="filter-bar" role="group" aria-label="Stipendien filtern">
-    <button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle (60)</button>
-    <button type="button" class="filter-btn" data-filter="eigen" aria-pressed="false">Eigene Förderungen (11)</button>
-    <button type="button" class="filter-btn" data-filter="moeglich" aria-pressed="false">Weitere Möglichkeiten (49)</button>
+<section class="scholarship-filters" aria-label="Stipendien filtern">
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="stip-search">Suche</label>
+      <input type="search" id="stip-search" class="search-input" placeholder="Stichwort (z. B. Jura, USA, Oxford)...">
+    </div>
+    <div class="filter-field">
+      <label for="filter-foerderart">Förderart</label>
+      <select id="filter-foerderart" class="filter-select">
+        <option value="">Alle</option><option value="Studienförderung">Studienförderung (29)</option><option value="Auslandsförderung">Auslandsförderung (29)</option><option value="Vollstipendium">Vollstipendium (5)</option><option value="Forschungs- &amp; Promotionsförderung">Forschungs- &amp; Promotionsförderung (8)</option><option value="Projekt- &amp; Reiseförderung">Projekt- &amp; Reiseförderung (11)</option><option value="Ideelle Förderung &amp; Netzwerk">Ideelle Förderung &amp; Netzwerk (7)</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filter-fachrichtung">Fachrichtung</label>
+      <select id="filter-fachrichtung" class="filter-select">
+        <option value="">Alle</option><option value="Alle Fachrichtungen">Alle Fachrichtungen (34)</option><option value="Rechtswissenschaften">Rechtswissenschaften (9)</option><option value="Wirtschaftswissenschaften">Wirtschaftswissenschaften (7)</option><option value="MINT &amp; Technik">MINT &amp; Technik (9)</option><option value="Geistes- &amp; Sozialwissenschaften">Geistes- &amp; Sozialwissenschaften (9)</option><option value="Medizin">Medizin (3)</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filter-studienphase">Studienphase</label>
+      <select id="filter-studienphase" class="filter-select">
+        <option value="">Alle</option><option value="Studium (Bachelor / Staatsexamen)">Studium (Bachelor / Staatsexamen) (37)</option><option value="Master / LL.M.">Master / LL.M. (47)</option><option value="Promotion">Promotion (20)</option><option value="Postdoc">Postdoc (11)</option><option value="Berufstätige">Berufstätige (2)</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filter-region">Region / Ziel</label>
+      <select id="filter-region" class="filter-select">
+        <option value="">Alle</option><option value="Deutschland">Deutschland (32)</option><option value="Europa">Europa (4)</option><option value="Vereinigtes Königreich (UK)">Vereinigtes Königreich (UK) (6)</option><option value="USA &amp; Kanada">USA &amp; Kanada (6)</option><option value="Weltweit / Ausland">Weltweit / Ausland (19)</option>
+      </select>
+    </div>
+    <div class="filter-field">
+      <label for="filter-frist">Bewerbungsfrist</label>
+      <select id="filter-frist" class="filter-select">
+        <option value="">Alle</option><option value="Laufend / ohne feste Frist">Laufend / ohne feste Frist (22)</option><option value="Feste Jahresfrist">Feste Jahresfrist (7)</option><option value="Vorlaufzeit vor Beginn">Vorlaufzeit vor Beginn (3)</option><option value="Je nach Programm / Website prüfen">Je nach Programm / Website prüfen (28)</option>
+      </select>
+    </div>
   </div>
-  <input type="search" id="stip-search" class="search-input" placeholder="Suchen (z. B. Jura, USA, Ausland)..." aria-label="Stipendien durchsuchen">
-</div>
+  <div class="filter-toolbar">
+    <label class="filter-checkbox">
+      <input type="checkbox" id="filter-include-all-fields" checked>
+      <span>Programme für „Alle Fachrichtungen“ bei Fachwahl mit anzeigen</span>
+    </label>
+    <div class="filter-status">
+      <span id="stip-count" class="filter-count" aria-live="polite">60 von 60 Programmen</span>
+      <button type="button" id="stip-reset" class="btn btn-sm">Filter zurücksetzen</button>
+    </div>
+  </div>
+</section>
 
 <div class="scholarship-list">
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="studienförderung (allgemein) konrad-adenauer-stiftung studienförderung · lebenshaltung · auslandsförderung · ideelle förderung alle fachrichtungen · studierende · deutschland   ideelle mitarbeit; u. a. unterstützung des sommerkurses (europäisches hochschulinstitut, 06/2026) und der winterkurse (haager akademie, 01/2026).">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">06/2023 – laufend</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/kas.svg" alt="Logo Konrad-Adenauer-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Studienförderung (allgemein)</h2>
-        <div class="scholarship-inst">Konrad-Adenauer-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Lebenshaltung · Auslandsförderung · Ideelle Förderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland</dd><dt>Kontext</dt><dd>Ideelle Mitarbeit; u. a. Unterstützung des Sommerkurses (Europäisches Hochschulinstitut, 06/2026) und der Winterkurse (Haager Akademie, 01/2026).</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://campus.kas.de/de/home" rel="noopener noreferrer">Zur Konrad-Adenauer-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="stipendium european academic foundation ideelle förderung · akademische förderung alle fachrichtungen · studierende · europa   aufnahme in die förderung ab 08/2025.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">08/2025 – laufend</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/eaf.png" alt="Logo European Academic Foundation" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">European Academic Foundation</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Ideelle Förderung · Akademische Förderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Europa</dd><dt>Kontext</dt><dd>Aufnahme in die Förderung ab 08/2025.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://eaf.eu/" rel="noopener noreferrer">Zur European Academic Foundation &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="erasmus+ europäische union (erasmus+) auslandsförderung alle fachrichtungen · studierende · europa (partnerhochschulen)   auslandsjahr an der universitetet i oslo (ll.m.-kurse ict-recht, circleeu, studienarbeit im europäischen gesellschaftsrecht).">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">08/2025 – 06/2026</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/eu-erasmus.svg" alt="Logo Europäische Union (ERASMUS+)" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>ERASMUS+</h2>
-        <div class="scholarship-inst">Europäische Union (ERASMUS+)</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Europa (Partnerhochschulen)</dd><dt>Kontext</dt><dd>Auslandsjahr an der Universitetet i Oslo (LL.M.-Kurse ICT-Recht, CircleEU, Studienarbeit im Europäischen Gesellschaftsrecht).</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://erasmus-plus.ec.europa.eu/de" rel="noopener noreferrer">Infos zu ERASMUS+ &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="auslandsförderung benedikt-und-helene-schmittmann-wahlen-stiftung auslandsförderung alle fachrichtungen · studierende · ausland   abschlussbericht zum auslandsjahr an der universitetet i oslo.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">2025/2026</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/schmittmann-wahlen.png" alt="Logo Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Auslandsförderung</h2>
-        <div class="scholarship-inst">Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Ausland</dd><dt>Kontext</dt><dd>Abschlussbericht zum Auslandsjahr an der Universitetet i Oslo.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.schmittmann-wahlen-stiftung.de/" rel="noopener noreferrer">Zur Schmittmann-Wahlen-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="auslandsförderung kallan partg auslandsförderung (nordische länder) rechtswissenschaften · studierende · nordische länder   auslandsjahr an der universitetet i oslo; abschlussbericht nach ende des aufenthalts.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">2025/2026</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/kallan-partg.svg" alt="Logo Kallan PartG" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Auslandsförderung</h2>
-        <div class="scholarship-inst">Kallan PartG</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (nordische Länder)</dd><dt>Zielgruppe</dt><dd>Rechtswissenschaften · Studierende · Nordische Länder</dd><dt>Kontext</dt><dd>Auslandsjahr an der Universitetet i Oslo; Abschlussbericht nach Ende des Aufenthalts.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.kallan-legal.de/" rel="noopener noreferrer">Zu Kallan Legal &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="auslandsstipendium / auslandsförderung adam-haker-stiftung auslandsförderung alle fachrichtungen · studierende · ausland mind. 3 monate vor beginn  abschlussbericht zum auslandsjahr an der universitetet i oslo.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">2025/2026</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Vorlaufzeit vor Beginn" data-search="auslandsstipendium / auslandsförderung adam-haker-stiftung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland  vorlaufzeit vor beginn mind. 3 monate vor beginn ">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Adam-Haker-Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -157,129 +97,13 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Ausland</dd><dt>Frist</dt><dd>Mind. 3 Monate vor Beginn</dd><dt>Kontext</dt><dd>Abschlussbericht zum Auslandsjahr an der Universitetet i Oslo.</dd>
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Mind. 3 Monate vor Beginn</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/adam-haker-stiftung" rel="noopener noreferrer">Zur Adam-Haker-Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="blankenburg-stipendium studierendenforum im tönissteiner kreis e.v. projektförderung · auslandsförderung (kurzzeit bis 4 monate, daad-satz) alle fachrichtungen · studierende · ausland (bis 4 monate) laufend (jahresanfang empfohlen) fördermittel können im jahresverlauf ausgeschöpft sein; eine frühzeitige antragstellung wird empfohlen. kurzzeitförderung über das studierendenforum im tönissteiner kreis e.v.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">Kurzzeitaufenthalt</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/toenissteiner.png" alt="Logo Studierendenforum im Tönissteiner Kreis e.V." width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Blankenburg-Stipendium</h2>
-        <div class="scholarship-inst">Studierendenforum im Tönissteiner Kreis e.V.</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Projektförderung · Auslandsförderung (Kurzzeit bis 4 Monate, DAAD-Satz)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Ausland (bis 4 Monate)</dd><dt>Frist</dt><dd>Laufend (Jahresanfang empfohlen)</dd><dt>Kontext</dt><dd>Kurzzeitförderung über das Studierendenforum im Tönissteiner Kreis e.V.</dd><dt>Hinweis</dt><dd>Fördermittel können im Jahresverlauf ausgeschöpft sein; eine frühzeitige Antragstellung wird empfohlen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.toenissteiner-kreis.de/" rel="noopener noreferrer">Zum Tönissteiner Kreis &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="stipendium studienstiftung ius vivum projektförderung rechtswissenschaften (bürgerliches recht) · studierende · deutschland   wissenschaftliche arbeit mit bezug zum bürgerlichen recht.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">2024/2025</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ius-vivum.svg" alt="Logo Studienstiftung ius vivum" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">Studienstiftung ius vivum</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Projektförderung</dd><dt>Zielgruppe</dt><dd>Rechtswissenschaften (bürgerliches Recht) · Studierende · Deutschland</dd><dt>Kontext</dt><dd>Wissenschaftliche Arbeit mit Bezug zum bürgerlichen Recht.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="http://studienstiftung-iusvivum.de/" rel="noopener noreferrer">Zur Studienstiftung ius vivum &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="stipendium linklaters buchgutschein (social factor) rechtswissenschaften · studierende · deutschland   förderung im rahmen des kriteriums social factor.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">2024</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/linklaters.svg" alt="Logo Linklaters" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">Linklaters</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Buchgutschein (Social Factor)</dd><dt>Zielgruppe</dt><dd>Rechtswissenschaften · Studierende · Deutschland</dd><dt>Kontext</dt><dd>Förderung im Rahmen des Kriteriums Social Factor.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://careers.linklaters.com/de-de/early-careers/stipendienprogramm" rel="noopener noreferrer">Zum Linklaters-Stipendienprogramm &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="stipendium ferry-porsche-stiftung lebenshaltung alle fachrichtungen · studienanfänger · deutschland (ferry-porsche-preis)   anschlussförderung nach auszeichnung mit dem ferry-porsche-preis beim abitur (peutinger gymnasium ellwangen).">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">09/2022 – 09/2023</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/ferry-porsche.png" alt="Logo Ferry-Porsche-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">Ferry-Porsche-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Lebenshaltung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studienanfänger · Deutschland (Ferry-Porsche-Preis)</dd><dt>Kontext</dt><dd>Anschlussförderung nach Auszeichnung mit dem Ferry-Porsche-Preis beim Abitur (Peutinger Gymnasium Ellwangen).</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024" rel="noopener noreferrer">Zur Ferry-Porsche-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--eigen" data-kategorie="eigen" data-search="studienförderung stiftung der deutschen wirtschaft (sdw) studienförderung · ideelle förderung alle fachrichtungen · studierende &amp; promovierende · deutschland   förderung in der anfangsphase des studiums vor dem wechsel zur konrad-adenauer-stiftung.">
-    <div class="scholarship-top">
-      <span class="tag tag-eigen">Eigene Förderung</span>
-      <span class="meta">09/2022 – 06/2023</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/sdw.svg" alt="Logo Stiftung der deutschen Wirtschaft (sdw)" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Studienförderung</h2>
-        <div class="scholarship-inst">Stiftung der deutschen Wirtschaft (sdw)</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Ideelle Förderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende &amp; Promovierende · Deutschland</dd><dt>Kontext</dt><dd>Förderung in der Anfangsphase des Studiums vor dem Wechsel zur Konrad-Adenauer-Stiftung.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.sdw.org/" rel="noopener noreferrer">Zur Stiftung der deutschen Wirtschaft &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stiftung kstv bavaria verband der freunde der universität freiburg studienförderung alle fachrichtungen · master · universität freiburg keine feste frist (laufend) vergabe nur, sofern kein anderes stipendium bezogen wird. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kstv-bavaria.svg" alt="Logo Verband der Freunde der Universität Freiburg" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stiftung KSTV Bavaria</h2>
-        <div class="scholarship-inst">Verband der Freunde der Universität Freiburg</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Master · Universität Freiburg</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Vergabe nur, sofern kein anderes Stipendium bezogen wird.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.freunde.uni-freiburg.de/" rel="noopener noreferrer">Weiterführende Infos &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stiftungsfonds der alexander von humboldt stiftung alexander von humboldt stiftung studienförderung · forschungsförderung alle fachrichtungen · promotion &amp; postdoc · deutschland (international) keine feste frist (laufend) richtet sich an internationale wissenschaftlerinnen und wissenschaftler mit forschungsaufenthalt in deutschland. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Forschungs- &amp; Promotionsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Promotion|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stiftungsfonds der alexander von humboldt stiftung alexander von humboldt stiftung studienförderung forschungs- &amp; promotionsförderung alle fachrichtungen  promotion postdoc deutschland deutschland (für internationale forschende) laufend / ohne feste frist keine feste frist (laufend) richtet sich an internationale wissenschaftlerinnen und wissenschaftler mit forschungsaufenthalt in deutschland.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/avh-stiftungsfonds.svg" alt="Logo Alexander von Humboldt Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -288,322 +112,13 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Forschungsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Promotion &amp; Postdoc · Deutschland (international)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Richtet sich an internationale Wissenschaftlerinnen und Wissenschaftler mit Forschungsaufenthalt in Deutschland.</dd>
+      <dt>Förderart</dt><dd>Studienförderung · Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland (für internationale Forschende)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Richtet sich an internationale Wissenschaftlerinnen und Wissenschaftler mit Forschungsaufenthalt in Deutschland.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.humboldt-foundation.de/" rel="noopener noreferrer">Zur Humboldt-Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="bischof hemmerle wissenschaftspreis verband der freunde der universität freiburg wissenschaftspreis theologie · studierende &amp; graduierte · universität freiburg keine feste frist (laufend) details zur aktuellen ausschreibung bitte direkt beim verband prüfen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/bischof-hemmerle.svg" alt="Logo Verband der Freunde der Universität Freiburg" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Bischof Hemmerle Wissenschaftspreis</h2>
-        <div class="scholarship-inst">Verband der Freunde der Universität Freiburg</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Wissenschaftspreis</dd><dt>Zielgruppe</dt><dd>Theologie · Studierende &amp; Graduierte · Universität Freiburg</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Details zur aktuellen Ausschreibung bitte direkt beim Verband prüfen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.freunde.uni-freiburg.de/" rel="noopener noreferrer">Zum Verband der Freunde &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendium stiftungsfonds martin-buber-gesellschaft der forschungsstipendiaten in den geistes-, kultur- und sozialwissenschaften forschungsförderung · studienförderung geistes-, kultur- &amp; sozialwissenschaften · promotion &amp; postdoc · deutschland / israel keine feste frist (laufend) fördert wissenschaftlerinnen und wissenschaftler aus israel und deutschland. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/martin-buber-gesellschaft.svg" alt="Logo Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Forschungsförderung · Studienförderung</dd><dt>Zielgruppe</dt><dd>Geistes-, Kultur- &amp; Sozialwissenschaften · Promotion &amp; Postdoc · Deutschland / Israel</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fördert Wissenschaftlerinnen und Wissenschaftler aus Israel und Deutschland.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.stipendienlotse.de/" rel="noopener noreferrer">Recherche im Stipendienlotse &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="forschungsstipendium dr. musat v. bodnarescu-stiftung forschungsförderung · studienförderung alle fachrichtungen · promotion &amp; postdoc · deutschland (aus rumänien) keine feste frist (laufend) richtet sich an rumänische nachwuchswissenschaftlerinnen und -wissenschaftler. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Dr. Musat V. Bodnarescu-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Forschungsstipendium</h2>
-        <div class="scholarship-inst">Dr. Musat V. Bodnarescu-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Forschungsförderung · Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Promotion &amp; Postdoc · Deutschland (aus Rumänien)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Richtet sich an rumänische Nachwuchswissenschaftlerinnen und -wissenschaftler.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/" rel="noopener noreferrer">Zum Deutschen Stiftungszentrum &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="förderprogramme carl-duisberg-stiftung für internationale bildung und zusammenarbeit auslandsförderung · internationale bildung alle fachrichtungen · studierende &amp; graduierte · deutschland keine feste frist (laufend) aktuelle programmlinien bitte im stipendienlotse oder direkt bei der stiftung prüfen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/carl-duisberg-stiftung.svg" alt="Logo Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Förderprogramme</h2>
-        <div class="scholarship-inst">Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Internationale Bildung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende &amp; Graduierte · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Aktuelle Programmlinien bitte im Stipendienlotse oder direkt bei der Stiftung prüfen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.stipendienlotse.de/" rel="noopener noreferrer">Recherche im Stipendienlotse &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendienfonds stiftung &quot;stipendienfonds&quot; hermann-lietz-schulen studienförderung alle fachrichtungen · studierende · deutschland (hermann-lietz-schule) keine feste frist (laufend) die förderung ist an einen schulischen bezug zur hermann-lietz-schule gebunden. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/hermann-lietz-schulen.svg" alt="Logo Stiftung &quot;Stipendienfonds&quot; Hermann-Lietz-Schulen" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendienfonds</h2>
-        <div class="scholarship-inst">Stiftung &quot;Stipendienfonds&quot; Hermann-Lietz-Schulen</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland (Hermann-Lietz-Schule)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Die Förderung ist an einen schulischen Bezug zur Hermann-Lietz-Schule gebunden.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="http://www.altbuerger-hl.de/" rel="noopener noreferrer">Zur Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien hdi stiftung studienförderung (auf anfrage) alle fachrichtungen · studierende · deutschland keine feste frist (laufend) aktuelle ausschreibungen und förderkriterien bitte direkt bei der stiftung anfragen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo HDI Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">HDI Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung (auf Anfrage)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Aktuelle Ausschreibungen und Förderkriterien bitte direkt bei der Stiftung anfragen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/hdi-stiftung" rel="noopener noreferrer">Zur HDI Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien koelnmesse stiftung studienförderung alle fachrichtungen · studierende · deutschland (messewirtschaft) keine feste frist (laufend) voraussetzung ist ein thematischer bezug zur messewirtschaft. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Koelnmesse Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Koelnmesse Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland (Messewirtschaft)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Voraussetzung ist ein thematischer Bezug zur Messewirtschaft.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/koelnmesse-stiftung" rel="noopener noreferrer">Zur Koelnmesse Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien sachiko-shioda-krach stipendien stiftung auslandsförderung · studienförderung japanologie · studierende · deutschland / japan keine feste frist (laufend) förderschwerpunkt liegt auf vorhaben mit japan-bezug. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Sachiko-Shioda-Krach Stipendien Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Sachiko-Shioda-Krach Stipendien Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Studienförderung</dd><dt>Zielgruppe</dt><dd>Japanologie · Studierende · Deutschland / Japan</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Förderschwerpunkt liegt auf Vorhaben mit Japan-Bezug.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/sachiko-shioda-krach-stipendien-stiftung-japan" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien stipendienstiftung physik und mathematik studienförderung mathematik &amp; physik · studierende · deutschland keine feste frist (laufend) die stiftung wird vom deutschen stiftungszentrum im stifterverband verwaltet. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Stipendienstiftung Physik und Mathematik" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Stipendienstiftung Physik und Mathematik</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Mathematik &amp; Physik · Studierende · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Die Stiftung wird vom Deutschen Stiftungszentrum im Stifterverband verwaltet.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/" rel="noopener noreferrer">Zum Deutschen Stiftungszentrum &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien hochschulstiftung südwestfalen studienförderung alle fachrichtungen · studierende · fh südwestfalen keine feste frist (laufend) hochschulgebundenes förderangebot für studierende der fh südwestfalen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/hochschulstiftung-suedwestfalen.svg" alt="Logo Hochschulstiftung Südwestfalen" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Hochschulstiftung Südwestfalen</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · FH Südwestfalen</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Hochschulgebundenes Förderangebot für Studierende der FH Südwestfalen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.fh-swf.de/de/studieninteressierte/studienvorbereitung/finanzielles/bafoeg/_hochschulstiftung_suedwestfalen/hochschulstiftung_suedwestfalen.php" rel="noopener noreferrer">Zur Hochschulstiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien sto-stiftung studienförderung · ideelle förderung architektur, bauingenieurwesen &amp; handwerk · studierende · deutschland keine feste frist (laufend) umfasst auch das maler- und stuckateurhandwerk; programmübersicht auf der website. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/sto-stiftung.svg" alt="Logo Sto-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Sto-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Ideelle Förderung</dd><dt>Zielgruppe</dt><dd>Architektur, Bauingenieurwesen &amp; Handwerk · Studierende · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Umfasst auch das Maler- und Stuckateurhandwerk; Programmübersicht auf der Website.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://sto-stiftung.de/gefoerderte/ueberblick" rel="noopener noreferrer">Zur Sto-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="doktorandenstipendien quistorp-stiftung promotionsförderung wirtschaftswissenschaften · promotion · universität rostock auf anfrage das jährliche fördervolumen ist begrenzt. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Quistorp-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Doktorandenstipendien</h2>
-        <div class="scholarship-inst">Quistorp-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Promotionsförderung</dd><dt>Zielgruppe</dt><dd>Wirtschaftswissenschaften · Promotion · Universität Rostock</dd><dt>Frist</dt><dd>Auf Anfrage</dd><dt>Hinweis</dt><dd>Das jährliche Fördervolumen ist begrenzt.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/quistorp-stiftung" rel="noopener noreferrer">Zur Quistorp-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien prof. dr.-ing. erich müller-stiftung projektförderung · auslandsförderung maschinenbau &amp; elektrotechnik · master / forschung · deutschland jährlich (30.05.) vorzugsweise für forschungs- oder masterarbeiten im ausland (bachelor mindestens 2,5). ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Prof. Dr.-Ing. Erich Müller-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Prof. Dr.-Ing. Erich Müller-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Projektförderung · Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Maschinenbau &amp; Elektrotechnik · Master / Forschung · Deutschland</dd><dt>Frist</dt><dd>Jährlich (30.05.)</dd><dt>Hinweis</dt><dd>Vorzugsweise für Forschungs- oder Masterarbeiten im Ausland (Bachelor mindestens 2,5).</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/prof-dr-ing-erich-mueller-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien thomas gessmann-stiftung lebenshaltung · studienförderung technik &amp; naturwissenschaften · studierende · baden-württemberg jährlich (15.05. &amp; 15.11.) nachgewiesene bedürftigkeit erforderlich; antragstellung über die jeweilige universität. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Thomas Gessmann-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Thomas Gessmann-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Lebenshaltung · Studienförderung</dd><dt>Zielgruppe</dt><dd>Technik &amp; Naturwissenschaften · Studierende · Baden-Württemberg</dd><dt>Frist</dt><dd>Jährlich (15.05. &amp; 15.11.)</dd><dt>Hinweis</dt><dd>Nachgewiesene Bedürftigkeit erforderlich; Antragstellung über die jeweilige Universität.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/thomas-gessmann-stiftung" rel="noopener noreferrer">Zur Thomas Gessmann-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien gertrud-und-alexander-böhlig-stiftung forschungsförderung (max. 12 monate) christliche orientalistik · promotion &amp; postdoc · deutschland keine feste frist (laufend) spezialisiertes fachstipendium mit einer förderdauer von bis zu 12 monaten. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Gertrud-und-Alexander-Böhlig-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Gertrud-und-Alexander-Böhlig-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Forschungsförderung (max. 12 Monate)</dd><dt>Zielgruppe</dt><dd>Christliche Orientalistik · Promotion &amp; Postdoc · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Spezialisiertes Fachstipendium mit einer Förderdauer von bis zu 12 Monaten.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/gertrud-und-alexander-boehlig-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="ladenburger kolleg daimler-und-benz-stiftung projektförderung · ideelle förderung interdisziplinäre forschung · postdoc &amp; staatsexamen (medizin) · deutschland keine feste frist (laufend) programmlinie für größere interdisziplinäre forschungsprojekte. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ladenburger-kolleg.svg" alt="Logo Daimler-und-Benz-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Ladenburger Kolleg</h2>
-        <div class="scholarship-inst">Daimler-und-Benz-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Projektförderung · Ideelle Förderung</dd><dt>Zielgruppe</dt><dd>Interdisziplinäre Forschung · Postdoc &amp; Staatsexamen (Medizin) · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Programmlinie für größere interdisziplinäre Forschungsprojekte.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.daimler-benz-stiftung.de/cms/de/" rel="noopener noreferrer">Zur Daimler-und-Benz-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="reisestipendium rudolf geissendörfer-stiftung reisestipendium chirurgie · bachelor, promotion &amp; postdoc · frankfurt am main keine feste frist (laufend) fördert fachbezogene reisevorhaben im bereich der chirurgie. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Rudolf Geissendörfer-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Reisestipendium</h2>
-        <div class="scholarship-inst">Rudolf Geissendörfer-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Reisestipendium</dd><dt>Zielgruppe</dt><dd>Chirurgie · Bachelor, Promotion &amp; Postdoc · Frankfurt am Main</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fördert fachbezogene Reisevorhaben im Bereich der Chirurgie.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/rudolf-geissendoerfer-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="weiterbildungsstipendium annemarie und günter haackert stiftung zur förderung der pränatalen medizin reisestipendium · weiterbildung pränatale medizin · promotion &amp; postdoc · deutschland keine feste frist (laufend) fachspezifische weiterbildungs- und reiseförderung. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Projekt- &amp; Reiseförderung" data-fachrichtung="Medizin" data-studienphase="Promotion|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="weiterbildungsstipendium annemarie und günter haackert stiftung zur förderung der pränatalen medizin projekt- &amp; reiseförderung medizin medizin (pränatale medizin) promotion postdoc deutschland  laufend / ohne feste frist keine feste frist (laufend) fachspezifische weiterbildungs- und reiseförderung.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Annemarie und Günter Haackert Stiftung zur Förderung der Pränatalen Medizin" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -612,70 +127,28 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Reisestipendium · Weiterbildung</dd><dt>Zielgruppe</dt><dd>Pränatale Medizin · Promotion &amp; Postdoc · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fachspezifische Weiterbildungs- und Reiseförderung.</dd>
+      <dt>Förderart</dt><dd>Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Medizin (Pränatale Medizin)</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fachspezifische Weiterbildungs- und Reiseförderung.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/anemarie-und-guenter-haackert-stiftung-zur-foerderung-der-praenatalen-medizin" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien maria und otto heynen-stiftung für wissenschaftliche forschung und nachwuchsförderung reisestipendium · auslandsförderung reinigungswesen · studierende &amp; nachwuchs · deutschland keine feste frist (laufend) fachspezifische nachwuchsförderung für auslands- und reisevorhaben. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="auslandsförderung benedikt-und-helene-schmittmann-wahlen-stiftung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland  je nach programm / website prüfen aktuelle frist auf website prüfen ">
     <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung" width="54" height="36" loading="lazy">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/schmittmann-wahlen.png" alt="Logo Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung</div>
+        <h2>Auslandsförderung</h2>
+        <div class="scholarship-inst">Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung</div>
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Reisestipendium · Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Reinigungswesen · Studierende &amp; Nachwuchs · Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fachspezifische Nachwuchsförderung für Auslands- und Reisevorhaben.</dd>
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd>
     </dl>
     <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/maria-und-otto-heynen-stiftung-fur-wissenschaftliche-forschung-und-nachwuchsforderung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+      <a class="scholarship-info-link" href="https://www.schmittmann-wahlen-stiftung.de/" rel="noopener noreferrer">Zur Schmittmann-Wahlen-Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien stiftung für kanada-studien studienförderung · auslandsförderung · projektförderung alle fachrichtungen · promotion &amp; postdoc · deutschland / kanada keine feste frist (laufend) gefördert werden ausschließlich vorhaben mit klarem kanada-bezug. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kanada-studien.svg" alt="Logo Stiftung für Kanada-Studien" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Stiftung für Kanada-Studien</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Auslandsförderung · Projektförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Promotion &amp; Postdoc · Deutschland / Kanada</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Gefördert werden ausschließlich Vorhaben mit klarem Kanada-Bezug.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.stiftung-kanada-studien.de/" rel="noopener noreferrer">Zur Stiftung für Kanada-Studien &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien walter und michael oppenhoff stiftung auslandsförderung (usa) rechtswissenschaften · master / ll.m., promotion &amp; postdoc · usa keine feste frist (laufend) besonders relevant für juristische vertiefungen und ll.m.-vorhaben in den usa. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Walter und Michael Oppenhoff Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Walter und Michael Oppenhoff Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (USA)</dd><dt>Zielgruppe</dt><dd>Rechtswissenschaften · Master / LL.M., Promotion &amp; Postdoc · USA</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Besonders relevant für juristische Vertiefungen und LL.M.-Vorhaben in den USA.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/walter-und-michael-oppenhoff-stiftung" rel="noopener noreferrer">Zur Oppenhoff-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendium british chamber of commerce in germany (bccg) auslandsförderung (uk) mint, wirtschaft &amp; rechtswissenschaften · master · uk jährlich (30.06.) fördert studien- oder forschungsaufenthalte im vereinigten königreich. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="MINT &amp; Technik|Wirtschaftswissenschaften|Rechtswissenschaften" data-studienphase="Master / LL.M." data-region="Vereinigtes Königreich (UK)" data-frist="Feste Jahresfrist" data-search="stipendium british chamber of commerce in germany (bccg) auslandsförderung mint &amp; technik wirtschaftswissenschaften rechtswissenschaften  master / ll.m. vereinigtes königreich (uk)  feste jahresfrist jährlich (30.06.) fördert studien- oder forschungsaufenthalte im vereinigten königreich.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/bccg-stiftung.svg" alt="Logo British Chamber of Commerce in Germany (BCCG)" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -684,16 +157,28 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (UK)</dd><dt>Zielgruppe</dt><dd>MINT, Wirtschaft &amp; Rechtswissenschaften · Master · UK</dd><dt>Frist</dt><dd>Jährlich (30.06.)</dd><dt>Hinweis</dt><dd>Fördert Studien- oder Forschungsaufenthalte im Vereinigten Königreich.</dd>
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>MINT &amp; Technik · Wirtschaftswissenschaften · Rechtswissenschaften</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (UK)</dd><dt>Frist</dt><dd>Jährlich (30.06.)</dd><dt>Hinweis</dt><dd>Fördert Studien- oder Forschungsaufenthalte im Vereinigten Königreich.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://bccg.de/bccg/stiftung/" rel="noopener noreferrer">Zur BCCG-Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="helmut-claas-stipendium claas foundation studienförderung ingenieur-, agrar- &amp; wirtschaftswissenschaften · master · europa aktuelle frist auf website prüfen ein klarer thematischer landwirtschaftsbezug ist voraussetzung. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="förderprogramme carl-duisberg-stiftung für internationale bildung und zusammenarbeit auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland ausland (bewerbende aus deutschland) laufend / ohne feste frist keine feste frist (laufend) internationale bildung und zusammenarbeit. aktuelle programmlinien bitte im stipendienlotse oder direkt bei der stiftung prüfen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/carl-duisberg-stiftung.svg" alt="Logo Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Förderprogramme</h2>
+        <div class="scholarship-inst">Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit</div>
+      </div>
     </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Ausland (Bewerbende aus Deutschland)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Internationale Bildung und Zusammenarbeit. Aktuelle Programmlinien bitte im Stipendienlotse oder direkt bei der Stiftung prüfen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.stipendienlotse.de/" rel="noopener noreferrer">Recherche im Stipendienlotse &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="MINT &amp; Technik|Wirtschaftswissenschaften" data-studienphase="Master / LL.M." data-region="Europa" data-frist="Je nach Programm / Website prüfen" data-search="helmut-claas-stipendium claas foundation studienförderung mint &amp; technik wirtschaftswissenschaften ingenieur-, agrar- &amp; wirtschaftswissenschaften master / ll.m. europa  je nach programm / website prüfen aktuelle frist auf website prüfen ein klarer thematischer landwirtschaftsbezug ist voraussetzung.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/claas-foundation.svg" alt="Logo CLAAS Foundation" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -702,286 +187,28 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Ingenieur-, Agrar- &amp; Wirtschaftswissenschaften · Master · Europa</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Ein klarer thematischer Landwirtschaftsbezug ist Voraussetzung.</dd>
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Ingenieur-, Agrar- &amp; Wirtschaftswissenschaften</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Europa</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Ein klarer thematischer Landwirtschaftsbezug ist Voraussetzung.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.claas-foundation.com/" rel="noopener noreferrer">Zur CLAAS Foundation &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien dr. jost henkel stiftung studienförderung wirtschaft, naturwissenschaften, informatik &amp; technik · studierende · weltweit mind. 3 monate vor beginn individuelle finanzielle unterstützung in den genannten fachbereichen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Projekt- &amp; Reiseförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Alle Fachrichtungen|Medizin" data-studienphase="Studium (Bachelor / Staatsexamen)|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="ladenburger kolleg daimler-und-benz-stiftung projekt- &amp; reiseförderung ideelle förderung &amp; netzwerk alle fachrichtungen medizin interdisziplinäre forschung (u. a. medizin) studium (bachelor / staatsexamen) postdoc deutschland  laufend / ohne feste frist keine feste frist (laufend) programmlinie für größere interdisziplinäre forschungsprojekte.">
     <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/dr-jost-henkel.svg" alt="Logo Dr. Jost Henkel Stiftung" width="54" height="36" loading="lazy">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ladenburger-kolleg.svg" alt="Logo Daimler-und-Benz-Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Dr. Jost Henkel Stiftung</div>
+        <h2>Ladenburger Kolleg</h2>
+        <div class="scholarship-inst">Daimler-und-Benz-Stiftung</div>
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Wirtschaft, Naturwissenschaften, Informatik &amp; Technik · Studierende · Weltweit</dd><dt>Frist</dt><dd>Mind. 3 Monate vor Beginn</dd><dt>Hinweis</dt><dd>Individuelle finanzielle Unterstützung in den genannten Fachbereichen.</dd>
+      <dt>Förderart</dt><dd>Projekt- &amp; Reiseförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Interdisziplinäre Forschung (u. a. Medizin)</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Programmlinie für größere interdisziplinäre Forschungsprojekte.</dd>
     </dl>
     <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://dr-jost.henkel-stiftung.de/home/stipendien/individuelle-unterstuetzung/wen-wir-foerdern/" rel="noopener noreferrer">Zur Dr. Jost Henkel Stiftung &rarr;</a>
+      <a class="scholarship-info-link" href="https://www.daimler-benz-stiftung.de/cms/de/" rel="noopener noreferrer">Zur Daimler-und-Benz-Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien hanns helmut und elisabeth scheunemann-stiftung / schünemann-stiftung auslandsförderung · reisestipendium romanistik · studierende · ausland aktuelle frist auf website prüfen förderschwerpunkt liegt auf romanistik und fachbezogenen auslandsreisen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/scheunemann-stiftung.svg" alt="Logo Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Reisestipendium</dd><dt>Zielgruppe</dt><dd>Romanistik · Studierende · Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Förderschwerpunkt liegt auf Romanistik und fachbezogenen Auslandsreisen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.schuenemann-stiftung.de/" rel="noopener noreferrer">Zur Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien heinrich hertz-stiftung auslandsförderung · forschungsförderung alle fachrichtungen · master, promotion &amp; postdoc · nordrhein-westfalen aktuelle frist auf website prüfen landesnahe auslands- und forschungsförderung mit bezug zu nordrhein-westfalen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/heinrich-hertz-stiftung.svg" alt="Logo Heinrich Hertz-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Heinrich Hertz-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Forschungsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Master, Promotion &amp; Postdoc · Nordrhein-Westfalen</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Landesnahe Auslands- und Forschungsförderung mit Bezug zu Nordrhein-Westfalen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.heinrich-hertz-stiftung.de/" rel="noopener noreferrer">Zur Heinrich Hertz-Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien manfred-theodora-schurr-stiftung studienförderung · lebenshaltung · auslandsförderung alle fachrichtungen · studierende · ostalbkreis aktuelle frist auf website prüfen regionale stiftung mit bezug zum ostalbkreis (u. a. über die hochschule aalen). ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/manfred-theodora-schurr.svg" alt="Logo Manfred-Theodora-Schurr-Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Manfred-Theodora-Schurr-Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Lebenshaltung · Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Ostalbkreis</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Regionale Stiftung mit Bezug zum Ostalbkreis (u. a. über die Hochschule Aalen).</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.hs-aalen.de/" rel="noopener noreferrer">Infos über Hochschule Aalen &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendien max schienagel stiftung studienförderung rechtswissenschaften · staatsexamen · deutschland (evangelisch) aktuelle frist auf website prüfen die stiftungsverwaltung erfolgt u. a. über die friedrich-alexander-universität erlangen-nürnberg. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/max-schienagel-stiftung.svg" alt="Logo Max Schienagel Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendien</h2>
-        <div class="scholarship-inst">Max Schienagel Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Rechtswissenschaften · Staatsexamen · Deutschland (evangelisch)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Die Stiftungsverwaltung erfolgt u. a. über die Friedrich-Alexander-Universität Erlangen-Nürnberg.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.fau.de/" rel="noopener noreferrer">Infos über FAU Erlangen-Nürnberg &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendium &amp; netzwerk netzwerk engagement netzwerk &amp; förderung · ideelle förderung alle fachrichtungen · studierende (gesellschaftlich engagiert) · deutschland jährlich (jahresanfang) verbindet finanzielle unterstützung mit einem engagement-netzwerk. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/netzwerk-engagement.svg" alt="Logo Netzwerk Engagement" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium &amp; Netzwerk</h2>
-        <div class="scholarship-inst">Netzwerk Engagement</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Netzwerk &amp; Förderung · Ideelle Förderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende (gesellschaftlich engagiert) · Deutschland</dd><dt>Frist</dt><dd>Jährlich (Jahresanfang)</dd><dt>Hinweis</dt><dd>Verbindet finanzielle Unterstützung mit einem Engagement-Netzwerk.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://netzwerk-engagement.org/" rel="noopener noreferrer">Zu Netzwerk Engagement &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="kurzzeit-auslandsstipendien heinrich j. klein stiftung auslandsförderung (kurzzeit) alle fachrichtungen · studierende · deutschland jährlich (juni) geeignet für kürzere studien- oder forschungsaufenthalte im ausland. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/heinrich-j-klein.svg" alt="Logo Heinrich J. Klein Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Kurzzeit-Auslandsstipendien</h2>
-        <div class="scholarship-inst">Heinrich J. Klein Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (Kurzzeit)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland</dd><dt>Frist</dt><dd>Jährlich (Juni)</dd><dt>Hinweis</dt><dd>Geeignet für kürzere Studien- oder Forschungsaufenthalte im Ausland.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.hjk-foundation.com/" rel="noopener noreferrer">Zur Heinrich J. Klein Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendium / grant kurt-hahn-trust studienförderung · auslandsförderung (uk) alle fachrichtungen · studierende (aus deutschland) · university of cambridge aktuelle frist auf website prüfen unterstützt studienaufenthalte deutscher studierender in cambridge. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kurt-hahn-trust.svg" alt="Logo Kurt-Hahn-Trust" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium / Grant</h2>
-        <div class="scholarship-inst">Kurt-Hahn-Trust</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Auslandsförderung (UK)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende (aus Deutschland) · University of Cambridge</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Unterstützt Studienaufenthalte deutscher Studierender in Cambridge.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.internationalstudents.cam.ac.uk/studying/student-mobility/kurt-hahn-trust/awards-students-germany" rel="noopener noreferrer">Zum Kurt-Hahn-Trust &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="mlp stipendium mlp studienförderung alle fachrichtungen · studierende · deutschland jährlich (jahresanfang) aktuelle bewerbungskriterien und jahresfristen bitte auf der website prüfen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/mlp-stipendium.svg" alt="Logo MLP" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>MLP Stipendium</h2>
-        <div class="scholarship-inst">MLP</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende · Deutschland</dd><dt>Frist</dt><dd>Jährlich (Jahresanfang)</dd><dt>Hinweis</dt><dd>Aktuelle Bewerbungskriterien und Jahresfristen bitte auf der Website prüfen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://mlp-financify.de/mlp-stipendienprogramm/programm-und-bewerbung/" rel="noopener noreferrer">Zum MLP-Stipendienprogramm &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="peace fellowship rotary internationales fellowship friedens- &amp; konfliktforschung / int. beziehungen · master &amp; berufstätige · weltweit aktuelle frist auf website prüfen vor einer bewerbung ist frühzeitiger kontakt zu einem lokalen rotary club erforderlich. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/rotary-peace-fellowship.svg" alt="Logo Rotary" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Peace Fellowship</h2>
-        <div class="scholarship-inst">Rotary</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Internationales Fellowship</dd><dt>Zielgruppe</dt><dd>Friedens- &amp; Konfliktforschung / Int. Beziehungen · Master &amp; Berufstätige · Weltweit</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Vor einer Bewerbung ist frühzeitiger Kontakt zu einem lokalen Rotary Club erforderlich.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://my.rotary.org/en/peace-fellowship-application" rel="noopener noreferrer">Zum Rotary Peace Fellowship &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="auslandsstipendium reinhold beitlich stiftung auslandsförderung alle fachrichtungen · studierende (mit auslandsprojekt) · deutschland mind. 4 monate vor beginn der antrag muss mindestens vier monate vor aufenthaltsbeginn eingereicht werden. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/reinhold-beitlich.svg" alt="Logo Reinhold Beitlich Stiftung" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Auslandsstipendium</h2>
-        <div class="scholarship-inst">Reinhold Beitlich Stiftung</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende (mit Auslandsprojekt) · Deutschland</dd><dt>Frist</dt><dd>Mind. 4 Monate vor Beginn</dd><dt>Hinweis</dt><dd>Der Antrag muss mindestens vier Monate vor Aufenthaltsbeginn eingereicht werden.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.reinhold-beitlich-stiftung.de/stipendien/" rel="noopener noreferrer">Zur Reinhold Beitlich Stiftung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="hans-weisser-stipendium hans-weisser-stiftung (via sdw) auslandsförderung · lebenshaltung · studiengebühren alle fachrichtungen · junge berufstätige (mind. 2 jahre erfahrung) · deutschland frühzeitig (website prüfen) fördert weiterqualifizierungen im ausland bei mindestens zweijähriger berufserfahrung. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/sdw.svg" alt="Logo Hans-Weisser-Stiftung (via sdw)" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Hans-Weisser-Stipendium</h2>
-        <div class="scholarship-inst">Hans-Weisser-Stiftung (via sdw)</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Lebenshaltung · Studiengebühren</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Junge Berufstätige (mind. 2 Jahre Erfahrung) · Deutschland</dd><dt>Frist</dt><dd>Frühzeitig (Website prüfen)</dd><dt>Hinweis</dt><dd>Fördert Weiterqualifizierungen im Ausland bei mindestens zweijähriger Berufserfahrung.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.sdw.org/das-bieten-wir/fuer-junge-berufstaetige/hans-weisser-stipendium/ueberblick.html" rel="noopener noreferrer">Zum Hans-Weisser-Stipendium &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="stipendium sfas studienförderung · nachwuchsförderung wirtschafts- &amp; steuerrecht · studierende &amp; promovierende · deutschland jährlich (31.08., posteingang) stichtag beachten: die unterlagen müssen fristgerecht per post eingehen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/sfas-stipendium.svg" alt="Logo SFAS" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Stipendium</h2>
-        <div class="scholarship-inst">SFAS</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Studienförderung · Nachwuchsförderung</dd><dt>Zielgruppe</dt><dd>Wirtschafts- &amp; Steuerrecht · Studierende &amp; Promovierende · Deutschland</dd><dt>Frist</dt><dd>Jährlich (31.08., Posteingang)</dd><dt>Hinweis</dt><dd>Stichtag beachten: Die Unterlagen müssen fristgerecht per Post eingehen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://sfas-online.de/bewerbung/" rel="noopener noreferrer">Zur SFAS-Bewerbung &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="verschiedene stipendien effective altruism / förderübersicht projektförderung · studienförderung (variabel) alle fachrichtungen · verschiedene studienphasen · weltweit laufend breit gestreute förderdatenbank; passgenauigkeit und bedingungen im einzelfall prüfen. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/effective-altruism.svg" alt="Logo Effective Altruism / Förderübersicht" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Verschiedene Stipendien</h2>
-        <div class="scholarship-inst">Effective Altruism / Förderübersicht</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Projektförderung · Studienförderung (variabel)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Verschiedene Studienphasen · Weltweit</dd><dt>Frist</dt><dd>Laufend</dd><dt>Hinweis</dt><dd>Breit gestreute Förderdatenbank; Passgenauigkeit und Bedingungen im Einzelfall prüfen.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://forum.effectivealtruism.org/posts/DqwxrdyQxcMQ8P2rD/list-of-ea-funding-opportunities#Open_Philanthropy_Undergraduate_Scholarship" rel="noopener noreferrer">Zur Förderübersicht &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="gates cambridge scholarship gates trust vollstipendium (cambridge) alle fachrichtungen · master / promotion · university of cambridge aktuelle frist auf website prüfen richtet sich an exzellente internationale bewerberinnen und bewerber. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/gates-cambridge.png" alt="Logo Gates Trust" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Gates Cambridge Scholarship</h2>
-        <div class="scholarship-inst">Gates Trust</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Vollstipendium (Cambridge)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Master / Promotion · University of Cambridge</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Richtet sich an exzellente internationale Bewerberinnen und Bewerber.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.gatescambridge.org/" rel="noopener noreferrer">Zu Gates Cambridge &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="fulbright-stipendium deutsch-amerikanische fulbright-kommission auslandsförderung (usa) alle fachrichtungen · studierende &amp; graduierte · usa aktuelle frist auf website prüfen etabliertes programm für master-, ll.m.- und forschungsaufenthalte in den usa. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="USA &amp; Kanada" data-frist="Je nach Programm / Website prüfen" data-search="fulbright-stipendium deutsch-amerikanische fulbright-kommission auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. usa &amp; kanada usa je nach programm / website prüfen aktuelle frist auf website prüfen etabliertes programm für master-, ll.m.- und forschungsaufenthalte in den usa.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/fulbright.svg" alt="Logo Deutsch-Amerikanische Fulbright-Kommission" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -990,16 +217,13 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (USA)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Studierende &amp; Graduierte · USA</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Etabliertes Programm für Master-, LL.M.- und Forschungsaufenthalte in den USA.</dd>
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>USA</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Etabliertes Programm für Master-, LL.M.- und Forschungsaufenthalte in den USA.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.fulbright.de/" rel="noopener noreferrer">Zu Fulbright Germany &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="daad-stipendienprogramme deutscher akademischer austauschdienst (daad) auslandsförderung · studienförderung · forschungsförderung alle fachrichtungen · alle studienphasen · weltweit je nach programm die zentrale stipendiendatenbank deckt nahezu alle länder und abschlüsse ab. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung|Forschungs- &amp; Promotionsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M.|Promotion|Postdoc" data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="daad-stipendienprogramme deutscher akademischer austauschdienst (daad) studienförderung auslandsförderung forschungs- &amp; promotionsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. promotion postdoc weltweit / ausland  je nach programm / website prüfen je nach programm (website prüfen) die zentrale stipendiendatenbank deckt nahezu alle länder und abschlüsse ab.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/daad.svg" alt="Logo Deutscher Akademischer Austauschdienst (DAAD)" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -1008,106 +232,43 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Studienförderung · Forschungsförderung</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Alle Studienphasen · Weltweit</dd><dt>Frist</dt><dd>Je nach Programm</dd><dt>Hinweis</dt><dd>Die zentrale Stipendiendatenbank deckt nahezu alle Länder und Abschlüsse ab.</dd>
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung · Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M. · Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Je nach Programm (Website prüfen)</dd><dt>Hinweis</dt><dd>Die zentrale Stipendiendatenbank deckt nahezu alle Länder und Abschlüsse ab.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.daad.de/" rel="noopener noreferrer">Zur DAAD-Stipendiendatenbank &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="haniel-stipendienprogramm haniel stiftung &amp; studienstiftung des deutschen volkes auslandsförderung · aufbaustudium wirtschaft, recht &amp; politik · aufbaustudium / master · weltweit aktuelle frist auf website prüfen fördert auch internationale doppel- und masterabschlüsse. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Wirtschaftswissenschaften|MINT &amp; Technik" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Vorlaufzeit vor Beginn" data-search="stipendien dr. jost henkel stiftung studienförderung wirtschaftswissenschaften mint &amp; technik wirtschaft, naturwissenschaften, informatik &amp; technik studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland  vorlaufzeit vor beginn mind. 3 monate vor beginn individuelle finanzielle unterstützung in den genannten fachbereichen.">
     <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Haniel Stiftung &amp; Studienstiftung des deutschen Volkes" width="54" height="36" loading="lazy">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/dr-jost-henkel.svg" alt="Logo Dr. Jost Henkel Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
-        <h2>Haniel-Stipendienprogramm</h2>
-        <div class="scholarship-inst">Haniel Stiftung &amp; Studienstiftung des deutschen Volkes</div>
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Dr. Jost Henkel Stiftung</div>
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung · Aufbaustudium</dd><dt>Zielgruppe</dt><dd>Wirtschaft, Recht &amp; Politik · Aufbaustudium / Master · Weltweit</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Fördert auch internationale Doppel- und Masterabschlüsse.</dd>
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Wirtschaft, Naturwissenschaften, Informatik &amp; Technik</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Mind. 3 Monate vor Beginn</dd><dt>Hinweis</dt><dd>Individuelle finanzielle Unterstützung in den genannten Fachbereichen.</dd>
     </dl>
     <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.studienstiftung.de/haniel" rel="noopener noreferrer">Zum Haniel-Programm &rarr;</a>
+      <a class="scholarship-info-link" href="https://dr-jost.henkel-stiftung.de/home/stipendien/individuelle-unterstuetzung/wen-wir-foerdern/" rel="noopener noreferrer">Zur Dr. Jost Henkel Stiftung &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="mccloy-stipendienprogramm studienstiftung des deutschen volkes &amp; harvard kennedy school vollstipendium (harvard) alle fachrichtungen · master · harvard kennedy school (usa) aktuelle frist auf website prüfen die auswahl erfolgt über die studienstiftung des deutschen volkes. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Forschungs- &amp; Promotionsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Promotion|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="forschungsstipendium dr. musat v. bodnarescu-stiftung studienförderung forschungs- &amp; promotionsförderung alle fachrichtungen  promotion postdoc deutschland deutschland (bewerbende aus rumänien) laufend / ohne feste frist keine feste frist (laufend) richtet sich an rumänische nachwuchswissenschaftlerinnen und -wissenschaftler.">
     <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Studienstiftung des deutschen Volkes &amp; Harvard Kennedy School" width="54" height="36" loading="lazy">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Dr. Musat V. Bodnarescu-Stiftung" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
-        <h2>McCloy-Stipendienprogramm</h2>
-        <div class="scholarship-inst">Studienstiftung des deutschen Volkes &amp; Harvard Kennedy School</div>
+        <h2>Forschungsstipendium</h2>
+        <div class="scholarship-inst">Dr. Musat V. Bodnarescu-Stiftung</div>
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Vollstipendium (Harvard)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Master · Harvard Kennedy School (USA)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Die Auswahl erfolgt über die Studienstiftung des deutschen Volkes.</dd>
+      <dt>Förderart</dt><dd>Studienförderung · Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland (Bewerbende aus Rumänien)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Richtet sich an rumänische Nachwuchswissenschaftlerinnen und -wissenschaftler.</dd>
     </dl>
     <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.studienstiftung.de/mccloy/" rel="noopener noreferrer">Zum McCloy-Programm &rarr;</a>
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/" rel="noopener noreferrer">Zum Deutschen Stiftungszentrum &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="erp-stipendienprogramm studienstiftung des deutschen volkes / bmwk auslandsförderung (usa) alle fachrichtungen (öffentliches interesse) · graduierte · usa aktuelle frist auf website prüfen eines der ältesten transatlantischen stipendienprogramme. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Studienstiftung des deutschen Volkes / BMWK" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>ERP-Stipendienprogramm</h2>
-        <div class="scholarship-inst">Studienstiftung des deutschen Volkes / BMWK</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Auslandsförderung (USA)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen (öffentliches Interesse) · Graduierte · USA</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Eines der ältesten transatlantischen Stipendienprogramme.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.studienstiftung.de/erp" rel="noopener noreferrer">Zum ERP-Programm &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="rhodes scholarship rhodes trust vollstipendium (oxford) alle fachrichtungen · postgraduate · university of oxford aktuelle frist auf website prüfen bewerbungen aus deutschland laufen über das nationale auswahlkomitee. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/rhodes.png" alt="Logo Rhodes Trust" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Rhodes Scholarship</h2>
-        <div class="scholarship-inst">Rhodes Trust</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Vollstipendium (Oxford)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Postgraduate · University of Oxford</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Bewerbungen aus Deutschland laufen über das nationale Auswahlkomitee.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://www.rhodeshouse.ox.ac.uk/" rel="noopener noreferrer">Zum Rhodes Trust &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="ellison scholars ellison institute of technology oxford vollstipendium (oxford) technologie, wissenschaft &amp; politik · postgraduate · university of oxford aktuelle frist auf website prüfen fördert studium und angewandte projektarbeit in oxford. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
-    <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ellison-scholarship.svg" alt="Logo Ellison Institute of Technology Oxford" width="54" height="36" loading="lazy">
-      <div class="scholarship-head-text">
-        <h2>Ellison Scholars</h2>
-        <div class="scholarship-inst">Ellison Institute of Technology Oxford</div>
-      </div>
-    </div>
-    <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Vollstipendium (Oxford)</dd><dt>Zielgruppe</dt><dd>Technologie, Wissenschaft &amp; Politik · Postgraduate · University of Oxford</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Fördert Studium und angewandte Projektarbeit in Oxford.</dd>
-    </dl>
-    <div class="scholarship-foot">
-      <a class="scholarship-info-link" href="https://ellisonscholars.eit.org/" rel="noopener noreferrer">Zu Ellison Scholars &rarr;</a>
-    </div>
-  </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="förderprogramme economic and social research council (esrc / ukri) promotionsförderung · forschungsförderung (uk) sozial-, wirtschafts- &amp; rechtswissenschaften · promotion · uk je nach hochschule die vergabe erfolgt häufig über universitäre doctoral training partnerships. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
-    </div>
+  <article class="scholarship-card" data-foerderart="Forschungs- &amp; Promotionsförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften|Wirtschaftswissenschaften|Rechtswissenschaften" data-studienphase="Promotion" data-region="Vereinigtes Königreich (UK)" data-frist="Je nach Programm / Website prüfen" data-search="förderprogramme economic and social research council (esrc / ukri) forschungs- &amp; promotionsförderung geistes- &amp; sozialwissenschaften wirtschaftswissenschaften rechtswissenschaften sozial-, wirtschafts- &amp; rechtswissenschaften promotion vereinigtes königreich (uk)  je nach programm / website prüfen je nach hochschule die vergabe erfolgt häufig über universitäre doctoral training partnerships.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/esrc-ukri.svg" alt="Logo Economic and Social Research Council (ESRC / UKRI)" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -1116,16 +277,343 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Promotionsförderung · Forschungsförderung (UK)</dd><dt>Zielgruppe</dt><dd>Sozial-, Wirtschafts- &amp; Rechtswissenschaften · Promotion · UK</dd><dt>Frist</dt><dd>Je nach Hochschule</dd><dt>Hinweis</dt><dd>Die Vergabe erfolgt häufig über universitäre Doctoral Training Partnerships.</dd>
+      <dt>Förderart</dt><dd>Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Sozial-, Wirtschafts- &amp; Rechtswissenschaften</dd><dt>Studienphase</dt><dd>Promotion</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (UK)</dd><dt>Frist</dt><dd>Je nach Hochschule</dd><dt>Hinweis</dt><dd>Die Vergabe erfolgt häufig über universitäre Doctoral Training Partnerships.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://www.ukri.org/councils/esrc/" rel="noopener noreferrer">Zum ESRC (UKRI) &rarr;</a>
     </div>
   </article>
-  <article class="scholarship-card scholarship-card--moeglich" data-kategorie="moeglich" data-search="mccall macbain scholarships mccall macbain foundation / mcgill university vollstipendium (kanada) alle fachrichtungen · master &amp; professional · mcgill university (kanada) aktuelle frist auf website prüfen verbindet studienförderung mit einem mentoring- und führungsprogramm. ">
-    <div class="scholarship-top">
-      <span class="tag tag-moeglich">Weitere Möglichkeit</span>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M.|Promotion" data-region="Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="verschiedene stipendien effective altruism / förderübersicht studienförderung projekt- &amp; reiseförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. promotion weltweit / ausland  laufend / ohne feste frist laufend breit gestreute förderdatenbank; passgenauigkeit und bedingungen im einzelfall prüfen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/effective-altruism.svg" alt="Logo Effective Altruism / Förderübersicht" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Verschiedene Stipendien</h2>
+        <div class="scholarship-inst">Effective Altruism / Förderübersicht</div>
+      </div>
     </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Laufend</dd><dt>Hinweis</dt><dd>Breit gestreute Förderdatenbank; Passgenauigkeit und Bedingungen im Einzelfall prüfen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://forum.effectivealtruism.org/posts/DqwxrdyQxcMQ8P2rD/list-of-ea-funding-opportunities#Open_Philanthropy_Undergraduate_Scholarship" rel="noopener noreferrer">Zur Förderübersicht &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Vollstipendium|Auslandsförderung" data-fachrichtung="MINT &amp; Technik|Geistes- &amp; Sozialwissenschaften" data-studienphase="Master / LL.M.|Promotion" data-region="Vereinigtes Königreich (UK)" data-frist="Je nach Programm / Website prüfen" data-search="ellison scholars ellison institute of technology oxford vollstipendium auslandsförderung mint &amp; technik geistes- &amp; sozialwissenschaften technologie, wissenschaft &amp; politik master / ll.m. promotion vereinigtes königreich (uk) vereinigtes königreich (university of oxford) je nach programm / website prüfen aktuelle frist auf website prüfen fördert studium und angewandte projektarbeit in oxford.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ellison-scholarship.svg" alt="Logo Ellison Institute of Technology Oxford" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Ellison Scholars</h2>
+        <div class="scholarship-inst">Ellison Institute of Technology Oxford</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Vollstipendium · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Technologie, Wissenschaft &amp; Politik</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (University of Oxford)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Fördert Studium und angewandte Projektarbeit in Oxford.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://ellisonscholars.eit.org/" rel="noopener noreferrer">Zu Ellison Scholars &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Europa" data-frist="Je nach Programm / Website prüfen" data-search="erasmus+ europäische union (erasmus+) auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. europa europa (partnerhochschulen) je nach programm / website prüfen je nach hochschule / programm ">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/eu-erasmus.svg" alt="Logo Europäische Union (ERASMUS+)" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>ERASMUS+</h2>
+        <div class="scholarship-inst">Europäische Union (ERASMUS+)</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Europa (Partnerhochschulen)</dd><dt>Frist</dt><dd>Je nach Hochschule / Programm</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://erasmus-plus.ec.europa.eu/de" rel="noopener noreferrer">Infos zu ERASMUS+ &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Europa" data-frist="Je nach Programm / Website prüfen" data-search="stipendium european academic foundation ideelle förderung &amp; netzwerk alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. europa  je nach programm / website prüfen aktuelle frist auf website prüfen akademische und ideelle förderung.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/eaf.png" alt="Logo European Academic Foundation" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">European Academic Foundation</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Europa</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Akademische und ideelle Förderung.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://eaf.eu/" rel="noopener noreferrer">Zur European Academic Foundation &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)" data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="stipendium ferry-porsche-stiftung studienförderung alle fachrichtungen  studium (bachelor / staatsexamen) deutschland deutschland (ferry-porsche-preis) je nach programm / website prüfen aktuelle frist auf website prüfen lebenshaltungsförderung für studienanfänger (u. a. nach ferry-porsche-preis).">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/ferry-porsche.png" alt="Logo Ferry-Porsche-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">Ferry-Porsche-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen)</dd><dt>Region / Ziel</dt><dd>Deutschland (Ferry-Porsche-Preis)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Lebenshaltungsförderung für Studienanfänger (u. a. nach Ferry-Porsche-Preis).</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024" rel="noopener noreferrer">Zur Ferry-Porsche-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Vollstipendium" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M.|Promotion" data-region="Vereinigtes Königreich (UK)" data-frist="Je nach Programm / Website prüfen" data-search="gates cambridge scholarship gates trust vollstipendium alle fachrichtungen  master / ll.m. promotion vereinigtes königreich (uk) vereinigtes königreich (university of cambridge) je nach programm / website prüfen aktuelle frist auf website prüfen richtet sich an exzellente internationale bewerberinnen und bewerber.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/gates-cambridge.png" alt="Logo Gates Trust" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Gates Cambridge Scholarship</h2>
+        <div class="scholarship-inst">Gates Trust</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Vollstipendium</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (University of Cambridge)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Richtet sich an exzellente internationale Bewerberinnen und Bewerber.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.gatescambridge.org/" rel="noopener noreferrer">Zu Gates Cambridge &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Forschungs- &amp; Promotionsförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Promotion|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien gertrud-und-alexander-böhlig-stiftung forschungs- &amp; promotionsförderung geistes- &amp; sozialwissenschaften christliche orientalistik promotion postdoc deutschland  laufend / ohne feste frist keine feste frist (laufend) spezialisiertes fachstipendium mit einer förderdauer von bis zu 12 monaten.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Gertrud-und-Alexander-Böhlig-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Gertrud-und-Alexander-Böhlig-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Christliche Orientalistik</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Spezialisiertes Fachstipendium mit einer Förderdauer von bis zu 12 Monaten.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/gertrud-und-alexander-boehlig-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Studienförderung" data-fachrichtung="Wirtschaftswissenschaften|Rechtswissenschaften|Geistes- &amp; Sozialwissenschaften" data-studienphase="Master / LL.M." data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="haniel-stipendienprogramm haniel stiftung &amp; studienstiftung des deutschen volkes auslandsförderung studienförderung wirtschaftswissenschaften rechtswissenschaften geistes- &amp; sozialwissenschaften wirtschaft, recht &amp; politik master / ll.m. weltweit / ausland  je nach programm / website prüfen aktuelle frist auf website prüfen fördert auch internationale doppel- und masterabschlüsse.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Haniel Stiftung &amp; Studienstiftung des deutschen Volkes" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Haniel-Stipendienprogramm</h2>
+        <div class="scholarship-inst">Haniel Stiftung &amp; Studienstiftung des deutschen Volkes</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Studienförderung</dd><dt>Fachrichtung</dt><dd>Wirtschaft, Recht &amp; Politik</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Fördert auch internationale Doppel- und Masterabschlüsse.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.studienstiftung.de/haniel" rel="noopener noreferrer">Zum Haniel-Programm &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="stipendien hanns helmut und elisabeth scheunemann-stiftung / schünemann-stiftung auslandsförderung projekt- &amp; reiseförderung geistes- &amp; sozialwissenschaften romanistik studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland  je nach programm / website prüfen aktuelle frist auf website prüfen förderschwerpunkt liegt auf romanistik und fachbezogenen auslandsreisen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/scheunemann-stiftung.svg" alt="Logo Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Romanistik</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Förderschwerpunkt liegt auf Romanistik und fachbezogenen Auslandsreisen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.schuenemann-stiftung.de/" rel="noopener noreferrer">Zur Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Berufstätige" data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="hans-weisser-stipendium hans-weisser-stiftung (via sdw) studienförderung auslandsförderung alle fachrichtungen  berufstätige weltweit / ausland ausland (bewerbende aus deutschland) je nach programm / website prüfen frühzeitig (website prüfen) fördert weiterqualifizierungen im ausland bei mindestens zweijähriger berufserfahrung.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/sdw.svg" alt="Logo Hans-Weisser-Stiftung (via sdw)" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Hans-Weisser-Stipendium</h2>
+        <div class="scholarship-inst">Hans-Weisser-Stiftung (via sdw)</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Berufstätige</dd><dt>Region / Ziel</dt><dd>Ausland (Bewerbende aus Deutschland)</dd><dt>Frist</dt><dd>Frühzeitig (Website prüfen)</dd><dt>Hinweis</dt><dd>Fördert Weiterqualifizierungen im Ausland bei mindestens zweijähriger Berufserfahrung.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.sdw.org/das-bieten-wir/fuer-junge-berufstaetige/hans-weisser-stipendium/ueberblick.html" rel="noopener noreferrer">Zum Hans-Weisser-Stipendium &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien hdi stiftung studienförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland  laufend / ohne feste frist keine feste frist (laufend) aktuelle ausschreibungen und förderkriterien bitte direkt bei der stiftung anfragen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo HDI Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">HDI Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Aktuelle Ausschreibungen und Förderkriterien bitte direkt bei der Stiftung anfragen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/hdi-stiftung" rel="noopener noreferrer">Zur HDI Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Forschungs- &amp; Promotionsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M.|Promotion|Postdoc" data-region="Deutschland|Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="stipendien heinrich hertz-stiftung auslandsförderung forschungs- &amp; promotionsförderung alle fachrichtungen  master / ll.m. promotion postdoc deutschland weltweit / ausland nordrhein-westfalen / ausland je nach programm / website prüfen aktuelle frist auf website prüfen landesnahe auslands- und forschungsförderung mit bezug zu nordrhein-westfalen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/heinrich-hertz-stiftung.svg" alt="Logo Heinrich Hertz-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Heinrich Hertz-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Nordrhein-Westfalen / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Landesnahe Auslands- und Forschungsförderung mit Bezug zu Nordrhein-Westfalen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.heinrich-hertz-stiftung.de/" rel="noopener noreferrer">Zur Heinrich Hertz-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Feste Jahresfrist" data-search="kurzzeit-auslandsstipendien heinrich j. klein stiftung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland ausland (kurzzeit, aus deutschland) feste jahresfrist jährlich (juni) geeignet für kürzere studien- oder forschungsaufenthalte im ausland.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/heinrich-j-klein.svg" alt="Logo Heinrich J. Klein Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Kurzzeit-Auslandsstipendien</h2>
+        <div class="scholarship-inst">Heinrich J. Klein Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Ausland (Kurzzeit, aus Deutschland)</dd><dt>Frist</dt><dd>Jährlich (Juni)</dd><dt>Hinweis</dt><dd>Geeignet für kürzere Studien- oder Forschungsaufenthalte im Ausland.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.hjk-foundation.com/" rel="noopener noreferrer">Zur Heinrich J. Klein Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien hochschulstiftung südwestfalen studienförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland deutschland (fh südwestfalen) laufend / ohne feste frist keine feste frist (laufend) hochschulgebundenes förderangebot für studierende der fh südwestfalen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/hochschulstiftung-suedwestfalen.svg" alt="Logo Hochschulstiftung Südwestfalen" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Hochschulstiftung Südwestfalen</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland (FH Südwestfalen)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Hochschulgebundenes Förderangebot für Studierende der FH Südwestfalen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.fh-swf.de/de/studieninteressierte/studienvorbereitung/finanzielles/bafoeg/_hochschulstiftung_suedwestfalen/hochschulstiftung_suedwestfalen.php" rel="noopener noreferrer">Zur Hochschulstiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Rechtswissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Europa" data-frist="Je nach Programm / Website prüfen" data-search="auslandsförderung kallan partg auslandsförderung rechtswissenschaften  studium (bachelor / staatsexamen) master / ll.m. europa europa (nordische länder) je nach programm / website prüfen aktuelle frist auf website prüfen ">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/kallan-partg.svg" alt="Logo Kallan PartG" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Auslandsförderung</h2>
+        <div class="scholarship-inst">Kallan PartG</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Rechtswissenschaften</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Europa (nordische Länder)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.kallan-legal.de/" rel="noopener noreferrer">Zu Kallan Legal &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien koelnmesse stiftung studienförderung alle fachrichtungen alle fachrichtungen (bezug messewirtschaft) studium (bachelor / staatsexamen) master / ll.m. deutschland  laufend / ohne feste frist keine feste frist (laufend) voraussetzung ist ein thematischer bezug zur messewirtschaft.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Koelnmesse Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Koelnmesse Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen (Bezug Messewirtschaft)</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Voraussetzung ist ein thematischer Bezug zur Messewirtschaft.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/koelnmesse-stiftung" rel="noopener noreferrer">Zur Koelnmesse Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="studienförderung (allgemein) konrad-adenauer-stiftung studienförderung auslandsförderung ideelle förderung &amp; netzwerk alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland  je nach programm / website prüfen je nach programm (website prüfen) ">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/kas.svg" alt="Logo Konrad-Adenauer-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Studienförderung (allgemein)</h2>
+        <div class="scholarship-inst">Konrad-Adenauer-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Je nach Programm (Website prüfen)</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://campus.kas.de/de/home" rel="noopener noreferrer">Zur Konrad-Adenauer-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Vereinigtes Königreich (UK)" data-frist="Je nach Programm / Website prüfen" data-search="stipendium / grant kurt-hahn-trust studienförderung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. vereinigtes königreich (uk) vereinigtes königreich (university of cambridge) je nach programm / website prüfen aktuelle frist auf website prüfen unterstützt studienaufenthalte deutscher studierender in cambridge.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kurt-hahn-trust.svg" alt="Logo Kurt-Hahn-Trust" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium / Grant</h2>
+        <div class="scholarship-inst">Kurt-Hahn-Trust</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (University of Cambridge)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Unterstützt Studienaufenthalte deutscher Studierender in Cambridge.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.internationalstudents.cam.ac.uk/studying/student-mobility/kurt-hahn-trust/awards-students-germany" rel="noopener noreferrer">Zum Kurt-Hahn-Trust &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Rechtswissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="stipendium linklaters studienförderung rechtswissenschaften  studium (bachelor / staatsexamen) master / ll.m. deutschland  je nach programm / website prüfen aktuelle frist auf website prüfen umfasst u. a. buchgutschein (kriterium social factor).">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/linklaters.svg" alt="Logo Linklaters" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">Linklaters</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Rechtswissenschaften</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Umfasst u. a. Buchgutschein (Kriterium Social Factor).</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://careers.linklaters.com/de-de/early-careers/stipendienprogramm" rel="noopener noreferrer">Zum Linklaters-Stipendienprogramm &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland|Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="stipendien manfred-theodora-schurr-stiftung studienförderung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland weltweit / ausland ostalbkreis / ausland je nach programm / website prüfen aktuelle frist auf website prüfen regionale stiftung mit bezug zum ostalbkreis (u. a. über die hochschule aalen).">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/manfred-theodora-schurr.svg" alt="Logo Manfred-Theodora-Schurr-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Manfred-Theodora-Schurr-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Ostalbkreis / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Regionale Stiftung mit Bezug zum Ostalbkreis (u. a. über die Hochschule Aalen).</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.hs-aalen.de/" rel="noopener noreferrer">Infos über Hochschule Aalen &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="MINT &amp; Technik" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M.|Promotion" data-region="Deutschland|Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="stipendien maria und otto heynen-stiftung für wissenschaftliche forschung und nachwuchsförderung auslandsförderung projekt- &amp; reiseförderung mint &amp; technik reinigungswesen studium (bachelor / staatsexamen) master / ll.m. promotion deutschland weltweit / ausland deutschland / ausland laufend / ohne feste frist keine feste frist (laufend) fachspezifische nachwuchsförderung für auslands- und reisevorhaben.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Reinigungswesen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Deutschland / Ausland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fachspezifische Nachwuchsförderung für Auslands- und Reisevorhaben.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/maria-und-otto-heynen-stiftung-fur-wissenschaftliche-forschung-und-nachwuchsforderung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Rechtswissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)" data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="stipendien max schienagel stiftung studienförderung rechtswissenschaften rechtswissenschaften (evangelisch) studium (bachelor / staatsexamen) deutschland  je nach programm / website prüfen aktuelle frist auf website prüfen die stiftungsverwaltung erfolgt u. a. über die friedrich-alexander-universität erlangen-nürnberg.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/max-schienagel-stiftung.svg" alt="Logo Max Schienagel Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Max Schienagel Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Rechtswissenschaften (evangelisch)</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen)</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Die Stiftungsverwaltung erfolgt u. a. über die Friedrich-Alexander-Universität Erlangen-Nürnberg.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.fau.de/" rel="noopener noreferrer">Infos über FAU Erlangen-Nürnberg &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Vollstipendium|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M." data-region="USA &amp; Kanada" data-frist="Je nach Programm / Website prüfen" data-search="mccall macbain scholarships mccall macbain foundation / mcgill university vollstipendium auslandsförderung alle fachrichtungen  master / ll.m. usa &amp; kanada kanada (mcgill university) je nach programm / website prüfen aktuelle frist auf website prüfen verbindet studienförderung mit einem mentoring- und führungsprogramm.">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/mccall-macbain.svg" alt="Logo McCall MacBain Foundation / McGill University" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -1134,13 +622,374 @@
       </div>
     </div>
     <dl class="scholarship-dl">
-      <dt>Förderung</dt><dd>Vollstipendium (Kanada)</dd><dt>Zielgruppe</dt><dd>Alle Fachrichtungen · Master &amp; Professional · McGill University (Kanada)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Verbindet Studienförderung mit einem Mentoring- und Führungsprogramm.</dd>
+      <dt>Förderart</dt><dd>Vollstipendium · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Kanada (McGill University)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Verbindet Studienförderung mit einem Mentoring- und Führungsprogramm.</dd>
     </dl>
     <div class="scholarship-foot">
       <a class="scholarship-info-link" href="https://mccallmacbainscholars.org/" rel="noopener noreferrer">Zu McCall MacBain &rarr;</a>
     </div>
   </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Feste Jahresfrist" data-search="mlp stipendium mlp studienförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland  feste jahresfrist jährlich (jahresanfang) aktuelle bewerbungskriterien und jahresfristen bitte auf der website prüfen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/mlp-stipendium.svg" alt="Logo MLP" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>MLP Stipendium</h2>
+        <div class="scholarship-inst">MLP</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Jährlich (Jahresanfang)</dd><dt>Hinweis</dt><dd>Aktuelle Bewerbungskriterien und Jahresfristen bitte auf der Website prüfen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://mlp-financify.de/mlp-stipendienprogramm/programm-und-bewerbung/" rel="noopener noreferrer">Zum MLP-Stipendienprogramm &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Feste Jahresfrist" data-search="stipendium &amp; netzwerk netzwerk engagement studienförderung ideelle förderung &amp; netzwerk alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland  feste jahresfrist jährlich (jahresanfang) verbindet finanzielle unterstützung mit einem engagement-netzwerk.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/netzwerk-engagement.svg" alt="Logo Netzwerk Engagement" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium &amp; Netzwerk</h2>
+        <div class="scholarship-inst">Netzwerk Engagement</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Jährlich (Jahresanfang)</dd><dt>Hinweis</dt><dd>Verbindet finanzielle Unterstützung mit einem Engagement-Netzwerk.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://netzwerk-engagement.org/" rel="noopener noreferrer">Zu Netzwerk Engagement &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="MINT &amp; Technik" data-studienphase="Master / LL.M.|Promotion" data-region="Deutschland|Weltweit / Ausland" data-frist="Feste Jahresfrist" data-search="stipendien prof. dr.-ing. erich müller-stiftung auslandsförderung projekt- &amp; reiseförderung mint &amp; technik maschinenbau &amp; elektrotechnik master / ll.m. promotion deutschland weltweit / ausland deutschland / ausland feste jahresfrist jährlich (30.05.) vorzugsweise für forschungs- oder masterarbeiten im ausland (bachelor mindestens 2,5).">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Prof. Dr.-Ing. Erich Müller-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Prof. Dr.-Ing. Erich Müller-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Maschinenbau &amp; Elektrotechnik</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Deutschland / Ausland</dd><dt>Frist</dt><dd>Jährlich (30.05.)</dd><dt>Hinweis</dt><dd>Vorzugsweise für Forschungs- oder Masterarbeiten im Ausland (Bachelor mindestens 2,5).</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/prof-dr-ing-erich-mueller-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Forschungs- &amp; Promotionsförderung" data-fachrichtung="Wirtschaftswissenschaften" data-studienphase="Promotion" data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="doktorandenstipendien quistorp-stiftung forschungs- &amp; promotionsförderung wirtschaftswissenschaften  promotion deutschland deutschland (universität rostock) je nach programm / website prüfen auf anfrage (website prüfen) das jährliche fördervolumen ist begrenzt.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Quistorp-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Doktorandenstipendien</h2>
+        <div class="scholarship-inst">Quistorp-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Wirtschaftswissenschaften</dd><dt>Studienphase</dt><dd>Promotion</dd><dt>Region / Ziel</dt><dd>Deutschland (Universität Rostock)</dd><dt>Frist</dt><dd>Auf Anfrage (Website prüfen)</dd><dt>Hinweis</dt><dd>Das jährliche Fördervolumen ist begrenzt.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/quistorp-stiftung" rel="noopener noreferrer">Zur Quistorp-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Vorlaufzeit vor Beginn" data-search="auslandsstipendium reinhold beitlich stiftung auslandsförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland  vorlaufzeit vor beginn mind. 4 monate vor beginn der antrag muss mindestens vier monate vor aufenthaltsbeginn eingereicht werden.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/reinhold-beitlich.svg" alt="Logo Reinhold Beitlich Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Auslandsstipendium</h2>
+        <div class="scholarship-inst">Reinhold Beitlich Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Mind. 4 Monate vor Beginn</dd><dt>Hinweis</dt><dd>Der Antrag muss mindestens vier Monate vor Aufenthaltsbeginn eingereicht werden.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.reinhold-beitlich-stiftung.de/stipendien/" rel="noopener noreferrer">Zur Reinhold Beitlich Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Vollstipendium|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M.|Promotion" data-region="Vereinigtes Königreich (UK)" data-frist="Je nach Programm / Website prüfen" data-search="rhodes scholarship rhodes trust vollstipendium auslandsförderung alle fachrichtungen  master / ll.m. promotion vereinigtes königreich (uk) vereinigtes königreich (university of oxford) je nach programm / website prüfen aktuelle frist auf website prüfen bewerbungen aus deutschland laufen über das nationale auswahlkomitee.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/rhodes.png" alt="Logo Rhodes Trust" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Rhodes Scholarship</h2>
+        <div class="scholarship-inst">Rhodes Trust</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Vollstipendium · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Vereinigtes Königreich (University of Oxford)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Bewerbungen aus Deutschland laufen über das nationale Auswahlkomitee.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.rhodeshouse.ox.ac.uk/" rel="noopener noreferrer">Zum Rhodes Trust &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Master / LL.M.|Berufstätige" data-region="Weltweit / Ausland" data-frist="Je nach Programm / Website prüfen" data-search="peace fellowship rotary auslandsförderung ideelle förderung &amp; netzwerk geistes- &amp; sozialwissenschaften friedens- &amp; konfliktforschung / int. beziehungen master / ll.m. berufstätige weltweit / ausland  je nach programm / website prüfen aktuelle frist auf website prüfen vor einer bewerbung ist frühzeitiger kontakt zu einem lokalen rotary club erforderlich.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/rotary-peace-fellowship.svg" alt="Logo Rotary" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Peace Fellowship</h2>
+        <div class="scholarship-inst">Rotary</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Friedens- &amp; Konfliktforschung / Int. Beziehungen</dd><dt>Studienphase</dt><dd>Master / LL.M. · Berufstätige</dd><dt>Region / Ziel</dt><dd>Weltweit / Ausland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Vor einer Bewerbung ist frühzeitiger Kontakt zu einem lokalen Rotary Club erforderlich.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://my.rotary.org/en/peace-fellowship-application" rel="noopener noreferrer">Zum Rotary Peace Fellowship &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Projekt- &amp; Reiseförderung" data-fachrichtung="Medizin" data-studienphase="Studium (Bachelor / Staatsexamen)|Promotion|Postdoc" data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="reisestipendium rudolf geissendörfer-stiftung projekt- &amp; reiseförderung medizin medizin (chirurgie) studium (bachelor / staatsexamen) promotion postdoc deutschland deutschland (frankfurt am main) laufend / ohne feste frist keine feste frist (laufend) fördert fachbezogene reisevorhaben im bereich der chirurgie.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Rudolf Geissendörfer-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Reisestipendium</h2>
+        <div class="scholarship-inst">Rudolf Geissendörfer-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Medizin (Chirurgie)</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland (Frankfurt am Main)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fördert fachbezogene Reisevorhaben im Bereich der Chirurgie.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/rudolf-geissendoerfer-stiftung" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland|Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="stipendien sachiko-shioda-krach stipendien stiftung studienförderung auslandsförderung geistes- &amp; sozialwissenschaften japanologie studium (bachelor / staatsexamen) master / ll.m. deutschland weltweit / ausland deutschland / japan laufend / ohne feste frist keine feste frist (laufend) förderschwerpunkt liegt auf vorhaben mit japan-bezug.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Sachiko-Shioda-Krach Stipendien Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Sachiko-Shioda-Krach Stipendien Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Japanologie</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland / Japan</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Förderschwerpunkt liegt auf Vorhaben mit Japan-Bezug.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/sachiko-shioda-krach-stipendien-stiftung-japan" rel="noopener noreferrer">Zur Stiftung (DSZ) &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Rechtswissenschaften|Wirtschaftswissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M.|Promotion" data-region="Deutschland" data-frist="Feste Jahresfrist" data-search="stipendium sfas studienförderung rechtswissenschaften wirtschaftswissenschaften wirtschafts- &amp; steuerrecht studium (bachelor / staatsexamen) master / ll.m. promotion deutschland  feste jahresfrist jährlich (31.08., posteingang) stichtag beachten: die unterlagen müssen fristgerecht per post eingehen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/sfas-stipendium.svg" alt="Logo SFAS" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">SFAS</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Wirtschafts- &amp; Steuerrecht</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Jährlich (31.08., Posteingang)</dd><dt>Hinweis</dt><dd>Stichtag beachten: Die Unterlagen müssen fristgerecht per Post eingehen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://sfas-online.de/bewerbung/" rel="noopener noreferrer">Zur SFAS-Bewerbung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendienfonds stiftung &quot;stipendienfonds&quot; hermann-lietz-schulen studienförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. deutschland deutschland (hermann-lietz-schule) laufend / ohne feste frist keine feste frist (laufend) die förderung ist an einen schulischen bezug zur hermann-lietz-schule gebunden.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/hermann-lietz-schulen.svg" alt="Logo Stiftung &quot;Stipendienfonds&quot; Hermann-Lietz-Schulen" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendienfonds</h2>
+        <div class="scholarship-inst">Stiftung &quot;Stipendienfonds&quot; Hermann-Lietz-Schulen</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland (Hermann-Lietz-Schule)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Die Förderung ist an einen schulischen Bezug zur Hermann-Lietz-Schule gebunden.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="http://www.altbuerger-hl.de/" rel="noopener noreferrer">Zur Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M.|Promotion" data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="studienförderung stiftung der deutschen wirtschaft (sdw) studienförderung ideelle förderung &amp; netzwerk alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. promotion deutschland  je nach programm / website prüfen je nach programm (website prüfen) ">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/sdw.svg" alt="Logo Stiftung der deutschen Wirtschaft (sdw)" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Studienförderung</h2>
+        <div class="scholarship-inst">Stiftung der deutschen Wirtschaft (sdw)</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M. · Promotion</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Je nach Programm (Website prüfen)</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.sdw.org/" rel="noopener noreferrer">Zur Stiftung der deutschen Wirtschaft &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Auslandsförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Promotion|Postdoc" data-region="Deutschland|USA &amp; Kanada" data-frist="Laufend / ohne feste Frist" data-search="stipendien stiftung für kanada-studien studienförderung auslandsförderung projekt- &amp; reiseförderung alle fachrichtungen  promotion postdoc deutschland usa &amp; kanada deutschland / kanada laufend / ohne feste frist keine feste frist (laufend) gefördert werden ausschließlich vorhaben mit klarem kanada-bezug.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kanada-studien.svg" alt="Logo Stiftung für Kanada-Studien" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Stiftung für Kanada-Studien</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Auslandsförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland / Kanada</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Gefördert werden ausschließlich Vorhaben mit klarem Kanada-Bezug.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.stiftung-kanada-studien.de/" rel="noopener noreferrer">Zur Stiftung für Kanada-Studien &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Forschungs- &amp; Promotionsförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Promotion|Postdoc" data-region="Deutschland|Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="stipendium stiftungsfonds martin-buber-gesellschaft der forschungsstipendiaten in den geistes-, kultur- und sozialwissenschaften studienförderung forschungs- &amp; promotionsförderung geistes- &amp; sozialwissenschaften geistes-, kultur- &amp; sozialwissenschaften promotion postdoc deutschland weltweit / ausland deutschland / israel laufend / ohne feste frist keine feste frist (laufend) fördert wissenschaftlerinnen und wissenschaftler aus israel und deutschland.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/martin-buber-gesellschaft.svg" alt="Logo Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Forschungs- &amp; Promotionsförderung</dd><dt>Fachrichtung</dt><dd>Geistes-, Kultur- &amp; Sozialwissenschaften</dd><dt>Studienphase</dt><dd>Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>Deutschland / Israel</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Fördert Wissenschaftlerinnen und Wissenschaftler aus Israel und Deutschland.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.stipendienlotse.de/" rel="noopener noreferrer">Recherche im Stipendienlotse &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="MINT &amp; Technik" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien stipendienstiftung physik und mathematik studienförderung mint &amp; technik mathematik &amp; physik studium (bachelor / staatsexamen) master / ll.m. deutschland  laufend / ohne feste frist keine feste frist (laufend) die stiftung wird vom deutschen stiftungszentrum im stifterverband verwaltet.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Stipendienstiftung Physik und Mathematik" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Stipendienstiftung Physik und Mathematik</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Mathematik &amp; Physik</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Die Stiftung wird vom Deutschen Stiftungszentrum im Stifterverband verwaltet.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/" rel="noopener noreferrer">Zum Deutschen Stiftungszentrum &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung|Ideelle Förderung &amp; Netzwerk" data-fachrichtung="MINT &amp; Technik" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stipendien sto-stiftung studienförderung ideelle förderung &amp; netzwerk mint &amp; technik architektur, bauingenieurwesen &amp; handwerk studium (bachelor / staatsexamen) master / ll.m. deutschland  laufend / ohne feste frist keine feste frist (laufend) umfasst auch das maler- und stuckateurhandwerk; programmübersicht auf der website.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/sto-stiftung.svg" alt="Logo Sto-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Sto-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung · Ideelle Förderung &amp; Netzwerk</dd><dt>Fachrichtung</dt><dd>Architektur, Bauingenieurwesen &amp; Handwerk</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Umfasst auch das Maler- und Stuckateurhandwerk; Programmübersicht auf der Website.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://sto-stiftung.de/gefoerderte/ueberblick" rel="noopener noreferrer">Zur Sto-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Vollstipendium|Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M." data-region="USA &amp; Kanada" data-frist="Je nach Programm / Website prüfen" data-search="mccloy-stipendienprogramm studienstiftung des deutschen volkes &amp; harvard kennedy school vollstipendium auslandsförderung alle fachrichtungen  master / ll.m. usa &amp; kanada usa (harvard kennedy school) je nach programm / website prüfen aktuelle frist auf website prüfen die auswahl erfolgt über die studienstiftung des deutschen volkes.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Studienstiftung des deutschen Volkes &amp; Harvard Kennedy School" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>McCloy-Stipendienprogramm</h2>
+        <div class="scholarship-inst">Studienstiftung des deutschen Volkes &amp; Harvard Kennedy School</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Vollstipendium · Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>USA (Harvard Kennedy School)</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Die Auswahl erfolgt über die Studienstiftung des deutschen Volkes.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.studienstiftung.de/mccloy/" rel="noopener noreferrer">Zum McCloy-Programm &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M." data-region="USA &amp; Kanada" data-frist="Je nach Programm / Website prüfen" data-search="erp-stipendienprogramm studienstiftung des deutschen volkes / bmwk auslandsförderung alle fachrichtungen alle fachrichtungen (öffentliches interesse) master / ll.m. usa &amp; kanada usa je nach programm / website prüfen aktuelle frist auf website prüfen eines der ältesten transatlantischen stipendienprogramme.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/studienstiftung.svg" alt="Logo Studienstiftung des deutschen Volkes / BMWK" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>ERP-Stipendienprogramm</h2>
+        <div class="scholarship-inst">Studienstiftung des deutschen Volkes / BMWK</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen (öffentliches Interesse)</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>USA</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd><dt>Hinweis</dt><dd>Eines der ältesten transatlantischen Stipendienprogramme.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.studienstiftung.de/erp" rel="noopener noreferrer">Zum ERP-Programm &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Projekt- &amp; Reiseförderung" data-fachrichtung="Rechtswissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Je nach Programm / Website prüfen" data-search="stipendium studienstiftung ius vivum projekt- &amp; reiseförderung rechtswissenschaften rechtswissenschaften (bürgerliches recht) studium (bachelor / staatsexamen) master / ll.m. deutschland  je nach programm / website prüfen aktuelle frist auf website prüfen ">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/ius-vivum.svg" alt="Logo Studienstiftung ius vivum" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendium</h2>
+        <div class="scholarship-inst">Studienstiftung ius vivum</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Rechtswissenschaften (bürgerliches Recht)</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland</dd><dt>Frist</dt><dd>Aktuelle Frist auf Website prüfen</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="http://studienstiftung-iusvivum.de/" rel="noopener noreferrer">Zur Studienstiftung ius vivum &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung|Projekt- &amp; Reiseförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Weltweit / Ausland" data-frist="Laufend / ohne feste Frist" data-search="blankenburg-stipendium studierendenforum im tönissteiner kreis e.v. auslandsförderung projekt- &amp; reiseförderung alle fachrichtungen  studium (bachelor / staatsexamen) master / ll.m. weltweit / ausland ausland (kurzzeit bis 4 monate) laufend / ohne feste frist laufend (jahresanfang empfohlen) kurzzeitförderung bis 4 monate (daad-satz). fördermittel können im jahresverlauf ausgeschöpft sein; eine frühzeitige antragstellung wird empfohlen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/toenissteiner.png" alt="Logo Studierendenforum im Tönissteiner Kreis e.V." width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Blankenburg-Stipendium</h2>
+        <div class="scholarship-inst">Studierendenforum im Tönissteiner Kreis e.V.</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung · Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Ausland (Kurzzeit bis 4 Monate)</dd><dt>Frist</dt><dd>Laufend (Jahresanfang empfohlen)</dd><dt>Hinweis</dt><dd>Kurzzeitförderung bis 4 Monate (DAAD-Satz). Fördermittel können im Jahresverlauf ausgeschöpft sein; eine frühzeitige Antragstellung wird empfohlen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.toenissteiner-kreis.de/" rel="noopener noreferrer">Zum Tönissteiner Kreis &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="MINT &amp; Technik" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Feste Jahresfrist" data-search="stipendien thomas gessmann-stiftung studienförderung mint &amp; technik technik &amp; naturwissenschaften studium (bachelor / staatsexamen) master / ll.m. deutschland deutschland (baden-württemberg) feste jahresfrist jährlich (15.05. &amp; 15.11.) umfasst lebenshaltungsförderung. nachgewiesene bedürftigkeit erforderlich; antragstellung über die jeweilige universität.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Thomas Gessmann-Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Thomas Gessmann-Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Technik &amp; Naturwissenschaften</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland (Baden-Württemberg)</dd><dt>Frist</dt><dd>Jährlich (15.05. &amp; 15.11.)</dd><dt>Hinweis</dt><dd>Umfasst Lebenshaltungsförderung. Nachgewiesene Bedürftigkeit erforderlich; Antragstellung über die jeweilige Universität.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/thomas-gessmann-stiftung" rel="noopener noreferrer">Zur Thomas Gessmann-Stiftung &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Projekt- &amp; Reiseförderung" data-fachrichtung="Geistes- &amp; Sozialwissenschaften" data-studienphase="Studium (Bachelor / Staatsexamen)|Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="bischof hemmerle wissenschaftspreis verband der freunde der universität freiburg projekt- &amp; reiseförderung geistes- &amp; sozialwissenschaften theologie studium (bachelor / staatsexamen) master / ll.m. deutschland deutschland (universität freiburg) laufend / ohne feste frist keine feste frist (laufend) wissenschaftspreis. details zur aktuellen ausschreibung bitte direkt beim verband prüfen.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/bischof-hemmerle.svg" alt="Logo Verband der Freunde der Universität Freiburg" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Bischof Hemmerle Wissenschaftspreis</h2>
+        <div class="scholarship-inst">Verband der Freunde der Universität Freiburg</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Projekt- &amp; Reiseförderung</dd><dt>Fachrichtung</dt><dd>Theologie</dd><dt>Studienphase</dt><dd>Studium (Bachelor / Staatsexamen) · Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland (Universität Freiburg)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Wissenschaftspreis. Details zur aktuellen Ausschreibung bitte direkt beim Verband prüfen.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.freunde.uni-freiburg.de/" rel="noopener noreferrer">Zum Verband der Freunde &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Studienförderung" data-fachrichtung="Alle Fachrichtungen" data-studienphase="Master / LL.M." data-region="Deutschland" data-frist="Laufend / ohne feste Frist" data-search="stiftung kstv bavaria verband der freunde der universität freiburg studienförderung alle fachrichtungen  master / ll.m. deutschland deutschland (universität freiburg) laufend / ohne feste frist keine feste frist (laufend) vergabe nur, sofern kein anderes stipendium bezogen wird.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/auto/kstv-bavaria.svg" alt="Logo Verband der Freunde der Universität Freiburg" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stiftung KSTV Bavaria</h2>
+        <div class="scholarship-inst">Verband der Freunde der Universität Freiburg</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Studienförderung</dd><dt>Fachrichtung</dt><dd>Alle Fachrichtungen</dd><dt>Studienphase</dt><dd>Master / LL.M.</dd><dt>Region / Ziel</dt><dd>Deutschland (Universität Freiburg)</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Vergabe nur, sofern kein anderes Stipendium bezogen wird.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.freunde.uni-freiburg.de/" rel="noopener noreferrer">Weiterführende Infos &rarr;</a>
+    </div>
+  </article>
+  <article class="scholarship-card" data-foerderart="Auslandsförderung" data-fachrichtung="Rechtswissenschaften" data-studienphase="Master / LL.M.|Promotion|Postdoc" data-region="USA &amp; Kanada" data-frist="Laufend / ohne feste Frist" data-search="stipendien walter und michael oppenhoff stiftung auslandsförderung rechtswissenschaften  master / ll.m. promotion postdoc usa &amp; kanada usa laufend / ohne feste frist keine feste frist (laufend) besonders relevant für juristische vertiefungen und ll.m.-vorhaben in den usa.">
+    <div class="scholarship-head">
+      <img class="institution-logo institution-logo--sm" src="assets/images/logos/dsz.svg" alt="Logo Walter und Michael Oppenhoff Stiftung" width="54" height="36" loading="lazy">
+      <div class="scholarship-head-text">
+        <h2>Stipendien</h2>
+        <div class="scholarship-inst">Walter und Michael Oppenhoff Stiftung</div>
+      </div>
+    </div>
+    <dl class="scholarship-dl">
+      <dt>Förderart</dt><dd>Auslandsförderung</dd><dt>Fachrichtung</dt><dd>Rechtswissenschaften</dd><dt>Studienphase</dt><dd>Master / LL.M. · Promotion · Postdoc</dd><dt>Region / Ziel</dt><dd>USA</dd><dt>Frist</dt><dd>Keine feste Frist (laufend)</dd><dt>Hinweis</dt><dd>Besonders relevant für juristische Vertiefungen und LL.M.-Vorhaben in den USA.</dd>
+    </dl>
+    <div class="scholarship-foot">
+      <a class="scholarship-info-link" href="https://www.deutsches-stiftungszentrum.de/stiftungen/walter-und-michael-oppenhoff-stiftung" rel="noopener noreferrer">Zur Oppenhoff-Stiftung &rarr;</a>
+    </div>
+  </article>
 </div>
+<p id="stip-empty" class="scholarship-empty" hidden>Keine Programme entsprechen den aktuellen Filterkriterien.</p>
     </div>
   </main>
 
@@ -1155,35 +1004,78 @@
   </footer>
 <script>
 (function () {
-  var buttons = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('.scholarship-card');
-  var search = document.getElementById('stip-search');
-  var activeKat = 'alle';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.scholarship-card'));
+  var searchEl = document.getElementById('stip-search');
+  var foerderartEl = document.getElementById('filter-foerderart');
+  var fachEl = document.getElementById('filter-fachrichtung');
+  var phaseEl = document.getElementById('filter-studienphase');
+  var regionEl = document.getElementById('filter-region');
+  var fristEl = document.getElementById('filter-frist');
+  var includeAllEl = document.getElementById('filter-include-all-fields');
+  var countEl = document.getElementById('stip-count');
+  var emptyEl = document.getElementById('stip-empty');
+  var resetEl = document.getElementById('stip-reset');
+  var total = cards.length;
+
+  function hasToken(attrValue, target) {
+    if (!target) return true;
+    if (!attrValue) return false;
+    return attrValue.split('|').indexOf(target) !== -1;
+  }
 
   function applyFilters() {
-    var query = (search ? search.value : '').trim().toLowerCase();
+    var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    var foerderart = foerderartEl ? foerderartEl.value : '';
+    var fach = fachEl ? fachEl.value : '';
+    var phase = phaseEl ? phaseEl.value : '';
+    var region = regionEl ? regionEl.value : '';
+    var frist = fristEl ? fristEl.value : '';
+    var includeAll = includeAllEl ? includeAllEl.checked : true;
+    var visible = 0;
+
     cards.forEach(function (card) {
-      var kat = card.getAttribute('data-kategorie');
+      var matchFoerder = hasToken(card.getAttribute('data-foerderart'), foerderart);
+      var matchFach = true;
+      if (fach) {
+        var fachAttr = card.getAttribute('data-fachrichtung');
+        matchFach = hasToken(fachAttr, fach) || (includeAll && fach !== 'Alle Fachrichtungen' && hasToken(fachAttr, 'Alle Fachrichtungen'));
+      }
+      var matchPhase = hasToken(card.getAttribute('data-studienphase'), phase);
+      var matchRegion = hasToken(card.getAttribute('data-region'), region);
+      var matchFrist = !frist || card.getAttribute('data-frist') === frist;
       var text = card.getAttribute('data-search') || '';
-      var matchKat = (activeKat === 'alle' || kat === activeKat);
-      var matchQuery = (!query || text.indexOf(query) !== -1);
-      card.hidden = !(matchKat && matchQuery);
+      var matchQuery = !query || text.indexOf(query) !== -1;
+
+      var show = matchFoerder && matchFach && matchPhase && matchRegion && matchFrist && matchQuery;
+      card.hidden = !show;
+      if (show) visible += 1;
     });
+
+    if (countEl) {
+      countEl.textContent = visible + ' von ' + total + ' Programmen';
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible !== 0;
+    }
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeKat = btn.getAttribute('data-filter');
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      applyFilters();
-    });
+  [searchEl, foerderartEl, fachEl, phaseEl, regionEl, fristEl, includeAllEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener(el === searchEl ? 'input' : 'change', applyFilters);
   });
 
-  if (search) {
-    search.addEventListener('input', applyFilters);
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      if (searchEl) searchEl.value = '';
+      [foerderartEl, fachEl, phaseEl, regionEl, fristEl].forEach(function (el) {
+        if (el) el.value = '';
+      });
+      if (includeAllEl) includeAllEl.checked = true;
+      applyFilters();
+    });
   }
+
+  applyFilters();
 })();
 </script>
 </body>

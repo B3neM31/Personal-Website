@@ -1,0 +1,46 @@
+{
+  "title": "Schlagwerk & Posaune im Orchester",
+  "lead": "Eindrücke aus Konzerten, Proben und Auftritten mit der Bläserphilharmonie Ostalb, dem Musikverein Stödtlen und dem Städtischen Orchester Ellwangen.",
+  "bilder": [
+    {
+      "title": "Bläserphilharmonie Ostalb",
+      "date": "",
+      "image": "",
+      "image_alt": "",
+      "image_aspect": "4 / 3",
+      "caption": "",
+      "image_hint": "Konzert- oder Probenfoto der Bläserphilharmonie Ostalb",
+      "placeholder": true
+    },
+    {
+      "title": "Musikverein Stödtlen",
+      "date": "",
+      "image": "",
+      "image_alt": "",
+      "image_aspect": "4 / 3",
+      "caption": "",
+      "image_hint": "Foto eines Auftritts oder Konzerts mit dem Musikverein Stödtlen",
+      "placeholder": true
+    },
+    {
+      "title": "Städtisches Orchester Ellwangen",
+      "date": "",
+      "image": "",
+      "image_alt": "",
+      "image_aspect": "4 / 3",
+      "caption": "",
+      "image_hint": "Foto aus dem Städtischen Orchester Ellwangen",
+      "placeholder": true
+    },
+    {
+      "title": "Schlagwerk & Posaune",
+      "date": "",
+      "image": "",
+      "image_alt": "",
+      "image_aspect": "4 / 3",
+      "caption": "",
+      "image_hint": "Detail- oder Konzertfoto am Schlagwerk oder an der Posaune",
+      "placeholder": true
+    }
+  ]
+}

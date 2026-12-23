@@ -22,6 +22,7 @@ BASE_DIR = Path(__file__).resolve().parent
 CONTENT_DIR = BASE_DIR / "content"
 POSTS_DIR = CONTENT_DIR / "posts"
 ENGAGEMENTS_DIR = CONTENT_DIR / "engagements"
+BOOKS_DIR = CONTENT_DIR / "books"
 ASSETS_DIR = BASE_DIR / "assets"
 SITE_DIR = BASE_DIR / "site"
 AUTO_LOGOS_DIR = SITE_DIR / "assets" / "images" / "logos" / "auto"
@@ -769,6 +770,7 @@ def load_engagements(cv: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str
             slug = str(meta.get("slug") or path.stem).strip()
             by_slug[slug] = {
                 "slug": slug,
+                "status": str(meta.get("status") or "active").strip(),
                 "title": str(meta.get("title") or slug),
                 "period": str(meta.get("period") or ""),
                 "role": str(meta.get("role") or ""),
@@ -782,11 +784,12 @@ def load_engagements(cv: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str
 
     ordered: List[Dict[str, Any]] = []
     seen = set()
-    for entry in cv.get("ausseruniversitaeres", []):
-        ds = str(entry.get("detail_slug") or "").strip()
-        if ds and ds in by_slug and ds not in seen:
-            ordered.append(by_slug[ds])
-            seen.add(ds)
+    for section_key in ("ausseruniversitaeres", "ehemalige_engagements"):
+        for entry in cv.get(section_key, []):
+            ds = str(entry.get("detail_slug") or "").strip()
+            if ds and ds in by_slug and ds not in seen:
+                ordered.append(by_slug[ds])
+                seen.add(ds)
     for slug in sorted(by_slug.keys()):
         if slug not in seen:
             ordered.append(by_slug[slug])
@@ -794,7 +797,12 @@ def load_engagements(cv: Dict[str, Any]) -> Tuple[List[Dict[str, Any]], Dict[str
     return ordered, by_slug
 
 
-def render_cv_entries(entries: List[Dict[str, Any]], engagement_slugs: set[str] | None = None) -> str:
+def render_cv_entries(
+    entries: List[Dict[str, Any]],
+    engagement_slugs: set[str] | None = None,
+    root_prefix: str = "",
+    engagement_href_prefix: str = "engagements/",
+) -> str:
     engagement_slugs = engagement_slugs or set()
     blocks = []
     for entry in entries:
@@ -807,7 +815,7 @@ def render_cv_entries(entries: List[Dict[str, Any]], engagement_slugs: set[str] 
         action_links: List[str] = []
         detail_slug = str(entry.get("detail_slug") or "").strip()
         if detail_slug and detail_slug in engagement_slugs:
-            action_links.append(f'<a href="engagements/{esc(detail_slug)}.html">Ausführliche Beschreibung &rarr;</a>')
+            action_links.append(f'<a href="{esc(engagement_href_prefix + detail_slug)}.html">Ausführliche Beschreibung &rarr;</a>')
         website_url = str(entry.get("website_url") or "").strip()
         if website_url:
             website_label = str(entry.get("website_label") or "Offizielle Website")
@@ -825,7 +833,7 @@ def render_cv_entries(entries: List[Dict[str, Any]], engagement_slugs: set[str] 
         blocks.append(f"""<div class="cv-entry">
   <div class="cv-period">{esc(entry["zeitraum"])}</div>
   <div class="cv-logo-cell">
-    <img class="institution-logo" src="{esc(logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" loading="lazy">
+    <img class="institution-logo" src="{esc(root_prefix + logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" loading="lazy">
   </div>
   <div>
     <div class="cv-role">{esc(entry["titel"])}</div>{inst_html}{details_html}{links_html}
@@ -834,10 +842,86 @@ def render_cv_entries(entries: List[Dict[str, Any]], engagement_slugs: set[str] 
     return "\n".join(blocks)
 
 
+def load_engagement_timelines() -> Dict[str, List[Dict[str, Any]]]:
+    path = CONTENT_DIR / "engagement_timelines.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def render_engagement_timeline(
+    items: List[Dict[str, Any]],
+    root_prefix: str,
+    valid_post_slugs: set[str],
+) -> str:
+    if not items:
+        return ""
+    rows: List[str] = []
+    for item in items:
+        is_ph = bool(item.get("placeholder", False))
+        item_cls = "timeline-item timeline-item--placeholder" if is_ph else "timeline-item"
+        badge_html = '<span class="timeline-placeholder-tag">Platzhalter</span>' if is_ph else ""
+
+        link_html = ""
+        post_slug = str(item.get("post_slug") or "").strip()
+        if post_slug and post_slug in valid_post_slugs:
+            link_html = (
+                f'\n          <a class="timeline-link" href="{esc(root_prefix)}projekte/{esc(post_slug)}.html">'
+                f'Zum ausführlichen Beitrag &rarr;</a>'
+            )
+
+        image = str(item.get("image") or "").strip()
+        if image:
+            media_html = render_figure(
+                f"{root_prefix}{image}",
+                str(item.get("image_alt") or item.get("title") or ""),
+                str(item.get("image_aspect") or "4 / 3"),
+                str(item.get("image_caption") or ""),
+                css_class="media-figure timeline-figure",
+                position=str(item.get("image_position") or "center"),
+                constrain_portrait=False,
+            )
+        else:
+            hint = str(item.get("image_hint") or "Passendes Bild ergänzen")
+            media_html = (
+                '<div class="timeline-media-placeholder" aria-label="Bild-Platzhalter">\n'
+                '            <span class="timeline-media-placeholder-label">Bild-Platzhalter</span>\n'
+                f'            <span class="timeline-media-placeholder-hint">{esc(hint)}</span>\n'
+                '          </div>'
+            )
+
+        rows.append(f"""      <li class="{item_cls}">
+        <div class="timeline-card">
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">{esc(item.get("date", ""))}</span>
+              {badge_html}
+            </div>
+            <h3>{esc(item.get("title", ""))}</h3>
+            <p>{esc(item.get("text", ""))}</p>{link_html}
+          </div>
+          <div class="timeline-media">
+            {media_html}
+          </div>
+        </div>
+      </li>""")
+
+    return f"""<section class="section timeline-section" aria-labelledby="zeitleiste-heading">
+  <div class="section-header">
+    <h2 id="zeitleiste-heading">Zeitleiste</h2>
+  </div>
+  <ol class="timeline">
+{chr(10).join(rows)}
+  </ol>
+</section>"""
+
+
 def build_engagement_detail_page(
     profile: Dict[str, Any],
     engagement: Dict[str, Any],
     all_engagements: List[Dict[str, Any]],
+    timeline_items: List[Dict[str, Any]] | None = None,
+    valid_post_slugs: set[str] | None = None,
 ) -> str:
     root_prefix = "../"
     logo_html = ""
@@ -860,26 +944,47 @@ def build_engagement_detail_page(
         )
 
     body_html = render_markdown(engagement["body_md"], root_prefix=root_prefix)
+    timeline_html = render_engagement_timeline(
+        timeline_items or [],
+        root_prefix=root_prefix,
+        valid_post_slugs=valid_post_slugs or set(),
+    )
+
+    is_former = engagement.get("status") == "former"
+    if is_former:
+        breadcrumb_html = (
+            '<div class="breadcrumb">'
+            '<a href="ehemalige.html">&larr; Zurück zu Ehemalige Engagements</a>'
+            ' &middot; <a href="../cv.html#cv-ausseruni">Lebenslauf</a>'
+            '</div>'
+        )
+    else:
+        breadcrumb_html = (
+            '<div class="breadcrumb">'
+            '<a href="../cv.html#cv-ausseruni">&larr; Zurück zum Lebenslauf (Außeruniversitäres)</a>'
+            '</div>'
+        )
 
     other_items = []
     for item in all_engagements:
         if item["slug"] == engagement["slug"]:
             continue
         p_txt = f' <span class="meta">({esc(item["period"])})</span>' if item.get("period") else ""
-        other_items.append(f'<li><a href="{esc(item["slug"])}.html">{esc(item["title"])}</a>{p_txt}</li>')
+        former_tag = ' <span class="meta">[ehemalig]</span>' if item.get("status") == "former" else ""
+        other_items.append(f'<li><a href="{esc(item["slug"])}.html">{esc(item["title"])}</a>{p_txt}{former_tag}</li>')
     more_html = ""
     if other_items:
         more_html = f"""<section class="section" aria-labelledby="weitere-engagements">
   <div class="section-header">
     <h2 id="weitere-engagements">Weitere Engagements</h2>
-    <a class="section-link" href="../cv.html#cv-ausseruni">Alle im Lebenslauf &rarr;</a>
+    <a class="section-link" href="../cv.html#cv-ausseruni">Lebenslauf &rarr;</a>
   </div>
   <ul class="engagement-more-list">
     {"".join(other_items)}
   </ul>
 </section>"""
 
-    content = f"""<div class="breadcrumb"><a href="../cv.html#cv-ausseruni">&larr; Zurück zum Lebenslauf (Außeruniversitäres)</a></div>
+    content = f"""{breadcrumb_html}
 
 <article>
   <header class="article-header engagement-header">
@@ -900,6 +1005,8 @@ def build_engagement_detail_page(
   </div>
 </article>
 
+{timeline_html}
+
 {more_html}"""
 
     return render_layout(
@@ -907,6 +1014,33 @@ def build_engagement_detail_page(
         description=engagement.get("summary") or f"Engagement: {engagement['title']}",
         active_nav="cv",
         root_prefix=root_prefix,
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_former_engagements_page(
+    profile: Dict[str, Any],
+    cv: Dict[str, Any],
+    engagement_slugs: set[str] | None = None,
+) -> str:
+    entries = cv.get("ehemalige_engagements", [])
+    content = f"""<div class="breadcrumb"><a href="../cv.html#cv-ausseruni">&larr; Zurück zum Lebenslauf (Außeruniversitäres)</a></div>
+
+<div class="page-intro">
+  <p class="eyebrow">Lebenslauf &middot; Außeruniversitäres</p>
+  <h1>Ehemalige Engagements</h1>
+</div>
+
+<section class="cv-section" style="margin-top: 1.5rem;" aria-label="Liste ehemaliger Engagements">
+  {render_cv_entries(entries, engagement_slugs=engagement_slugs, root_prefix="../", engagement_href_prefix="")}
+</section>"""
+
+    return render_layout(
+        title="Ehemalige Engagements",
+        description=f"Ehemalige außeruniversitäre Engagements von {cv['name']}.",
+        active_nav="cv",
+        root_prefix="../",
         profile=profile,
         content_html=content,
     )
@@ -940,7 +1074,22 @@ def build_cv_page(
         else:
             pub_items.append(f'<li>{esc(pub["zitat"])}</li>')
 
-    stip_text = " · ".join(esc(s) for s in qual.get("stipendien_kurz", []))
+    former_list = cv.get("ehemalige_engagements", [])
+    former_link_html = (
+        f'\n  <p class="cv-section-more"><a href="engagements/ehemalige.html">'
+        f'Ehemalige Engagements ansehen ({len(former_list)}) &rarr;</a></p>'
+        if former_list
+        else ""
+    )
+
+    stip_section_html = ""
+    if cv.get("stipendien"):
+        stip_section_html = f"""
+<section class="cv-section" aria-labelledby="cv-stipendien">
+  <h2 class="cv-section-title" id="cv-stipendien">Stipendien</h2>
+  {render_cv_entries(cv.get("stipendien", []))}
+  <p class="cv-section-more"><a href="stipendien.html">Zur allgemeinen, filterbaren Stipendienübersicht &rarr;</a></p>
+</section>"""
 
     content = f"""<div class="cv-header-bar">
   <div>
@@ -968,9 +1117,9 @@ def build_cv_page(
 
 <section class="cv-section" aria-labelledby="cv-ausseruni">
   <h2 class="cv-section-title" id="cv-ausseruni">Außeruniversitäres</h2>
-  {render_cv_entries(cv.get("ausseruniversitaeres", []), engagement_slugs=engagement_slugs)}
+  {render_cv_entries(cv.get("ausseruniversitaeres", []), engagement_slugs=engagement_slugs)}{former_link_html}
 </section>
-
+{stip_section_html}
 <section class="cv-section" aria-labelledby="cv-qual">
   <h2 class="cv-section-title" id="cv-qual">Qualifikationen</h2>
   <div class="cv-qual-grid">
@@ -982,12 +1131,24 @@ def build_cv_page(
     <ul class="cv-qual-list">
       {"".join(pub_items)}
     </ul>
-  </div>
-  <div class="cv-qual-grid">
-    <div class="cv-qual-label">Stipendien</div>
-    <div>{stip_text} &mdash; <a href="stipendien.html">Zum Stipendien-Kompass</a></div>
   </div>"""
-    if qual.get("freizeitaktivitaeten"):
+    if qual.get("freizeitaktivitaeten_items"):
+        fz_li = []
+        for item in qual["freizeitaktivitaeten_items"]:
+            txt = esc(item.get("text", ""))
+            if item.get("link_url"):
+                lbl = esc(item.get("link_label") or "Mehr ansehen")
+                fz_li.append(f'<li>{txt} &mdash; <a href="{esc(item["link_url"])}">{lbl} &rarr;</a></li>')
+            else:
+                fz_li.append(f"<li>{txt}</li>")
+        content += f"""
+  <div class="cv-qual-grid">
+    <div class="cv-qual-label">Freizeitaktivitäten</div>
+    <ul class="cv-qual-list">
+      {"".join(fz_li)}
+    </ul>
+  </div>"""
+    elif qual.get("freizeitaktivitaeten"):
         content += f"""
   <div class="cv-qual-grid">
     <div class="cv-qual-label">Freizeitaktivitäten</div>
@@ -1008,43 +1169,319 @@ def build_cv_page(
     )
 
 
+def load_music() -> Dict[str, Any]:
+    path = CONTENT_DIR / "musik.json"
+    if not path.exists():
+        return {}
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def build_music_page(profile: Dict[str, Any], music: Dict[str, Any]) -> str:
+    title = str(music.get("title") or "Schlagwerk & Posaune im Orchester")
+    lead = str(music.get("lead") or "")
+    cards: List[str] = []
+    for item in music.get("bilder", []):
+        is_ph = bool(item.get("placeholder", False))
+        card_cls = "gallery-card gallery-card--placeholder" if is_ph else "gallery-card"
+        badge_html = '<span class="timeline-placeholder-tag">Platzhalter</span>' if is_ph else ""
+        date_html = f'<span class="meta">{esc(item["date"])}</span>' if item.get("date") else ""
+        image = str(item.get("image") or "").strip()
+        if image:
+            media_html = render_figure(
+                image,
+                str(item.get("image_alt") or item.get("title") or ""),
+                str(item.get("image_aspect") or "4 / 3"),
+                str(item.get("caption") or ""),
+                css_class="media-figure gallery-figure",
+            )
+        else:
+            hint = str(item.get("image_hint") or "Passendes Bild ergänzen")
+            media_html = (
+                '<div class="timeline-media-placeholder" aria-label="Bild-Platzhalter">\n'
+                '      <span class="timeline-media-placeholder-label">Bild-Platzhalter</span>\n'
+                f'      <span class="timeline-media-placeholder-hint">{esc(hint)}</span>\n'
+                '    </div>'
+            )
+        cap_html = f'<p class="gallery-caption">{esc(item["caption"])}</p>' if (not image and item.get("caption")) else ""
+        meta_row = f'<div class="timeline-meta">{date_html}{badge_html}</div>' if (date_html or badge_html) else ""
+        cards.append(f"""  <figure class="{card_cls}">
+    {media_html}
+    <figcaption class="gallery-card-body">
+      {meta_row}
+      <h2>{esc(item.get("title", ""))}</h2>
+      {cap_html}
+    </figcaption>
+  </figure>""")
+
+    content = f"""<div class="breadcrumb"><a href="cv.html#cv-qual">&larr; Zurück zum Lebenslauf</a></div>
+
+<div class="page-intro">
+  <p class="eyebrow">Freizeitaktivitäten &middot; Musik</p>
+  <h1>{esc(title)}</h1>
+  <p class="lead">{esc(lead)}</p>
+</div>
+
+<div class="gallery-grid">
+{chr(10).join(cards)}
+</div>"""
+
+    return render_layout(
+        title=title,
+        description=lead or title,
+        active_nav="cv",
+        root_prefix="",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def load_books() -> List[Dict[str, Any]]:
+    books: List[Dict[str, Any]] = []
+    if not BOOKS_DIR.exists():
+        return books
+    for path in sorted(BOOKS_DIR.glob("*.md")):
+        meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        slug = str(meta.get("slug") or path.stem).strip()
+        books.append({
+            "slug": slug,
+            "title": str(meta.get("title") or slug),
+            "subtitle": str(meta.get("subtitle") or ""),
+            "author": str(meta.get("author") or ""),
+            "status": str(meta.get("status") or "gelesen").strip().lower(),
+            "date": str(meta.get("date") or ""),
+            "publisher": str(meta.get("publisher") or ""),
+            "year": str(meta.get("year") or ""),
+            "language": str(meta.get("language") or ""),
+            "genre": str(meta.get("genre") or ""),
+            "summary": str(meta.get("summary") or ""),
+            "cover_image": str(meta.get("cover_image") or ""),
+            "cover_alt": str(meta.get("cover_alt") or ""),
+            "placeholder": bool(meta.get("placeholder", False)),
+            "body_md": body,
+        })
+    books.sort(key=lambda b: (b["date"], b["title"]), reverse=True)
+    return books
+
+
+def _render_book_card(book: Dict[str, Any]) -> str:
+    is_current = book["status"] == "aktuell"
+    card_cls = "book-card book-card--current" if is_current else "book-card"
+    status_label = "Aktuell in Lektüre" if is_current else "Gelesen"
+    ph_badge = '<span class="timeline-placeholder-tag">Beitrag in Vorbereitung</span>' if book["placeholder"] else ""
+    meta_parts = [p for p in (book["publisher"], book["year"], book["genre"]) if p]
+    meta_line = " · ".join(meta_parts)
+    sub_html = f'<div class="book-subtitle">{esc(book["subtitle"])}</div>' if book["subtitle"] else ""
+    return f"""  <article class="{card_cls}">
+    <div class="timeline-meta">
+      <span class="tag book-status-tag">{esc(status_label)}</span>
+      {ph_badge}
+    </div>
+    <h3><a href="{esc(book["slug"])}.html">{esc(book["title"])}</a></h3>
+    {sub_html}
+    <div class="book-author">{esc(book["author"])}</div>
+    <p>{esc(book["summary"])}</p>
+    <div class="book-meta-line">{esc(meta_line)}</div>
+    <a class="post-card-more" href="{esc(book["slug"])}.html">Buchseite öffnen &rarr;</a>
+  </article>"""
+
+
+def build_books_index_page(profile: Dict[str, Any], books: List[Dict[str, Any]]) -> str:
+    current = [b for b in books if b["status"] == "aktuell"]
+    read = [b for b in books if b["status"] != "aktuell"]
+
+    current_html = ""
+    if current:
+        current_html = f"""<section class="section" aria-labelledby="aktuell-lesen">
+  <div class="section-header">
+    <h2 id="aktuell-lesen">Aktuell in Lektüre</h2>
+  </div>
+  <div class="book-list">
+{chr(10).join(_render_book_card(b) for b in current)}
+  </div>
+</section>"""
+
+    read_html = ""
+    if read:
+        read_html = f"""<section class="section" aria-labelledby="gelesen-heading">
+  <div class="section-header">
+    <h2 id="gelesen-heading">Gelesene Bücher &amp; Besprechungen</h2>
+  </div>
+  <div class="book-list">
+{chr(10).join(_render_book_card(b) for b in read)}
+  </div>
+</section>"""
+
+    content = f"""<div class="breadcrumb"><a href="../cv.html#cv-qual">&larr; Zurück zum Lebenslauf</a></div>
+
+<div class="page-intro">
+  <p class="eyebrow">Freizeitaktivitäten &middot; Lesen</p>
+  <h1>Bücher-Blog</h1>
+  <p class="lead">Notizen, Einordnungen und Besprechungen zu Büchern aus Wirtschaft, Recht, Philosophie und anderen Genres.</p>
+</div>
+
+{current_html}
+{read_html}"""
+
+    return render_layout(
+        title="Bücher-Blog",
+        description="Lektürenotizen und Buchbesprechungen von Benedikt Meier.",
+        active_nav="cv",
+        root_prefix="../",
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_book_detail_page(
+    profile: Dict[str, Any],
+    book: Dict[str, Any],
+    all_books: List[Dict[str, Any]],
+) -> str:
+    root_prefix = "../"
+    status_label = "Aktuell in Lektüre" if book["status"] == "aktuell" else "Gelesen"
+    ph_badge = '<span class="timeline-placeholder-tag">Beitrag in Vorbereitung</span>' if book["placeholder"] else ""
+    sub_html = f'<p class="book-detail-subtitle">{esc(book["subtitle"])}</p>' if book["subtitle"] else ""
+    meta_parts = [p for p in (book["publisher"], book["year"], book["language"], book["genre"]) if p]
+    meta_line = " · ".join(meta_parts)
+
+    cover_html = ""
+    if book["cover_image"]:
+        cover_html = render_figure(
+            f"{root_prefix}{book['cover_image']}",
+            book["cover_alt"] or book["title"],
+            "3 / 4",
+            "",
+            css_class="media-figure article-figure",
+            fit="contain",
+            constrain_portrait=True,
+        )
+
+    body_html = render_markdown(book["body_md"], root_prefix=root_prefix)
+
+    other_items = []
+    for item in all_books:
+        if item["slug"] == book["slug"]:
+            continue
+        other_items.append(f'<li><a href="{esc(item["slug"])}.html">{esc(item["title"])}</a> <span class="meta">({esc(item["author"])})</span></li>')
+    more_html = ""
+    if other_items:
+        more_html = f"""<section class="section" aria-labelledby="weitere-buecher">
+  <div class="section-header">
+    <h2 id="weitere-buecher">Weitere Bücher</h2>
+    <a class="section-link" href="index.html">Alle Bücher &rarr;</a>
+  </div>
+  <ul class="engagement-more-list">
+    {"".join(other_items)}
+  </ul>
+</section>"""
+
+    content = f"""<div class="breadcrumb"><a href="index.html">&larr; Zurück zum Bücher-Blog</a> &middot; <a href="../cv.html#cv-qual">Lebenslauf</a></div>
+
+<article>
+  <header class="article-header">
+    <div class="article-meta">
+      <span class="tag book-status-tag">{esc(status_label)}</span>
+      {ph_badge}
+    </div>
+    <h1 style="margin-bottom: 0.35rem;">{esc(book["title"])}</h1>
+    {sub_html}
+    <p class="book-detail-author">{esc(book["author"])}</p>
+    <p class="meta">{esc(meta_line)}</p>
+  </header>
+
+  {cover_html}
+
+  <div class="article-body">
+{body_html}
+  </div>
+</article>
+
+{more_html}"""
+
+    return render_layout(
+        title=f"{book['title']} — Bücher-Blog",
+        description=book["summary"] or f"{book['title']} von {book['author']}",
+        active_nav="cv",
+        root_prefix=root_prefix,
+        profile=profile,
+        content_html=content,
+    )
+
+
 def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> str:
     entries = stip.get("eintraege", [])
-    eigen_count = sum(1 for e in entries if e.get("kategorie") == "eigen")
-    moeglich_count = sum(1 for e in entries if e.get("kategorie") == "moeglich")
+    opts = stip.get("filter_optionen", {})
+
+    def _ordered_values(field: str, is_list: bool = True) -> List[str]:
+        configured = list(opts.get(field, []))
+        present: List[str] = []
+        for entry in entries:
+            raw_val = entry.get(field, [] if is_list else "")
+            vals = raw_val if is_list else ([raw_val] if raw_val else [])
+            for v in vals:
+                if v and v not in present:
+                    present.append(v)
+        ordered = [v for v in configured if v in present]
+        for v in present:
+            if v not in ordered:
+                ordered.append(v)
+        return ordered
+
+    def _count_matches(field: str, value: str, is_list: bool = True) -> int:
+        total = 0
+        for entry in entries:
+            raw_val = entry.get(field, [] if is_list else "")
+            vals = raw_val if is_list else ([raw_val] if raw_val else [])
+            if value in vals:
+                total += 1
+        return total
+
+    def _render_select(select_id: str, label: str, field: str, is_list: bool = True) -> str:
+        values = _ordered_values(field, is_list=is_list)
+        options_html = ['<option value="">Alle</option>']
+        for val in values:
+            cnt = _count_matches(field, val, is_list=is_list)
+            options_html.append(f'<option value="{esc(val)}">{esc(val)} ({cnt})</option>')
+        return f"""    <div class="filter-field">
+      <label for="{esc(select_id)}">{esc(label)}</label>
+      <select id="{esc(select_id)}" class="filter-select">
+        {"".join(options_html)}
+      </select>
+    </div>"""
 
     cards = []
     for entry in entries:
-        kat = entry.get("kategorie", "moeglich")
-        is_eigen = kat == "eigen"
-        card_cls = "scholarship-card scholarship-card--eigen" if is_eigen else "scholarship-card scholarship-card--moeglich"
-        badge_cls = "tag tag-eigen" if is_eigen else "tag tag-moeglich"
-        badge_label = "Eigene Förderung" if is_eigen else "Weitere Möglichkeit"
-        accent_hex = "#1B4D89" if is_eigen else "#A62639"
-
         logo_src = entry.get("logo") or ensure_auto_logo(
             entry["id"],
             entry.get("vergabestelle") or entry.get("name", ""),
-            accent_hex,
+            "#1F3A52",
         )
-        top_meta = entry.get("zeitraum", "") if is_eigen else ""
-        top_meta_html = f'\n      <span class="meta">{esc(top_meta)}</span>' if top_meta else ""
+
+        foerderarten = list(entry.get("foerderart", []))
+        fachrichtungen = list(entry.get("fachrichtung", []))
+        studienphasen = list(entry.get("studienphase", []))
+        regionen = list(entry.get("region", []))
+        frist_typ = str(entry.get("frist_typ") or "")
+
+        fach_text = str(entry.get("fachrichtung_detail") or " · ".join(fachrichtungen))
+        region_text = str(entry.get("region_detail") or " · ".join(regionen))
 
         dl_rows: List[str] = []
-        if entry.get("art_umfang"):
-            dl_rows.append(f"<dt>Förderung</dt><dd>{esc(entry['art_umfang'])}</dd>")
-        if entry.get("zielgruppe"):
-            dl_rows.append(f"<dt>Zielgruppe</dt><dd>{esc(entry['zielgruppe'])}</dd>")
+        if foerderarten:
+            dl_rows.append(f"<dt>Förderart</dt><dd>{esc(' · '.join(foerderarten))}</dd>")
+        if fach_text:
+            dl_rows.append(f"<dt>Fachrichtung</dt><dd>{esc(fach_text)}</dd>")
+        if studienphasen:
+            dl_rows.append(f"<dt>Studienphase</dt><dd>{esc(' · '.join(studienphasen))}</dd>")
+        if region_text:
+            dl_rows.append(f"<dt>Region / Ziel</dt><dd>{esc(region_text)}</dd>")
         if entry.get("bewerbungsfrist"):
             dl_rows.append(f"<dt>Frist</dt><dd>{esc(entry['bewerbungsfrist'])}</dd>")
-        if is_eigen and entry.get("eigener_beitrag"):
-            dl_rows.append(f"<dt>Kontext</dt><dd>{esc(entry['eigener_beitrag'])}</dd>")
         if entry.get("hinweis"):
             dl_rows.append(f"<dt>Hinweis</dt><dd>{esc(entry['hinweis'])}</dd>")
 
         info_url = entry.get("info_url", "")
         info_label = entry.get("info_label", "Weiterführende Infos")
-
         link_html = (
             f'<a class="scholarship-info-link" href="{esc(info_url)}" rel="noopener noreferrer">{esc(info_label)} &rarr;</a>'
             if info_url
@@ -1053,13 +1490,22 @@ def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> st
         foot_html = f'\n    <div class="scholarship-foot">\n      {link_html}\n    </div>' if link_html else ""
 
         search_blob = " ".join(
-            str(entry.get(k, "")) for k in ("name", "vergabestelle", "art_umfang", "zielgruppe", "bewerbungsfrist", "hinweis", "eigener_beitrag")
+            [
+                str(entry.get("name", "")),
+                str(entry.get("vergabestelle", "")),
+                " ".join(foerderarten),
+                " ".join(fachrichtungen),
+                str(entry.get("fachrichtung_detail", "")),
+                " ".join(studienphasen),
+                " ".join(regionen),
+                str(entry.get("region_detail", "")),
+                frist_typ,
+                str(entry.get("bewerbungsfrist", "")),
+                str(entry.get("hinweis", "")),
+            ]
         ).lower()
 
-        cards.append(f"""  <article class="{card_cls}" data-kategorie="{esc(kat)}" data-search="{esc(search_blob)}">
-    <div class="scholarship-top">
-      <span class="{badge_cls}">{esc(badge_label)}</span>{top_meta_html}
-    </div>
+        cards.append(f"""  <article class="scholarship-card" data-foerderart="{esc('|'.join(foerderarten))}" data-fachrichtung="{esc('|'.join(fachrichtungen))}" data-studienphase="{esc('|'.join(studienphasen))}" data-region="{esc('|'.join(regionen))}" data-frist="{esc(frist_typ)}" data-search="{esc(search_blob)}">
     <div class="scholarship-head">
       <img class="institution-logo institution-logo--sm" src="{esc(logo_src)}" alt="Logo {esc(entry.get('vergabestelle', ''))}" width="54" height="36" loading="lazy">
       <div class="scholarship-head-text">
@@ -1072,67 +1518,125 @@ def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> st
     </dl>{foot_html}
   </article>""")
 
-    notice_html = f'\n<div class="notice-box">\n  {esc(stip["hinweis"])}\n</div>\n' if stip.get("hinweis") else ""
+    disclaimer_html = (
+        f'\n<div class="notice-box" role="note">\n  {esc(stip["disclaimer"])}\n</div>\n'
+        if stip.get("disclaimer")
+        else ""
+    )
 
     content = f"""<div class="page-intro">
   <p class="eyebrow">Stipendien-Kompass</p>
   <h1>Stipendien &amp; Fördermöglichkeiten</h1>
   <p class="lead">{esc(stip.get("einleitung", ""))}</p>
 </div>
-{notice_html}
-<div class="legend-bar" aria-label="Farblegende">
-  <span class="legend-item"><span class="legend-swatch legend-swatch--eigen" aria-hidden="true"></span> Eigene Förderung / eigene Station ({eigen_count})</span>
-  <span class="legend-item"><span class="legend-swatch legend-swatch--moeglich" aria-hidden="true"></span> Weitere Fördermöglichkeit zur Orientierung ({moeglich_count})</span>
-</div>
-
-<div class="scholarship-controls">
-  <div class="filter-bar" role="group" aria-label="Stipendien filtern">
-    <button type="button" class="filter-btn" data-filter="alle" aria-pressed="true">Alle ({len(entries)})</button>
-    <button type="button" class="filter-btn" data-filter="eigen" aria-pressed="false">Eigene Förderungen ({eigen_count})</button>
-    <button type="button" class="filter-btn" data-filter="moeglich" aria-pressed="false">Weitere Möglichkeiten ({moeglich_count})</button>
+{disclaimer_html}
+<section class="scholarship-filters" aria-label="Stipendien filtern">
+  <div class="filter-grid">
+    <div class="filter-field">
+      <label for="stip-search">Suche</label>
+      <input type="search" id="stip-search" class="search-input" placeholder="Stichwort (z. B. Jura, USA, Oxford)...">
+    </div>
+{_render_select("filter-foerderart", "Förderart", "foerderart", is_list=True)}
+{_render_select("filter-fachrichtung", "Fachrichtung", "fachrichtung", is_list=True)}
+{_render_select("filter-studienphase", "Studienphase", "studienphase", is_list=True)}
+{_render_select("filter-region", "Region / Ziel", "region", is_list=True)}
+{_render_select("filter-frist", "Bewerbungsfrist", "frist_typ", is_list=False)}
   </div>
-  <input type="search" id="stip-search" class="search-input" placeholder="Suchen (z. B. Jura, USA, Ausland)..." aria-label="Stipendien durchsuchen">
-</div>
+  <div class="filter-toolbar">
+    <label class="filter-checkbox">
+      <input type="checkbox" id="filter-include-all-fields" checked>
+      <span>Programme für „Alle Fachrichtungen“ bei Fachwahl mit anzeigen</span>
+    </label>
+    <div class="filter-status">
+      <span id="stip-count" class="filter-count" aria-live="polite">{len(entries)} von {len(entries)} Programmen</span>
+      <button type="button" id="stip-reset" class="btn btn-sm">Filter zurücksetzen</button>
+    </div>
+  </div>
+</section>
 
 <div class="scholarship-list">
 {chr(10).join(cards)}
-</div>"""
+</div>
+<p id="stip-empty" class="scholarship-empty" hidden>Keine Programme entsprechen den aktuellen Filterkriterien.</p>"""
 
     filter_js = """(function () {
-  var buttons = document.querySelectorAll('.filter-btn');
-  var cards = document.querySelectorAll('.scholarship-card');
-  var search = document.getElementById('stip-search');
-  var activeKat = 'alle';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.scholarship-card'));
+  var searchEl = document.getElementById('stip-search');
+  var foerderartEl = document.getElementById('filter-foerderart');
+  var fachEl = document.getElementById('filter-fachrichtung');
+  var phaseEl = document.getElementById('filter-studienphase');
+  var regionEl = document.getElementById('filter-region');
+  var fristEl = document.getElementById('filter-frist');
+  var includeAllEl = document.getElementById('filter-include-all-fields');
+  var countEl = document.getElementById('stip-count');
+  var emptyEl = document.getElementById('stip-empty');
+  var resetEl = document.getElementById('stip-reset');
+  var total = cards.length;
+
+  function hasToken(attrValue, target) {
+    if (!target) return true;
+    if (!attrValue) return false;
+    return attrValue.split('|').indexOf(target) !== -1;
+  }
 
   function applyFilters() {
-    var query = (search ? search.value : '').trim().toLowerCase();
+    var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    var foerderart = foerderartEl ? foerderartEl.value : '';
+    var fach = fachEl ? fachEl.value : '';
+    var phase = phaseEl ? phaseEl.value : '';
+    var region = regionEl ? regionEl.value : '';
+    var frist = fristEl ? fristEl.value : '';
+    var includeAll = includeAllEl ? includeAllEl.checked : true;
+    var visible = 0;
+
     cards.forEach(function (card) {
-      var kat = card.getAttribute('data-kategorie');
+      var matchFoerder = hasToken(card.getAttribute('data-foerderart'), foerderart);
+      var matchFach = true;
+      if (fach) {
+        var fachAttr = card.getAttribute('data-fachrichtung');
+        matchFach = hasToken(fachAttr, fach) || (includeAll && fach !== 'Alle Fachrichtungen' && hasToken(fachAttr, 'Alle Fachrichtungen'));
+      }
+      var matchPhase = hasToken(card.getAttribute('data-studienphase'), phase);
+      var matchRegion = hasToken(card.getAttribute('data-region'), region);
+      var matchFrist = !frist || card.getAttribute('data-frist') === frist;
       var text = card.getAttribute('data-search') || '';
-      var matchKat = (activeKat === 'alle' || kat === activeKat);
-      var matchQuery = (!query || text.indexOf(query) !== -1);
-      card.hidden = !(matchKat && matchQuery);
+      var matchQuery = !query || text.indexOf(query) !== -1;
+
+      var show = matchFoerder && matchFach && matchPhase && matchRegion && matchFrist && matchQuery;
+      card.hidden = !show;
+      if (show) visible += 1;
     });
+
+    if (countEl) {
+      countEl.textContent = visible + ' von ' + total + ' Programmen';
+    }
+    if (emptyEl) {
+      emptyEl.hidden = visible !== 0;
+    }
   }
 
-  buttons.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeKat = btn.getAttribute('data-filter');
-      buttons.forEach(function (b) {
-        b.setAttribute('aria-pressed', b === btn ? 'true' : 'false');
-      });
-      applyFilters();
-    });
+  [searchEl, foerderartEl, fachEl, phaseEl, regionEl, fristEl, includeAllEl].forEach(function (el) {
+    if (!el) return;
+    el.addEventListener(el === searchEl ? 'input' : 'change', applyFilters);
   });
 
-  if (search) {
-    search.addEventListener('input', applyFilters);
+  if (resetEl) {
+    resetEl.addEventListener('click', function () {
+      if (searchEl) searchEl.value = '';
+      [foerderartEl, fachEl, phaseEl, regionEl, fristEl].forEach(function (el) {
+        if (el) el.value = '';
+      });
+      if (includeAllEl) includeAllEl.checked = true;
+      applyFilters();
+    });
   }
+
+  applyFilters();
 })();"""
 
     return render_layout(
         title="Stipendien",
-        description="Stipendien-Kompass mit eigenen Stationen und weiteren Fördermöglichkeiten zur Orientierung für Studierende und Erstakademiker.",
+        description="Filterbare Übersicht zu Stipendien und Förderprogrammen für Studierende, Promovierende und Erstakademiker:innen.",
         active_nav="stipendien",
         root_prefix="",
         profile=profile,
@@ -1261,7 +1765,11 @@ def build_site() -> None:
     cv = load_json(CONTENT_DIR / "cv.json")
     stip = load_json(CONTENT_DIR / "stipendien.json")
     posts = load_posts()
+    post_slugs = {p["slug"] for p in posts}
     engagements, eng_by_slug = load_engagements(cv)
+    timelines = load_engagement_timelines()
+    music = load_music()
+    books = load_books()
     ig_items = load_instagram_items(profile)
 
     if SITE_DIR.exists():
@@ -1269,6 +1777,7 @@ def build_site() -> None:
     SITE_DIR.mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "projekte").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "engagements").mkdir(parents=True, exist_ok=True)
+    (SITE_DIR / "buecher").mkdir(parents=True, exist_ok=True)
 
     copy_assets()
 
@@ -1294,14 +1803,35 @@ def build_site() -> None:
             build_post_detail_page(profile, post, ig_items.get(post["slug"], [])),
             encoding="utf-8",
         )
+    (SITE_DIR / "engagements" / "ehemalige.html").write_text(
+        build_former_engagements_page(profile, cv, engagement_slugs=set(eng_by_slug.keys())),
+        encoding="utf-8",
+    )
     for eng in engagements:
         (SITE_DIR / "engagements" / f"{eng['slug']}.html").write_text(
-            build_engagement_detail_page(profile, eng, engagements),
+            build_engagement_detail_page(
+                profile,
+                eng,
+                engagements,
+                timeline_items=timelines.get(eng["slug"], []),
+                valid_post_slugs=post_slugs,
+            ),
+            encoding="utf-8",
+        )
+
+    (SITE_DIR / "musik.html").write_text(build_music_page(profile, music), encoding="utf-8")
+    (SITE_DIR / "buecher" / "index.html").write_text(
+        build_books_index_page(profile, books),
+        encoding="utf-8",
+    )
+    for book in books:
+        (SITE_DIR / "buecher" / f"{book['slug']}.html").write_text(
+            build_book_detail_page(profile, book, books),
             encoding="utf-8",
         )
 
     print(f"Website erfolgreich erzeugt in: {SITE_DIR}")
-    print(f"Seiten: 5 Haupt-/Rechtsseiten + 1 Projektübersicht + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + robots.txt")
+    print(f"Seiten: 6 Haupt-/Rechtsseiten + 1 Projektübersicht + {len(posts)} Beitragsdetailseiten + {len(engagements)} Engagement-Seiten + {len(books)} Buchseiten + robots.txt")
 
 
 if __name__ == "__main__":

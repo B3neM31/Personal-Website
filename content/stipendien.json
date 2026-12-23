@@ -1,702 +1,264 @@
 {
-  "einleitung": "Als Erstakademiker habe ich früh gemerkt, dass der Zugang zu Stipendien oft nicht an der Eignung scheitert, sondern daran, dass man die Programme schlicht nicht kennt. Diese Sammlung soll dir Orientierung geben und zur Bewerbung ermutigen: Sie verbindet eigene Stationen mit weiteren Programmen aus meiner Recherche – jeweils mit einem direkten Link zu offiziellen Informationen.",
+  "einleitung": "Als Erstakademiker habe ich früh gemerkt, dass der Zugang zu Stipendien oft nicht an der Eignung scheitert, sondern daran, dass man die Programme schlicht nicht kennt. Diese Sammlung soll dir Orientierung geben und zur Bewerbung ermutigen.",
+  "disclaimer": "Hinweis (ohne Gewähr): Alle Angaben zu Programmen, Förderkriterien, Zielgruppen und Bewerbungsfristen wurden nach bestem Wissen zusammengestellt, erfolgen jedoch ohne Gewähr für Richtigkeit, Vollständigkeit und Aktualität. Maßgeblich sind ausschließlich die offiziellen Informationen der jeweiligen Vergabestellen.",
+  "filter_optionen": {
+    "foerderart": [
+      "Studienförderung",
+      "Auslandsförderung",
+      "Vollstipendium",
+      "Forschungs- & Promotionsförderung",
+      "Projekt- & Reiseförderung",
+      "Ideelle Förderung & Netzwerk"
+    ],
+    "fachrichtung": [
+      "Alle Fachrichtungen",
+      "Rechtswissenschaften",
+      "Wirtschaftswissenschaften",
+      "MINT & Technik",
+      "Geistes- & Sozialwissenschaften",
+      "Medizin"
+    ],
+    "studienphase": [
+      "Studium (Bachelor / Staatsexamen)",
+      "Master / LL.M.",
+      "Promotion",
+      "Postdoc",
+      "Berufstätige"
+    ],
+    "region": [
+      "Deutschland",
+      "Europa",
+      "Vereinigtes Königreich (UK)",
+      "USA & Kanada",
+      "Weltweit / Ausland"
+    ],
+    "frist_typ": [
+      "Laufend / ohne feste Frist",
+      "Feste Jahresfrist",
+      "Vorlaufzeit vor Beginn",
+      "Je nach Programm / Website prüfen"
+    ]
+  },
   "eintraege": [
     {
-      "id": "kas-studienfoerderung",
-      "kategorie": "eigen",
-      "name": "Studienförderung (allgemein)",
-      "vergabestelle": "Konrad-Adenauer-Stiftung",
-      "zeitraum": "06/2023 – laufend",
-      "status": "Aktiv",
-      "art_umfang": "Studienförderung · Lebenshaltung · Auslandsförderung · Ideelle Förderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland",
-      "eigener_beitrag": "Ideelle Mitarbeit; u. a. Unterstützung des Sommerkurses (Europäisches Hochschulinstitut, 06/2026) und der Winterkurse (Haager Akademie, 01/2026).",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://campus.kas.de/de/home",
-      "info_label": "Zur Konrad-Adenauer-Stiftung",
-      "logo": "assets/images/logos/kas.svg"
-    },
-    {
-      "id": "eaf-stipendium",
-      "kategorie": "eigen",
-      "name": "Stipendium",
-      "vergabestelle": "European Academic Foundation",
-      "zeitraum": "08/2025 – laufend",
-      "status": "Aktiv",
-      "art_umfang": "Ideelle Förderung · Akademische Förderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Europa",
-      "eigener_beitrag": "Aufnahme in die Förderung ab 08/2025.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://eaf.eu/",
-      "info_label": "Zur European Academic Foundation",
-      "logo": "assets/images/logos/eaf.png"
-    },
-    {
-      "id": "erasmus-oslo",
-      "kategorie": "eigen",
-      "name": "ERASMUS+",
-      "vergabestelle": "Europäische Union (ERASMUS+)",
-      "zeitraum": "08/2025 – 06/2026",
-      "status": "Eigene Förderung",
-      "art_umfang": "Auslandsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Europa (Partnerhochschulen)",
-      "eigener_beitrag": "Auslandsjahr an der Universitetet i Oslo (LL.M.-Kurse ICT-Recht, CircleEU, Studienarbeit im Europäischen Gesellschaftsrecht).",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://erasmus-plus.ec.europa.eu/de",
-      "info_label": "Infos zu ERASMUS+",
-      "logo": "assets/images/logos/eu-erasmus.svg"
-    },
-    {
-      "id": "schmittmann-wahlen",
-      "kategorie": "eigen",
-      "name": "Auslandsförderung",
-      "vergabestelle": "Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung",
-      "zeitraum": "2025/2026",
-      "status": "Eigene Förderung",
-      "art_umfang": "Auslandsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Ausland",
-      "eigener_beitrag": "Abschlussbericht zum Auslandsjahr an der Universitetet i Oslo.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://www.schmittmann-wahlen-stiftung.de/",
-      "info_label": "Zur Schmittmann-Wahlen-Stiftung",
-      "logo": "assets/images/logos/schmittmann-wahlen.png"
-    },
-    {
-      "id": "kallan-partg",
-      "kategorie": "eigen",
-      "name": "Auslandsförderung",
-      "vergabestelle": "Kallan PartG",
-      "zeitraum": "2025/2026",
-      "status": "Eigene Förderung",
-      "art_umfang": "Auslandsförderung (nordische Länder)",
-      "zielgruppe": "Rechtswissenschaften · Studierende · Nordische Länder",
-      "eigener_beitrag": "Auslandsjahr an der Universitetet i Oslo; Abschlussbericht nach Ende des Aufenthalts.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://www.kallan-legal.de/",
-      "info_label": "Zu Kallan Legal",
-      "logo": "assets/images/logos/kallan-partg.svg"
-    },
-    {
       "id": "adam-haker",
-      "kategorie": "eigen",
       "name": "Auslandsstipendium / Auslandsförderung",
       "vergabestelle": "Adam-Haker-Stiftung",
-      "zeitraum": "2025/2026",
-      "status": "Eigene Förderung",
-      "art_umfang": "Auslandsförderung",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Vorlaufzeit vor Beginn",
       "bewerbungsfrist": "Mind. 3 Monate vor Beginn",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Ausland",
-      "eigener_beitrag": "Abschlussbericht zum Auslandsjahr an der Universitetet i Oslo.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
       "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/adam-haker-stiftung",
       "info_label": "Zur Adam-Haker-Stiftung",
       "logo": "assets/images/logos/dsz.svg"
     },
     {
-      "id": "blankenburg-stipendium",
-      "kategorie": "eigen",
-      "name": "Blankenburg-Stipendium",
-      "vergabestelle": "Studierendenforum im Tönissteiner Kreis e.V.",
-      "zeitraum": "Kurzzeitaufenthalt",
-      "status": "Eigene Förderung",
-      "art_umfang": "Projektförderung · Auslandsförderung (Kurzzeit bis 4 Monate, DAAD-Satz)",
-      "bewerbungsfrist": "Laufend (Jahresanfang empfohlen)",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Ausland (bis 4 Monate)",
-      "eigener_beitrag": "Kurzzeitförderung über das Studierendenforum im Tönissteiner Kreis e.V.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://www.toenissteiner-kreis.de/",
-      "info_label": "Zum Tönissteiner Kreis",
-      "logo": "assets/images/logos/toenissteiner.png",
-      "hinweis": "Fördermittel können im Jahresverlauf ausgeschöpft sein; eine frühzeitige Antragstellung wird empfohlen."
-    },
-    {
-      "id": "ius-vivum",
-      "kategorie": "eigen",
-      "name": "Stipendium",
-      "vergabestelle": "Studienstiftung ius vivum",
-      "zeitraum": "2024/2025",
-      "status": "Eigene Förderung",
-      "art_umfang": "Projektförderung",
-      "zielgruppe": "Rechtswissenschaften (bürgerliches Recht) · Studierende · Deutschland",
-      "eigener_beitrag": "Wissenschaftliche Arbeit mit Bezug zum bürgerlichen Recht.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "http://studienstiftung-iusvivum.de/",
-      "info_label": "Zur Studienstiftung ius vivum",
-      "logo": ""
-    },
-    {
-      "id": "linklaters-stipendium",
-      "kategorie": "eigen",
-      "name": "Stipendium",
-      "vergabestelle": "Linklaters",
-      "zeitraum": "2024",
-      "status": "Eigene Förderung",
-      "art_umfang": "Buchgutschein (Social Factor)",
-      "zielgruppe": "Rechtswissenschaften · Studierende · Deutschland",
-      "eigener_beitrag": "Förderung im Rahmen des Kriteriums Social Factor.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://careers.linklaters.com/de-de/early-careers/stipendienprogramm",
-      "info_label": "Zum Linklaters-Stipendienprogramm",
-      "logo": "assets/images/logos/linklaters.svg"
-    },
-    {
-      "id": "ferry-porsche",
-      "kategorie": "eigen",
-      "name": "Stipendium",
-      "vergabestelle": "Ferry-Porsche-Stiftung",
-      "zeitraum": "09/2022 – 09/2023",
-      "status": "Eigene Förderung",
-      "art_umfang": "Lebenshaltung",
-      "zielgruppe": "Alle Fachrichtungen · Studienanfänger · Deutschland (Ferry-Porsche-Preis)",
-      "eigener_beitrag": "Anschlussförderung nach Auszeichnung mit dem Ferry-Porsche-Preis beim Abitur (Peutinger Gymnasium Ellwangen).",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024",
-      "info_label": "Zur Ferry-Porsche-Stiftung",
-      "logo": "assets/images/logos/ferry-porsche.png"
-    },
-    {
-      "id": "sdw-stipendium",
-      "kategorie": "eigen",
-      "name": "Studienförderung",
-      "vergabestelle": "Stiftung der deutschen Wirtschaft (sdw)",
-      "zeitraum": "09/2022 – 06/2023",
-      "status": "Eigene Förderung",
-      "art_umfang": "Studienförderung · Ideelle Förderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende & Promovierende · Deutschland",
-      "eigener_beitrag": "Förderung in der Anfangsphase des Studiums vor dem Wechsel zur Konrad-Adenauer-Stiftung.",
-      "beleg_hinweis": "Fördernachweis nicht öffentlich; Einsicht auf Anfrage.",
-      "info_url": "https://www.sdw.org/",
-      "info_label": "Zur Stiftung der deutschen Wirtschaft",
-      "logo": "assets/images/logos/sdw.svg"
-    },
-    {
-      "id": "kstv-bavaria",
-      "kategorie": "moeglich",
-      "name": "Stiftung KSTV Bavaria",
-      "vergabestelle": "Verband der Freunde der Universität Freiburg",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Master · Universität Freiburg",
-      "hinweis": "Vergabe nur, sofern kein anderes Stipendium bezogen wird.",
-      "info_url": "https://www.freunde.uni-freiburg.de/",
-      "info_label": "Weiterführende Infos",
-      "logo": ""
-    },
-    {
       "id": "avh-stiftungsfonds",
-      "kategorie": "moeglich",
       "name": "Stiftungsfonds der Alexander von Humboldt Stiftung",
       "vergabestelle": "Alexander von Humboldt Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (für internationale Forschende)",
+      "frist_typ": "Laufend / ohne feste Frist",
       "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung · Forschungsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Promotion & Postdoc · Deutschland (international)",
       "hinweis": "Richtet sich an internationale Wissenschaftlerinnen und Wissenschaftler mit Forschungsaufenthalt in Deutschland.",
       "info_url": "https://www.humboldt-foundation.de/",
       "info_label": "Zur Humboldt-Stiftung",
       "logo": ""
     },
     {
-      "id": "bischof-hemmerle",
-      "kategorie": "moeglich",
-      "name": "Bischof Hemmerle Wissenschaftspreis",
-      "vergabestelle": "Verband der Freunde der Universität Freiburg",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Wissenschaftspreis",
-      "zielgruppe": "Theologie · Studierende & Graduierte · Universität Freiburg",
-      "hinweis": "Details zur aktuellen Ausschreibung bitte direkt beim Verband prüfen.",
-      "info_url": "https://www.freunde.uni-freiburg.de/",
-      "info_label": "Zum Verband der Freunde",
-      "logo": ""
-    },
-    {
-      "id": "martin-buber-gesellschaft",
-      "kategorie": "moeglich",
-      "name": "Stipendium",
-      "vergabestelle": "Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Forschungsförderung · Studienförderung",
-      "zielgruppe": "Geistes-, Kultur- & Sozialwissenschaften · Promotion & Postdoc · Deutschland / Israel",
-      "hinweis": "Fördert Wissenschaftlerinnen und Wissenschaftler aus Israel und Deutschland.",
-      "info_url": "https://www.stipendienlotse.de/",
-      "info_label": "Recherche im Stipendienlotse",
-      "logo": ""
-    },
-    {
-      "id": "bodnarescu-stiftung",
-      "kategorie": "moeglich",
-      "name": "Forschungsstipendium",
-      "vergabestelle": "Dr. Musat V. Bodnarescu-Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Forschungsförderung · Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Promotion & Postdoc · Deutschland (aus Rumänien)",
-      "hinweis": "Richtet sich an rumänische Nachwuchswissenschaftlerinnen und -wissenschaftler.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/",
-      "info_label": "Zum Deutschen Stiftungszentrum",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "carl-duisberg-stiftung",
-      "kategorie": "moeglich",
-      "name": "Förderprogramme",
-      "vergabestelle": "Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Auslandsförderung · Internationale Bildung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende & Graduierte · Deutschland",
-      "hinweis": "Aktuelle Programmlinien bitte im Stipendienlotse oder direkt bei der Stiftung prüfen.",
-      "info_url": "https://www.stipendienlotse.de/",
-      "info_label": "Recherche im Stipendienlotse",
-      "logo": ""
-    },
-    {
-      "id": "hermann-lietz-schulen",
-      "kategorie": "moeglich",
-      "name": "Stipendienfonds",
-      "vergabestelle": "Stiftung \"Stipendienfonds\" Hermann-Lietz-Schulen",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland (Hermann-Lietz-Schule)",
-      "hinweis": "Die Förderung ist an einen schulischen Bezug zur Hermann-Lietz-Schule gebunden.",
-      "info_url": "http://www.altbuerger-hl.de/",
-      "info_label": "Zur Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "hdi-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "HDI Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung (auf Anfrage)",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland",
-      "hinweis": "Aktuelle Ausschreibungen und Förderkriterien bitte direkt bei der Stiftung anfragen.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/hdi-stiftung",
-      "info_label": "Zur HDI Stiftung",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "koelnmesse-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Koelnmesse Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland (Messewirtschaft)",
-      "hinweis": "Voraussetzung ist ein thematischer Bezug zur Messewirtschaft.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/koelnmesse-stiftung",
-      "info_label": "Zur Koelnmesse Stiftung",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "sachiko-shioda-krach",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Sachiko-Shioda-Krach Stipendien Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Auslandsförderung · Studienförderung",
-      "zielgruppe": "Japanologie · Studierende · Deutschland / Japan",
-      "hinweis": "Förderschwerpunkt liegt auf Vorhaben mit Japan-Bezug.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/sachiko-shioda-krach-stipendien-stiftung-japan",
-      "info_label": "Zur Stiftung (DSZ)",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "physik-und-mathematik",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Stipendienstiftung Physik und Mathematik",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Mathematik & Physik · Studierende · Deutschland",
-      "hinweis": "Die Stiftung wird vom Deutschen Stiftungszentrum im Stifterverband verwaltet.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/",
-      "info_label": "Zum Deutschen Stiftungszentrum",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "hochschulstiftung-suedwestfalen",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Hochschulstiftung Südwestfalen",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · FH Südwestfalen",
-      "hinweis": "Hochschulgebundenes Förderangebot für Studierende der FH Südwestfalen.",
-      "info_url": "https://www.fh-swf.de/de/studieninteressierte/studienvorbereitung/finanzielles/bafoeg/_hochschulstiftung_suedwestfalen/hochschulstiftung_suedwestfalen.php",
-      "info_label": "Zur Hochschulstiftung",
-      "logo": ""
-    },
-    {
-      "id": "sto-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Sto-Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung · Ideelle Förderung",
-      "zielgruppe": "Architektur, Bauingenieurwesen & Handwerk · Studierende · Deutschland",
-      "hinweis": "Umfasst auch das Maler- und Stuckateurhandwerk; Programmübersicht auf der Website.",
-      "info_url": "https://sto-stiftung.de/gefoerderte/ueberblick",
-      "info_label": "Zur Sto-Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "quistorp-stiftung",
-      "kategorie": "moeglich",
-      "name": "Doktorandenstipendien",
-      "vergabestelle": "Quistorp-Stiftung",
-      "bewerbungsfrist": "Auf Anfrage",
-      "art_umfang": "Promotionsförderung",
-      "zielgruppe": "Wirtschaftswissenschaften · Promotion · Universität Rostock",
-      "hinweis": "Das jährliche Fördervolumen ist begrenzt.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/quistorp-stiftung",
-      "info_label": "Zur Quistorp-Stiftung",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "erich-mueller-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Prof. Dr.-Ing. Erich Müller-Stiftung",
-      "bewerbungsfrist": "Jährlich (30.05.)",
-      "art_umfang": "Projektförderung · Auslandsförderung",
-      "zielgruppe": "Maschinenbau & Elektrotechnik · Master / Forschung · Deutschland",
-      "hinweis": "Vorzugsweise für Forschungs- oder Masterarbeiten im Ausland (Bachelor mindestens 2,5).",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/prof-dr-ing-erich-mueller-stiftung",
-      "info_label": "Zur Stiftung (DSZ)",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "thomas-gessmann-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Thomas Gessmann-Stiftung",
-      "bewerbungsfrist": "Jährlich (15.05. & 15.11.)",
-      "art_umfang": "Lebenshaltung · Studienförderung",
-      "zielgruppe": "Technik & Naturwissenschaften · Studierende · Baden-Württemberg",
-      "hinweis": "Nachgewiesene Bedürftigkeit erforderlich; Antragstellung über die jeweilige Universität.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/thomas-gessmann-stiftung",
-      "info_label": "Zur Thomas Gessmann-Stiftung",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "boehlig-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Gertrud-und-Alexander-Böhlig-Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Forschungsförderung (max. 12 Monate)",
-      "zielgruppe": "Christliche Orientalistik · Promotion & Postdoc · Deutschland",
-      "hinweis": "Spezialisiertes Fachstipendium mit einer Förderdauer von bis zu 12 Monaten.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/gertrud-und-alexander-boehlig-stiftung",
-      "info_label": "Zur Stiftung (DSZ)",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "ladenburger-kolleg",
-      "kategorie": "moeglich",
-      "name": "Ladenburger Kolleg",
-      "vergabestelle": "Daimler-und-Benz-Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Projektförderung · Ideelle Förderung",
-      "zielgruppe": "Interdisziplinäre Forschung · Postdoc & Staatsexamen (Medizin) · Deutschland",
-      "hinweis": "Programmlinie für größere interdisziplinäre Forschungsprojekte.",
-      "info_url": "https://www.daimler-benz-stiftung.de/cms/de/",
-      "info_label": "Zur Daimler-und-Benz-Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "rudolf-geissendoerfer",
-      "kategorie": "moeglich",
-      "name": "Reisestipendium",
-      "vergabestelle": "Rudolf Geissendörfer-Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Reisestipendium",
-      "zielgruppe": "Chirurgie · Bachelor, Promotion & Postdoc · Frankfurt am Main",
-      "hinweis": "Fördert fachbezogene Reisevorhaben im Bereich der Chirurgie.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/rudolf-geissendoerfer-stiftung",
-      "info_label": "Zur Stiftung (DSZ)",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
       "id": "haackert-stiftung",
-      "kategorie": "moeglich",
       "name": "Weiterbildungsstipendium",
       "vergabestelle": "Annemarie und Günter Haackert Stiftung zur Förderung der Pränatalen Medizin",
+      "foerderart": [
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Medizin"
+      ],
+      "fachrichtung_detail": "Medizin (Pränatale Medizin)",
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
       "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Reisestipendium · Weiterbildung",
-      "zielgruppe": "Pränatale Medizin · Promotion & Postdoc · Deutschland",
       "hinweis": "Fachspezifische Weiterbildungs- und Reiseförderung.",
       "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/anemarie-und-guenter-haackert-stiftung-zur-foerderung-der-praenatalen-medizin",
       "info_label": "Zur Stiftung (DSZ)",
       "logo": "assets/images/logos/dsz.svg"
     },
     {
-      "id": "maria-otto-heynen",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Reisestipendium · Auslandsförderung",
-      "zielgruppe": "Reinigungswesen · Studierende & Nachwuchs · Deutschland",
-      "hinweis": "Fachspezifische Nachwuchsförderung für Auslands- und Reisevorhaben.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/maria-und-otto-heynen-stiftung-fur-wissenschaftliche-forschung-und-nachwuchsforderung",
-      "info_label": "Zur Stiftung (DSZ)",
-      "logo": "assets/images/logos/dsz.svg"
-    },
-    {
-      "id": "kanada-studien",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Stiftung für Kanada-Studien",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Studienförderung · Auslandsförderung · Projektförderung",
-      "zielgruppe": "Alle Fachrichtungen · Promotion & Postdoc · Deutschland / Kanada",
-      "hinweis": "Gefördert werden ausschließlich Vorhaben mit klarem Kanada-Bezug.",
-      "info_url": "https://www.stiftung-kanada-studien.de/",
-      "info_label": "Zur Stiftung für Kanada-Studien",
-      "logo": ""
-    },
-    {
-      "id": "oppenhoff-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Walter und Michael Oppenhoff Stiftung",
-      "bewerbungsfrist": "Keine feste Frist (laufend)",
-      "art_umfang": "Auslandsförderung (USA)",
-      "zielgruppe": "Rechtswissenschaften · Master / LL.M., Promotion & Postdoc · USA",
-      "hinweis": "Besonders relevant für juristische Vertiefungen und LL.M.-Vorhaben in den USA.",
-      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/walter-und-michael-oppenhoff-stiftung",
-      "info_label": "Zur Oppenhoff-Stiftung",
-      "logo": "assets/images/logos/dsz.svg"
+      "id": "schmittmann-wahlen",
+      "name": "Auslandsförderung",
+      "vergabestelle": "Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "info_url": "https://www.schmittmann-wahlen-stiftung.de/",
+      "info_label": "Zur Schmittmann-Wahlen-Stiftung",
+      "logo": "assets/images/logos/schmittmann-wahlen.png"
     },
     {
       "id": "bccg-stiftung",
-      "kategorie": "moeglich",
       "name": "Stipendium",
       "vergabestelle": "British Chamber of Commerce in Germany (BCCG)",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik",
+        "Wirtschaftswissenschaften",
+        "Rechtswissenschaften"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "frist_typ": "Feste Jahresfrist",
       "bewerbungsfrist": "Jährlich (30.06.)",
-      "art_umfang": "Auslandsförderung (UK)",
-      "zielgruppe": "MINT, Wirtschaft & Rechtswissenschaften · Master · UK",
       "hinweis": "Fördert Studien- oder Forschungsaufenthalte im Vereinigten Königreich.",
       "info_url": "https://bccg.de/bccg/stiftung/",
       "info_label": "Zur BCCG-Stiftung",
       "logo": ""
     },
     {
+      "id": "carl-duisberg-stiftung",
+      "name": "Förderprogramme",
+      "vergabestelle": "Carl-Duisberg-Stiftung für Internationale Bildung und Zusammenarbeit",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Ausland (Bewerbende aus Deutschland)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Internationale Bildung und Zusammenarbeit. Aktuelle Programmlinien bitte im Stipendienlotse oder direkt bei der Stiftung prüfen.",
+      "info_url": "https://www.stipendienlotse.de/",
+      "info_label": "Recherche im Stipendienlotse",
+      "logo": ""
+    },
+    {
       "id": "claas-foundation",
-      "kategorie": "moeglich",
       "name": "Helmut-Claas-Stipendium",
       "vergabestelle": "CLAAS Foundation",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik",
+        "Wirtschaftswissenschaften"
+      ],
+      "fachrichtung_detail": "Ingenieur-, Agrar- & Wirtschaftswissenschaften",
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Ingenieur-, Agrar- & Wirtschaftswissenschaften · Master · Europa",
       "hinweis": "Ein klarer thematischer Landwirtschaftsbezug ist Voraussetzung.",
       "info_url": "https://www.claas-foundation.com/",
       "info_label": "Zur CLAAS Foundation",
       "logo": ""
     },
     {
-      "id": "dr-jost-henkel",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Dr. Jost Henkel Stiftung",
-      "bewerbungsfrist": "Mind. 3 Monate vor Beginn",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Wirtschaft, Naturwissenschaften, Informatik & Technik · Studierende · Weltweit",
-      "hinweis": "Individuelle finanzielle Unterstützung in den genannten Fachbereichen.",
-      "info_url": "https://dr-jost.henkel-stiftung.de/home/stipendien/individuelle-unterstuetzung/wen-wir-foerdern/",
-      "info_label": "Zur Dr. Jost Henkel Stiftung",
+      "id": "ladenburger-kolleg",
+      "name": "Ladenburger Kolleg",
+      "vergabestelle": "Daimler-und-Benz-Stiftung",
+      "foerderart": [
+        "Projekt- & Reiseförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen",
+        "Medizin"
+      ],
+      "fachrichtung_detail": "Interdisziplinäre Forschung (u. a. Medizin)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Programmlinie für größere interdisziplinäre Forschungsprojekte.",
+      "info_url": "https://www.daimler-benz-stiftung.de/cms/de/",
+      "info_label": "Zur Daimler-und-Benz-Stiftung",
       "logo": ""
-    },
-    {
-      "id": "scheunemann-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Auslandsförderung · Reisestipendium",
-      "zielgruppe": "Romanistik · Studierende · Ausland",
-      "hinweis": "Förderschwerpunkt liegt auf Romanistik und fachbezogenen Auslandsreisen.",
-      "info_url": "https://www.schuenemann-stiftung.de/",
-      "info_label": "Zur Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "heinrich-hertz-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Heinrich Hertz-Stiftung",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Auslandsförderung · Forschungsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Master, Promotion & Postdoc · Nordrhein-Westfalen",
-      "hinweis": "Landesnahe Auslands- und Forschungsförderung mit Bezug zu Nordrhein-Westfalen.",
-      "info_url": "https://www.heinrich-hertz-stiftung.de/",
-      "info_label": "Zur Heinrich Hertz-Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "manfred-theodora-schurr",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Manfred-Theodora-Schurr-Stiftung",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Studienförderung · Lebenshaltung · Auslandsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Ostalbkreis",
-      "hinweis": "Regionale Stiftung mit Bezug zum Ostalbkreis (u. a. über die Hochschule Aalen).",
-      "info_url": "https://www.hs-aalen.de/",
-      "info_label": "Infos über Hochschule Aalen",
-      "logo": ""
-    },
-    {
-      "id": "max-schienagel-stiftung",
-      "kategorie": "moeglich",
-      "name": "Stipendien",
-      "vergabestelle": "Max Schienagel Stiftung",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Rechtswissenschaften · Staatsexamen · Deutschland (evangelisch)",
-      "hinweis": "Die Stiftungsverwaltung erfolgt u. a. über die Friedrich-Alexander-Universität Erlangen-Nürnberg.",
-      "info_url": "https://www.fau.de/",
-      "info_label": "Infos über FAU Erlangen-Nürnberg",
-      "logo": ""
-    },
-    {
-      "id": "netzwerk-engagement",
-      "kategorie": "moeglich",
-      "name": "Stipendium & Netzwerk",
-      "vergabestelle": "Netzwerk Engagement",
-      "bewerbungsfrist": "Jährlich (Jahresanfang)",
-      "art_umfang": "Netzwerk & Förderung · Ideelle Förderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende (gesellschaftlich engagiert) · Deutschland",
-      "hinweis": "Verbindet finanzielle Unterstützung mit einem Engagement-Netzwerk.",
-      "info_url": "https://netzwerk-engagement.org/",
-      "info_label": "Zu Netzwerk Engagement",
-      "logo": ""
-    },
-    {
-      "id": "heinrich-j-klein",
-      "kategorie": "moeglich",
-      "name": "Kurzzeit-Auslandsstipendien",
-      "vergabestelle": "Heinrich J. Klein Stiftung",
-      "bewerbungsfrist": "Jährlich (Juni)",
-      "art_umfang": "Auslandsförderung (Kurzzeit)",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland",
-      "hinweis": "Geeignet für kürzere Studien- oder Forschungsaufenthalte im Ausland.",
-      "info_url": "https://www.hjk-foundation.com/",
-      "info_label": "Zur Heinrich J. Klein Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "kurt-hahn-trust",
-      "kategorie": "moeglich",
-      "name": "Stipendium / Grant",
-      "vergabestelle": "Kurt-Hahn-Trust",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Studienförderung · Auslandsförderung (UK)",
-      "zielgruppe": "Alle Fachrichtungen · Studierende (aus Deutschland) · University of Cambridge",
-      "hinweis": "Unterstützt Studienaufenthalte deutscher Studierender in Cambridge.",
-      "info_url": "https://www.internationalstudents.cam.ac.uk/studying/student-mobility/kurt-hahn-trust/awards-students-germany",
-      "info_label": "Zum Kurt-Hahn-Trust",
-      "logo": ""
-    },
-    {
-      "id": "mlp-stipendium",
-      "kategorie": "moeglich",
-      "name": "MLP Stipendium",
-      "vergabestelle": "MLP",
-      "bewerbungsfrist": "Jährlich (Jahresanfang)",
-      "art_umfang": "Studienförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende · Deutschland",
-      "hinweis": "Aktuelle Bewerbungskriterien und Jahresfristen bitte auf der Website prüfen.",
-      "info_url": "https://mlp-financify.de/mlp-stipendienprogramm/programm-und-bewerbung/",
-      "info_label": "Zum MLP-Stipendienprogramm",
-      "logo": ""
-    },
-    {
-      "id": "rotary-peace-fellowship",
-      "kategorie": "moeglich",
-      "name": "Peace Fellowship",
-      "vergabestelle": "Rotary",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Internationales Fellowship",
-      "zielgruppe": "Friedens- & Konfliktforschung / Int. Beziehungen · Master & Berufstätige · Weltweit",
-      "hinweis": "Vor einer Bewerbung ist frühzeitiger Kontakt zu einem lokalen Rotary Club erforderlich.",
-      "info_url": "https://my.rotary.org/en/peace-fellowship-application",
-      "info_label": "Zum Rotary Peace Fellowship",
-      "logo": ""
-    },
-    {
-      "id": "reinhold-beitlich",
-      "kategorie": "moeglich",
-      "name": "Auslandsstipendium",
-      "vergabestelle": "Reinhold Beitlich Stiftung",
-      "bewerbungsfrist": "Mind. 4 Monate vor Beginn",
-      "art_umfang": "Auslandsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Studierende (mit Auslandsprojekt) · Deutschland",
-      "hinweis": "Der Antrag muss mindestens vier Monate vor Aufenthaltsbeginn eingereicht werden.",
-      "info_url": "https://www.reinhold-beitlich-stiftung.de/stipendien/",
-      "info_label": "Zur Reinhold Beitlich Stiftung",
-      "logo": ""
-    },
-    {
-      "id": "hans-weisser",
-      "kategorie": "moeglich",
-      "name": "Hans-Weisser-Stipendium",
-      "vergabestelle": "Hans-Weisser-Stiftung (via sdw)",
-      "bewerbungsfrist": "Frühzeitig (Website prüfen)",
-      "art_umfang": "Auslandsförderung · Lebenshaltung · Studiengebühren",
-      "zielgruppe": "Alle Fachrichtungen · Junge Berufstätige (mind. 2 Jahre Erfahrung) · Deutschland",
-      "hinweis": "Fördert Weiterqualifizierungen im Ausland bei mindestens zweijähriger Berufserfahrung.",
-      "info_url": "https://www.sdw.org/das-bieten-wir/fuer-junge-berufstaetige/hans-weisser-stipendium/ueberblick.html",
-      "info_label": "Zum Hans-Weisser-Stipendium",
-      "logo": "assets/images/logos/sdw.svg"
-    },
-    {
-      "id": "sfas-stipendium",
-      "kategorie": "moeglich",
-      "name": "Stipendium",
-      "vergabestelle": "SFAS",
-      "bewerbungsfrist": "Jährlich (31.08., Posteingang)",
-      "art_umfang": "Studienförderung · Nachwuchsförderung",
-      "zielgruppe": "Wirtschafts- & Steuerrecht · Studierende & Promovierende · Deutschland",
-      "hinweis": "Stichtag beachten: Die Unterlagen müssen fristgerecht per Post eingehen.",
-      "info_url": "https://sfas-online.de/bewerbung/",
-      "info_label": "Zur SFAS-Bewerbung",
-      "logo": ""
-    },
-    {
-      "id": "effective-altruism",
-      "kategorie": "moeglich",
-      "name": "Verschiedene Stipendien",
-      "vergabestelle": "Effective Altruism / Förderübersicht",
-      "bewerbungsfrist": "Laufend",
-      "art_umfang": "Projektförderung · Studienförderung (variabel)",
-      "zielgruppe": "Alle Fachrichtungen · Verschiedene Studienphasen · Weltweit",
-      "hinweis": "Breit gestreute Förderdatenbank; Passgenauigkeit und Bedingungen im Einzelfall prüfen.",
-      "info_url": "https://forum.effectivealtruism.org/posts/DqwxrdyQxcMQ8P2rD/list-of-ea-funding-opportunities#Open_Philanthropy_Undergraduate_Scholarship",
-      "info_label": "Zur Förderübersicht",
-      "logo": ""
-    },
-    {
-      "id": "gates-cambridge",
-      "kategorie": "moeglich",
-      "name": "Gates Cambridge Scholarship",
-      "vergabestelle": "Gates Trust",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Vollstipendium (Cambridge)",
-      "zielgruppe": "Alle Fachrichtungen · Master / Promotion · University of Cambridge",
-      "hinweis": "Richtet sich an exzellente internationale Bewerberinnen und Bewerber.",
-      "info_url": "https://www.gatescambridge.org/",
-      "info_label": "Zu Gates Cambridge",
-      "logo": "assets/images/logos/gates-cambridge.png"
     },
     {
       "id": "fulbright-germany",
-      "kategorie": "moeglich",
       "name": "Fulbright-Stipendium",
       "vergabestelle": "Deutsch-Amerikanische Fulbright-Kommission",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "USA & Kanada"
+      ],
+      "region_detail": "USA",
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Auslandsförderung (USA)",
-      "zielgruppe": "Alle Fachrichtungen · Studierende & Graduierte · USA",
       "hinweis": "Etabliertes Programm für Master-, LL.M.- und Forschungsaufenthalte in den USA.",
       "info_url": "https://www.fulbright.de/",
       "info_label": "Zu Fulbright Germany",
@@ -704,38 +266,1131 @@
     },
     {
       "id": "daad-stipendien",
-      "kategorie": "moeglich",
       "name": "DAAD-Stipendienprogramme",
       "vergabestelle": "Deutscher Akademischer Austauschdienst (DAAD)",
-      "bewerbungsfrist": "Je nach Programm",
-      "art_umfang": "Auslandsförderung · Studienförderung · Forschungsförderung",
-      "zielgruppe": "Alle Fachrichtungen · Alle Studienphasen · Weltweit",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Programm (Website prüfen)",
       "hinweis": "Die zentrale Stipendiendatenbank deckt nahezu alle Länder und Abschlüsse ab.",
       "info_url": "https://www.daad.de/",
       "info_label": "Zur DAAD-Stipendiendatenbank",
       "logo": "assets/images/logos/daad.svg"
     },
     {
+      "id": "dr-jost-henkel",
+      "name": "Stipendien",
+      "vergabestelle": "Dr. Jost Henkel Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Wirtschaftswissenschaften",
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Wirtschaft, Naturwissenschaften, Informatik & Technik",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Vorlaufzeit vor Beginn",
+      "bewerbungsfrist": "Mind. 3 Monate vor Beginn",
+      "hinweis": "Individuelle finanzielle Unterstützung in den genannten Fachbereichen.",
+      "info_url": "https://dr-jost.henkel-stiftung.de/home/stipendien/individuelle-unterstuetzung/wen-wir-foerdern/",
+      "info_label": "Zur Dr. Jost Henkel Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "bodnarescu-stiftung",
+      "name": "Forschungsstipendium",
+      "vergabestelle": "Dr. Musat V. Bodnarescu-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Bewerbende aus Rumänien)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Richtet sich an rumänische Nachwuchswissenschaftlerinnen und -wissenschaftler.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/",
+      "info_label": "Zum Deutschen Stiftungszentrum",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "esrc-ukri",
+      "name": "Förderprogramme",
+      "vergabestelle": "Economic and Social Research Council (ESRC / UKRI)",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften",
+        "Wirtschaftswissenschaften",
+        "Rechtswissenschaften"
+      ],
+      "fachrichtung_detail": "Sozial-, Wirtschafts- & Rechtswissenschaften",
+      "studienphase": [
+        "Promotion"
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Hochschule",
+      "hinweis": "Die Vergabe erfolgt häufig über universitäre Doctoral Training Partnerships.",
+      "info_url": "https://www.ukri.org/councils/esrc/",
+      "info_label": "Zum ESRC (UKRI)",
+      "logo": ""
+    },
+    {
+      "id": "effective-altruism",
+      "name": "Verschiedene Stipendien",
+      "vergabestelle": "Effective Altruism / Förderübersicht",
+      "foerderart": [
+        "Studienförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Laufend",
+      "hinweis": "Breit gestreute Förderdatenbank; Passgenauigkeit und Bedingungen im Einzelfall prüfen.",
+      "info_url": "https://forum.effectivealtruism.org/posts/DqwxrdyQxcMQ8P2rD/list-of-ea-funding-opportunities#Open_Philanthropy_Undergraduate_Scholarship",
+      "info_label": "Zur Förderübersicht",
+      "logo": ""
+    },
+    {
+      "id": "ellison-scholarship",
+      "name": "Ellison Scholars",
+      "vergabestelle": "Ellison Institute of Technology Oxford",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik",
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Technologie, Wissenschaft & Politik",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "region_detail": "Vereinigtes Königreich (University of Oxford)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Fördert Studium und angewandte Projektarbeit in Oxford.",
+      "info_url": "https://ellisonscholars.eit.org/",
+      "info_label": "Zu Ellison Scholars",
+      "logo": ""
+    },
+    {
+      "id": "erasmus-oslo",
+      "name": "ERASMUS+",
+      "vergabestelle": "Europäische Union (ERASMUS+)",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "region_detail": "Europa (Partnerhochschulen)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Hochschule / Programm",
+      "info_url": "https://erasmus-plus.ec.europa.eu/de",
+      "info_label": "Infos zu ERASMUS+",
+      "logo": "assets/images/logos/eu-erasmus.svg"
+    },
+    {
+      "id": "eaf-stipendium",
+      "name": "Stipendium",
+      "vergabestelle": "European Academic Foundation",
+      "foerderart": [
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Akademische und ideelle Förderung.",
+      "info_url": "https://eaf.eu/",
+      "info_label": "Zur European Academic Foundation",
+      "logo": "assets/images/logos/eaf.png"
+    },
+    {
+      "id": "ferry-porsche",
+      "name": "Stipendium",
+      "vergabestelle": "Ferry-Porsche-Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Ferry-Porsche-Preis)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Lebenshaltungsförderung für Studienanfänger (u. a. nach Ferry-Porsche-Preis).",
+      "info_url": "https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024",
+      "info_label": "Zur Ferry-Porsche-Stiftung",
+      "logo": "assets/images/logos/ferry-porsche.png"
+    },
+    {
+      "id": "gates-cambridge",
+      "name": "Gates Cambridge Scholarship",
+      "vergabestelle": "Gates Trust",
+      "foerderart": [
+        "Vollstipendium"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "region_detail": "Vereinigtes Königreich (University of Cambridge)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Richtet sich an exzellente internationale Bewerberinnen und Bewerber.",
+      "info_url": "https://www.gatescambridge.org/",
+      "info_label": "Zu Gates Cambridge",
+      "logo": "assets/images/logos/gates-cambridge.png"
+    },
+    {
+      "id": "boehlig-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Gertrud-und-Alexander-Böhlig-Stiftung",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Christliche Orientalistik",
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Spezialisiertes Fachstipendium mit einer Förderdauer von bis zu 12 Monaten.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/gertrud-und-alexander-boehlig-stiftung",
+      "info_label": "Zur Stiftung (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
       "id": "haniel-stipendien",
-      "kategorie": "moeglich",
       "name": "Haniel-Stipendienprogramm",
       "vergabestelle": "Haniel Stiftung & Studienstiftung des deutschen Volkes",
+      "foerderart": [
+        "Auslandsförderung",
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Wirtschaftswissenschaften",
+        "Rechtswissenschaften",
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Wirtschaft, Recht & Politik",
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Auslandsförderung · Aufbaustudium",
-      "zielgruppe": "Wirtschaft, Recht & Politik · Aufbaustudium / Master · Weltweit",
       "hinweis": "Fördert auch internationale Doppel- und Masterabschlüsse.",
       "info_url": "https://www.studienstiftung.de/haniel",
       "info_label": "Zum Haniel-Programm",
       "logo": "assets/images/logos/studienstiftung.svg"
     },
     {
+      "id": "scheunemann-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Hanns Helmut und Elisabeth Scheunemann-Stiftung / Schünemann-Stiftung",
+      "foerderart": [
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Romanistik",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Förderschwerpunkt liegt auf Romanistik und fachbezogenen Auslandsreisen.",
+      "info_url": "https://www.schuenemann-stiftung.de/",
+      "info_label": "Zur Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "hans-weisser",
+      "name": "Hans-Weisser-Stipendium",
+      "vergabestelle": "Hans-Weisser-Stiftung (via sdw)",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Berufstätige"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Ausland (Bewerbende aus Deutschland)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Frühzeitig (Website prüfen)",
+      "hinweis": "Fördert Weiterqualifizierungen im Ausland bei mindestens zweijähriger Berufserfahrung.",
+      "info_url": "https://www.sdw.org/das-bieten-wir/fuer-junge-berufstaetige/hans-weisser-stipendium/ueberblick.html",
+      "info_label": "Zum Hans-Weisser-Stipendium",
+      "logo": "assets/images/logos/sdw.svg"
+    },
+    {
+      "id": "hdi-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "HDI Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Aktuelle Ausschreibungen und Förderkriterien bitte direkt bei der Stiftung anfragen.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/hdi-stiftung",
+      "info_label": "Zur HDI Stiftung",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "heinrich-hertz-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Heinrich Hertz-Stiftung",
+      "foerderart": [
+        "Auslandsförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Nordrhein-Westfalen / Ausland",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Landesnahe Auslands- und Forschungsförderung mit Bezug zu Nordrhein-Westfalen.",
+      "info_url": "https://www.heinrich-hertz-stiftung.de/",
+      "info_label": "Zur Heinrich Hertz-Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "heinrich-j-klein",
+      "name": "Kurzzeit-Auslandsstipendien",
+      "vergabestelle": "Heinrich J. Klein Stiftung",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Ausland (Kurzzeit, aus Deutschland)",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Juni)",
+      "hinweis": "Geeignet für kürzere Studien- oder Forschungsaufenthalte im Ausland.",
+      "info_url": "https://www.hjk-foundation.com/",
+      "info_label": "Zur Heinrich J. Klein Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "hochschulstiftung-suedwestfalen",
+      "name": "Stipendien",
+      "vergabestelle": "Hochschulstiftung Südwestfalen",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (FH Südwestfalen)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Hochschulgebundenes Förderangebot für Studierende der FH Südwestfalen.",
+      "info_url": "https://www.fh-swf.de/de/studieninteressierte/studienvorbereitung/finanzielles/bafoeg/_hochschulstiftung_suedwestfalen/hochschulstiftung_suedwestfalen.php",
+      "info_label": "Zur Hochschulstiftung",
+      "logo": ""
+    },
+    {
+      "id": "kallan-partg",
+      "name": "Auslandsförderung",
+      "vergabestelle": "Kallan PartG",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "region_detail": "Europa (nordische Länder)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "info_url": "https://www.kallan-legal.de/",
+      "info_label": "Zu Kallan Legal",
+      "logo": "assets/images/logos/kallan-partg.svg"
+    },
+    {
+      "id": "koelnmesse-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Koelnmesse Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Alle Fachrichtungen (Bezug Messewirtschaft)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Voraussetzung ist ein thematischer Bezug zur Messewirtschaft.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/koelnmesse-stiftung",
+      "info_label": "Zur Koelnmesse Stiftung",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "kas-studienfoerderung",
+      "name": "Studienförderung (allgemein)",
+      "vergabestelle": "Konrad-Adenauer-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Programm (Website prüfen)",
+      "info_url": "https://campus.kas.de/de/home",
+      "info_label": "Zur Konrad-Adenauer-Stiftung",
+      "logo": "assets/images/logos/kas.svg"
+    },
+    {
+      "id": "kurt-hahn-trust",
+      "name": "Stipendium / Grant",
+      "vergabestelle": "Kurt-Hahn-Trust",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "region_detail": "Vereinigtes Königreich (University of Cambridge)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Unterstützt Studienaufenthalte deutscher Studierender in Cambridge.",
+      "info_url": "https://www.internationalstudents.cam.ac.uk/studying/student-mobility/kurt-hahn-trust/awards-students-germany",
+      "info_label": "Zum Kurt-Hahn-Trust",
+      "logo": ""
+    },
+    {
+      "id": "linklaters-stipendium",
+      "name": "Stipendium",
+      "vergabestelle": "Linklaters",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Umfasst u. a. Buchgutschein (Kriterium Social Factor).",
+      "info_url": "https://careers.linklaters.com/de-de/early-careers/stipendienprogramm",
+      "info_label": "Zum Linklaters-Stipendienprogramm",
+      "logo": "assets/images/logos/linklaters.svg"
+    },
+    {
+      "id": "manfred-theodora-schurr",
+      "name": "Stipendien",
+      "vergabestelle": "Manfred-Theodora-Schurr-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Ostalbkreis / Ausland",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Regionale Stiftung mit Bezug zum Ostalbkreis (u. a. über die Hochschule Aalen).",
+      "info_url": "https://www.hs-aalen.de/",
+      "info_label": "Infos über Hochschule Aalen",
+      "logo": ""
+    },
+    {
+      "id": "maria-otto-heynen",
+      "name": "Stipendien",
+      "vergabestelle": "Maria und Otto Heynen-Stiftung für wissenschaftliche Forschung und Nachwuchsförderung",
+      "foerderart": [
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Reinigungswesen",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland / Ausland",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Fachspezifische Nachwuchsförderung für Auslands- und Reisevorhaben.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/maria-und-otto-heynen-stiftung-fur-wissenschaftliche-forschung-und-nachwuchsforderung",
+      "info_label": "Zur Stiftung (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "max-schienagel-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Max Schienagel Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften"
+      ],
+      "fachrichtung_detail": "Rechtswissenschaften (evangelisch)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Die Stiftungsverwaltung erfolgt u. a. über die Friedrich-Alexander-Universität Erlangen-Nürnberg.",
+      "info_url": "https://www.fau.de/",
+      "info_label": "Infos über FAU Erlangen-Nürnberg",
+      "logo": ""
+    },
+    {
+      "id": "mccall-macbain",
+      "name": "McCall MacBain Scholarships",
+      "vergabestelle": "McCall MacBain Foundation / McGill University",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "USA & Kanada"
+      ],
+      "region_detail": "Kanada (McGill University)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Verbindet Studienförderung mit einem Mentoring- und Führungsprogramm.",
+      "info_url": "https://mccallmacbainscholars.org/",
+      "info_label": "Zu McCall MacBain",
+      "logo": ""
+    },
+    {
+      "id": "mlp-stipendium",
+      "name": "MLP Stipendium",
+      "vergabestelle": "MLP",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Jahresanfang)",
+      "hinweis": "Aktuelle Bewerbungskriterien und Jahresfristen bitte auf der Website prüfen.",
+      "info_url": "https://mlp-financify.de/mlp-stipendienprogramm/programm-und-bewerbung/",
+      "info_label": "Zum MLP-Stipendienprogramm",
+      "logo": ""
+    },
+    {
+      "id": "netzwerk-engagement",
+      "name": "Stipendium & Netzwerk",
+      "vergabestelle": "Netzwerk Engagement",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Jahresanfang)",
+      "hinweis": "Verbindet finanzielle Unterstützung mit einem Engagement-Netzwerk.",
+      "info_url": "https://netzwerk-engagement.org/",
+      "info_label": "Zu Netzwerk Engagement",
+      "logo": ""
+    },
+    {
+      "id": "erich-mueller-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Prof. Dr.-Ing. Erich Müller-Stiftung",
+      "foerderart": [
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Maschinenbau & Elektrotechnik",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland / Ausland",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (30.05.)",
+      "hinweis": "Vorzugsweise für Forschungs- oder Masterarbeiten im Ausland (Bachelor mindestens 2,5).",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/prof-dr-ing-erich-mueller-stiftung",
+      "info_label": "Zur Stiftung (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "quistorp-stiftung",
+      "name": "Doktorandenstipendien",
+      "vergabestelle": "Quistorp-Stiftung",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Wirtschaftswissenschaften"
+      ],
+      "studienphase": [
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Universität Rostock)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Auf Anfrage (Website prüfen)",
+      "hinweis": "Das jährliche Fördervolumen ist begrenzt.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/quistorp-stiftung",
+      "info_label": "Zur Quistorp-Stiftung",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "reinhold-beitlich",
+      "name": "Auslandsstipendium",
+      "vergabestelle": "Reinhold Beitlich Stiftung",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Vorlaufzeit vor Beginn",
+      "bewerbungsfrist": "Mind. 4 Monate vor Beginn",
+      "hinweis": "Der Antrag muss mindestens vier Monate vor Aufenthaltsbeginn eingereicht werden.",
+      "info_url": "https://www.reinhold-beitlich-stiftung.de/stipendien/",
+      "info_label": "Zur Reinhold Beitlich Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "rhodes-scholarship",
+      "name": "Rhodes Scholarship",
+      "vergabestelle": "Rhodes Trust",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "region_detail": "Vereinigtes Königreich (University of Oxford)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Bewerbungen aus Deutschland laufen über das nationale Auswahlkomitee.",
+      "info_url": "https://www.rhodeshouse.ox.ac.uk/",
+      "info_label": "Zum Rhodes Trust",
+      "logo": "assets/images/logos/rhodes.png"
+    },
+    {
+      "id": "rotary-peace-fellowship",
+      "name": "Peace Fellowship",
+      "vergabestelle": "Rotary",
+      "foerderart": [
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Friedens- & Konfliktforschung / Int. Beziehungen",
+      "studienphase": [
+        "Master / LL.M.",
+        "Berufstätige"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
+      "hinweis": "Vor einer Bewerbung ist frühzeitiger Kontakt zu einem lokalen Rotary Club erforderlich.",
+      "info_url": "https://my.rotary.org/en/peace-fellowship-application",
+      "info_label": "Zum Rotary Peace Fellowship",
+      "logo": ""
+    },
+    {
+      "id": "rudolf-geissendoerfer",
+      "name": "Reisestipendium",
+      "vergabestelle": "Rudolf Geissendörfer-Stiftung",
+      "foerderart": [
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Medizin"
+      ],
+      "fachrichtung_detail": "Medizin (Chirurgie)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Frankfurt am Main)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Fördert fachbezogene Reisevorhaben im Bereich der Chirurgie.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/rudolf-geissendoerfer-stiftung",
+      "info_label": "Zur Stiftung (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "sachiko-shioda-krach",
+      "name": "Stipendien",
+      "vergabestelle": "Sachiko-Shioda-Krach Stipendien Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Japanologie",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland / Japan",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Förderschwerpunkt liegt auf Vorhaben mit Japan-Bezug.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/sachiko-shioda-krach-stipendien-stiftung-japan",
+      "info_label": "Zur Stiftung (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "sfas-stipendium",
+      "name": "Stipendium",
+      "vergabestelle": "SFAS",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften",
+        "Wirtschaftswissenschaften"
+      ],
+      "fachrichtung_detail": "Wirtschafts- & Steuerrecht",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (31.08., Posteingang)",
+      "hinweis": "Stichtag beachten: Die Unterlagen müssen fristgerecht per Post eingehen.",
+      "info_url": "https://sfas-online.de/bewerbung/",
+      "info_label": "Zur SFAS-Bewerbung",
+      "logo": ""
+    },
+    {
+      "id": "hermann-lietz-schulen",
+      "name": "Stipendienfonds",
+      "vergabestelle": "Stiftung \"Stipendienfonds\" Hermann-Lietz-Schulen",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Hermann-Lietz-Schule)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Die Förderung ist an einen schulischen Bezug zur Hermann-Lietz-Schule gebunden.",
+      "info_url": "http://www.altbuerger-hl.de/",
+      "info_label": "Zur Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "sdw-stipendium",
+      "name": "Studienförderung",
+      "vergabestelle": "Stiftung der deutschen Wirtschaft (sdw)",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Programm (Website prüfen)",
+      "info_url": "https://www.sdw.org/",
+      "info_label": "Zur Stiftung der deutschen Wirtschaft",
+      "logo": "assets/images/logos/sdw.svg"
+    },
+    {
+      "id": "kanada-studien",
+      "name": "Stipendien",
+      "vergabestelle": "Stiftung für Kanada-Studien",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland",
+        "USA & Kanada"
+      ],
+      "region_detail": "Deutschland / Kanada",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Gefördert werden ausschließlich Vorhaben mit klarem Kanada-Bezug.",
+      "info_url": "https://www.stiftung-kanada-studien.de/",
+      "info_label": "Zur Stiftung für Kanada-Studien",
+      "logo": ""
+    },
+    {
+      "id": "martin-buber-gesellschaft",
+      "name": "Stipendium",
+      "vergabestelle": "Stiftungsfonds Martin-Buber-Gesellschaft der Forschungsstipendiaten in den Geistes-, Kultur- und Sozialwissenschaften",
+      "foerderart": [
+        "Studienförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Geistes-, Kultur- & Sozialwissenschaften",
+      "studienphase": [
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland / Israel",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Fördert Wissenschaftlerinnen und Wissenschaftler aus Israel und Deutschland.",
+      "info_url": "https://www.stipendienlotse.de/",
+      "info_label": "Recherche im Stipendienlotse",
+      "logo": ""
+    },
+    {
+      "id": "physik-und-mathematik",
+      "name": "Stipendien",
+      "vergabestelle": "Stipendienstiftung Physik und Mathematik",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Mathematik & Physik",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Die Stiftung wird vom Deutschen Stiftungszentrum im Stifterverband verwaltet.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/",
+      "info_label": "Zum Deutschen Stiftungszentrum",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "sto-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Sto-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Architektur, Bauingenieurwesen & Handwerk",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Umfasst auch das Maler- und Stuckateurhandwerk; Programmübersicht auf der Website.",
+      "info_url": "https://sto-stiftung.de/gefoerderte/ueberblick",
+      "info_label": "Zur Sto-Stiftung",
+      "logo": ""
+    },
+    {
       "id": "mccloy-stipendien",
-      "kategorie": "moeglich",
       "name": "McCloy-Stipendienprogramm",
       "vergabestelle": "Studienstiftung des deutschen Volkes & Harvard Kennedy School",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "USA & Kanada"
+      ],
+      "region_detail": "USA (Harvard Kennedy School)",
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Vollstipendium (Harvard)",
-      "zielgruppe": "Alle Fachrichtungen · Master · Harvard Kennedy School (USA)",
       "hinweis": "Die Auswahl erfolgt über die Studienstiftung des deutschen Volkes.",
       "info_url": "https://www.studienstiftung.de/mccloy/",
       "info_label": "Zum McCloy-Programm",
@@ -743,68 +1398,180 @@
     },
     {
       "id": "erp-stipendien",
-      "kategorie": "moeglich",
       "name": "ERP-Stipendienprogramm",
       "vergabestelle": "Studienstiftung des deutschen Volkes / BMWK",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Alle Fachrichtungen (öffentliches Interesse)",
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "USA & Kanada"
+      ],
+      "region_detail": "USA",
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Auslandsförderung (USA)",
-      "zielgruppe": "Alle Fachrichtungen (öffentliches Interesse) · Graduierte · USA",
       "hinweis": "Eines der ältesten transatlantischen Stipendienprogramme.",
       "info_url": "https://www.studienstiftung.de/erp",
       "info_label": "Zum ERP-Programm",
       "logo": "assets/images/logos/studienstiftung.svg"
     },
     {
-      "id": "rhodes-scholarship",
-      "kategorie": "moeglich",
-      "name": "Rhodes Scholarship",
-      "vergabestelle": "Rhodes Trust",
+      "id": "ius-vivum",
+      "name": "Stipendium",
+      "vergabestelle": "Studienstiftung ius vivum",
+      "foerderart": [
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften"
+      ],
+      "fachrichtung_detail": "Rechtswissenschaften (bürgerliches Recht)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
       "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Vollstipendium (Oxford)",
-      "zielgruppe": "Alle Fachrichtungen · Postgraduate · University of Oxford",
-      "hinweis": "Bewerbungen aus Deutschland laufen über das nationale Auswahlkomitee.",
-      "info_url": "https://www.rhodeshouse.ox.ac.uk/",
-      "info_label": "Zum Rhodes Trust",
-      "logo": "assets/images/logos/rhodes.png"
-    },
-    {
-      "id": "ellison-scholarship",
-      "kategorie": "moeglich",
-      "name": "Ellison Scholars",
-      "vergabestelle": "Ellison Institute of Technology Oxford",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Vollstipendium (Oxford)",
-      "zielgruppe": "Technologie, Wissenschaft & Politik · Postgraduate · University of Oxford",
-      "hinweis": "Fördert Studium und angewandte Projektarbeit in Oxford.",
-      "info_url": "https://ellisonscholars.eit.org/",
-      "info_label": "Zu Ellison Scholars",
+      "info_url": "http://studienstiftung-iusvivum.de/",
+      "info_label": "Zur Studienstiftung ius vivum",
       "logo": ""
     },
     {
-      "id": "esrc-ukri",
-      "kategorie": "moeglich",
-      "name": "Förderprogramme",
-      "vergabestelle": "Economic and Social Research Council (ESRC / UKRI)",
-      "bewerbungsfrist": "Je nach Hochschule",
-      "art_umfang": "Promotionsförderung · Forschungsförderung (UK)",
-      "zielgruppe": "Sozial-, Wirtschafts- & Rechtswissenschaften · Promotion · UK",
-      "hinweis": "Die Vergabe erfolgt häufig über universitäre Doctoral Training Partnerships.",
-      "info_url": "https://www.ukri.org/councils/esrc/",
-      "info_label": "Zum ESRC (UKRI)",
+      "id": "blankenburg-stipendium",
+      "name": "Blankenburg-Stipendium",
+      "vergabestelle": "Studierendenforum im Tönissteiner Kreis e.V.",
+      "foerderart": [
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Ausland (Kurzzeit bis 4 Monate)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Laufend (Jahresanfang empfohlen)",
+      "hinweis": "Kurzzeitförderung bis 4 Monate (DAAD-Satz). Fördermittel können im Jahresverlauf ausgeschöpft sein; eine frühzeitige Antragstellung wird empfohlen.",
+      "info_url": "https://www.toenissteiner-kreis.de/",
+      "info_label": "Zum Tönissteiner Kreis",
+      "logo": "assets/images/logos/toenissteiner.png"
+    },
+    {
+      "id": "thomas-gessmann-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Thomas Gessmann-Stiftung",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Technik & Naturwissenschaften",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Baden-Württemberg)",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (15.05. & 15.11.)",
+      "hinweis": "Umfasst Lebenshaltungsförderung. Nachgewiesene Bedürftigkeit erforderlich; Antragstellung über die jeweilige Universität.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/thomas-gessmann-stiftung",
+      "info_label": "Zur Thomas Gessmann-Stiftung",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "bischof-hemmerle",
+      "name": "Bischof Hemmerle Wissenschaftspreis",
+      "vergabestelle": "Verband der Freunde der Universität Freiburg",
+      "foerderart": [
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Geistes- & Sozialwissenschaften"
+      ],
+      "fachrichtung_detail": "Theologie",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Universität Freiburg)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Wissenschaftspreis. Details zur aktuellen Ausschreibung bitte direkt beim Verband prüfen.",
+      "info_url": "https://www.freunde.uni-freiburg.de/",
+      "info_label": "Zum Verband der Freunde",
       "logo": ""
     },
     {
-      "id": "mccall-macbain",
-      "kategorie": "moeglich",
-      "name": "McCall MacBain Scholarships",
-      "vergabestelle": "McCall MacBain Foundation / McGill University",
-      "bewerbungsfrist": "Aktuelle Frist auf Website prüfen",
-      "art_umfang": "Vollstipendium (Kanada)",
-      "zielgruppe": "Alle Fachrichtungen · Master & Professional · McGill University (Kanada)",
-      "hinweis": "Verbindet Studienförderung mit einem Mentoring- und Führungsprogramm.",
-      "info_url": "https://mccallmacbainscholars.org/",
-      "info_label": "Zu McCall MacBain",
+      "id": "kstv-bavaria",
+      "name": "Stiftung KSTV Bavaria",
+      "vergabestelle": "Verband der Freunde der Universität Freiburg",
+      "foerderart": [
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "region_detail": "Deutschland (Universität Freiburg)",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Vergabe nur, sofern kein anderes Stipendium bezogen wird.",
+      "info_url": "https://www.freunde.uni-freiburg.de/",
+      "info_label": "Weiterführende Infos",
       "logo": ""
+    },
+    {
+      "id": "oppenhoff-stiftung",
+      "name": "Stipendien",
+      "vergabestelle": "Walter und Michael Oppenhoff Stiftung",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Rechtswissenschaften"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "USA & Kanada"
+      ],
+      "region_detail": "USA",
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Besonders relevant für juristische Vertiefungen und LL.M.-Vorhaben in den USA.",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/walter-und-michael-oppenhoff-stiftung",
+      "info_label": "Zur Oppenhoff-Stiftung",
+      "logo": "assets/images/logos/dsz.svg"
     }
   ]
 }

@@ -1,6 +1,7 @@
 ---
 title: Young European Ambassador
 slug: young-european-ambassadors
+status: former
 period: 09 / 2023 – 09 / 2026
 role: Young European Ambassador
 logo: assets/images/logos/yea.png

@@ -23,8 +23,9 @@ python3 -m http.server --directory site 8000
 3. **Eigene Docx-Vorlage als CV-PDF verwenden:**
    - Aktuell liegt unter `assets/docs/cv-benedikt-meier.pdf` eine aus `content/cv.json` generierte, bereinigte PDF-Fassung (ohne Wohnort und ohne E-Mail).
    - Exportiere deine `.docx`-Vorlage (ebenfalls ohne Wohnort/E-Mail, falls öffentlich) als PDF und überschreibe einfach `assets/docs/cv-benedikt-meier.pdf`.
-4. **Stipendien-Kompass pflegen:**
-   - Bearbeite `content/stipendien.json` (`kategorie: "eigen"` = Blau, `kategorie: "moeglich"` = Rot). Jeder Eintrag hat einen eigenen Weiterführungslink (`info_url`).
+4. **Stipendien-Kompass & Ratgeber pflegen:**
+   - Bearbeite `content/stipendien.json` (`eintraege` mit einheitlichen Filterfeldern `foerderart`, `fachrichtung`, `studienphase`, `region` und `frist_typ`; eigene Stationen zusätzlich im Lebenslauf unter `content/cv.json`). Jeder Eintrag verweist über `info_url` direkt auf die offizielle Vergabestelle.
+   - Leitfäden und Ratgeber liegen als Markdown unter `content/stipendien_guides/*.md` und erscheinen sowohl über der Filtermaske auf `stipendien.html` als auch unter **Projekte & Blog** (`Ratgeber & Infos`).
 5. **Instagram-Integration (später optional):**
    - Solange `instagram.enabled` in `content/profile.json` auf `false` steht, bleibt die Anbindung deaktiviert.
 6. **Rechtliches & GitHub Pages:**
@@ -35,3 +36,6 @@ python3 -m http.server --directory site 8000
 8. **Detailseiten für Engagements:**
    - Jedes Engagement im Lebenslauf hat eine eigene Markdown-Seite unter `content/engagements/<slug>.md`, die automatisch nach `site/engagements/<slug>.html` gebaut wird.
    - Die Verknüpfung und der externe Link werden in `content/cv.json` über `detail_slug`, `website_url` und `website_label` gepflegt.
+9. **Bücher-Blog, Musik-Galerie, Zeitleisten & Suche:**
+   - Bücher liegen als Markdown unter `content/books/*.md` und werden sowohl unter `buecher/` als auch in der zentralen, durchsuchbaren Übersicht unter `projekte/index.html` (Kategorie `Buch`) eingebunden.
+   - Die Galerie für Orchester- und Musikaufnahmen wird über `content/musik.json` gepflegt, die chronologischen Meilensteine der Engagement-Detailseiten über `content/engagement_timelines.json`.

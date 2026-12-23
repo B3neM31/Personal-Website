@@ -208,9 +208,6 @@ def generate_cv_pdf(cv_path: Path = CV_JSON, out_path: Path = OUT_PDF) -> Path:
     pdf.add_qual_row("Sprachen", [sprachen])
     pubs = [p["zitat"] + (f" ({p['url']})" if p.get("url") else "") for p in qual.get("publikationen", [])]
     pdf.add_qual_row("Publikationen", pubs)
-    if qual.get("stipendien_kurz"):
-        stip = " · ".join(qual.get("stipendien_kurz", []))
-        pdf.add_qual_row("Stipendien", [stip])
     if qual.get("freizeitaktivitaeten"):
         pdf.add_qual_row("Freizeitaktivitäten", [qual["freizeitaktivitaeten"]])
 

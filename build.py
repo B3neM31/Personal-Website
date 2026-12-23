@@ -11,11 +11,13 @@ Erzeugt die vollständig hostbare Website im Unterordner `site/`.
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 from pathlib import Path
 import re
 import shutil
+import struct
 from typing import Any, Dict, List, Tuple
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -27,6 +29,9 @@ STIP_GUIDES_DIR = CONTENT_DIR / "stipendien_guides"
 ASSETS_DIR = BASE_DIR / "assets"
 SITE_DIR = BASE_DIR / "site"
 AUTO_LOGOS_DIR = SITE_DIR / "assets" / "images" / "logos" / "auto"
+
+_CSS_VERSION = ""
+_IMG_DIM_CACHE: Dict[str, Tuple[int, int] | None] = {}
 
 GERMAN_MONTHS = {
     1: "Januar",
@@ -174,6 +179,103 @@ def is_portrait_or_square(aspect_css: str) -> bool:
     return False
 
 
+def get_image_dimensions(src: str) -> Tuple[int, int] | None:
+    """Liest width/height von lokalen PNG-, JPEG- und SVG-Dateien ohne Drittbibliotheken."""
+    if not src or src.startswith(("http://", "https://", "data:")):
+        return None
+    rel = src.split("?", 1)[0].split("#", 1)[0]
+    while rel.startswith("../"):
+        rel = rel[3:]
+    if rel in _IMG_DIM_CACHE:
+        return _IMG_DIM_CACHE[rel]
+
+    path = BASE_DIR / rel
+    if not path.exists():
+        path = SITE_DIR / rel
+    if not path.exists():
+        _IMG_DIM_CACHE[rel] = None
+        return None
+
+    dims: Tuple[int, int] | None = None
+    suffix = path.suffix.lower()
+    try:
+        data = path.read_bytes()
+        if suffix == ".png" and len(data) >= 24 and data[:8] == b"\x89PNG\r\n\x1a\n":
+            w, h = struct.unpack(">II", data[16:24])
+            if w > 0 and h > 0:
+                dims = (w, h)
+        elif suffix in (".jpg", ".jpeg") and data[:2] == b"\xff\xd8":
+            idx = 2
+            length = len(data)
+            sof_markers = {
+                0xC0, 0xC1, 0xC2, 0xC3,
+                0xC5, 0xC6, 0xC7,
+                0xC9, 0xCA, 0xCB,
+                0xCD, 0xCE, 0xCF,
+            }
+            while idx + 4 < length:
+                if data[idx] != 0xFF:
+                    idx += 1
+                    continue
+                while idx < length and data[idx] == 0xFF:
+                    idx += 1
+                if idx >= length:
+                    break
+                marker = data[idx]
+                idx += 1
+                if marker in (0xD8, 0xD9) or 0xD0 <= marker <= 0xD7 or marker == 0x01:
+                    continue
+                if idx + 2 > length:
+                    break
+                seg_len = struct.unpack(">H", data[idx:idx + 2])[0]
+                if seg_len < 2 or idx + seg_len > length:
+                    break
+                if marker in sof_markers and seg_len >= 7:
+                    h, w = struct.unpack(">HH", data[idx + 3:idx + 7])
+                    if w > 0 and h > 0:
+                        dims = (w, h)
+                    break
+                idx += seg_len
+        elif suffix == ".svg":
+            svg_txt = data[:4096].decode("utf-8", errors="ignore")
+            vb = re.search(
+                r'viewBox=["\']\s*[-0-9.]+\s+[-0-9.]+\s+([0-9.]+)\s+([0-9.]+)\s*["\']',
+                svg_txt,
+            )
+            if vb:
+                w, h = round(float(vb.group(1))), round(float(vb.group(2)))
+                if w > 0 and h > 0:
+                    dims = (w, h)
+            else:
+                tag_m = re.search(r"<svg\b[^>]*>", svg_txt, re.I)
+                if tag_m:
+                    tag = tag_m.group(0)
+                    wm = re.search(r'\bwidth=["\']([0-9.]+)', tag)
+                    hm = re.search(r'\bheight=["\']([0-9.]+)', tag)
+                    if wm and hm:
+                        w, h = round(float(wm.group(1))), round(float(hm.group(1)))
+                        if w > 0 and h > 0:
+                            dims = (w, h)
+    except Exception:
+        dims = None
+
+    _IMG_DIM_CACHE[rel] = dims
+    return dims
+
+
+def build_search_index(parts: List[str]) -> str:
+    """Normalisiert und dedupliziert Suchbegriffe für schlanke data-search-Attribute."""
+    raw = " ".join(p for p in parts if p).lower()
+    seen = set()
+    tokens: List[str] = []
+    for tok in re.split(r"[^a-z0-9äöüß+#.-]+", raw):
+        tok = tok.strip(".-")
+        if len(tok) >= 2 and tok not in seen:
+            seen.add(tok)
+            tokens.append(tok)
+    return " ".join(tokens)
+
+
 def render_figure(
     src: str,
     alt: str,
@@ -183,6 +285,7 @@ def render_figure(
     fit: str = "cover",
     position: str = "center",
     constrain_portrait: bool = False,
+    eager: bool = False,
 ) -> str:
     aspect_css = normalize_aspect(aspect)
     frame_cls = "media-frame"
@@ -194,11 +297,14 @@ def render_figure(
     if position and position != "center":
         img_styles.append(f"object-position: {esc(position)};")
     img_style_attr = f' style="{" ".join(img_styles)}"' if img_styles else ""
+    dims = get_image_dimensions(src)
+    dim_attr = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
+    load_attr = ' fetchpriority="high"' if eager else ' loading="lazy"'
     cap_html = f"\n  <figcaption>{esc(caption)}</figcaption>" if caption else ""
     return (
         f'<figure class="{esc(css_class)}">\n'
         f'  <div class="{frame_cls}" style="aspect-ratio: {esc(aspect_css)};">\n'
-        f'    <img src="{esc(src)}" alt="{esc(alt)}"{img_style_attr} loading="lazy">\n'
+        f'    <img src="{esc(src)}" alt="{esc(alt)}"{dim_attr}{img_style_attr} decoding="async"{load_attr}>\n'
         f'  </div>{cap_html}\n'
         f'</figure>'
     )
@@ -367,6 +473,7 @@ def render_layout(
         nav_parts.append(f'<a href="{esc(href)}"{current_attr}>{esc(label)}</a>')
     nav_html = "\n        ".join(nav_parts)
     script_tag = f"\n<script>\n{extra_script}\n</script>" if extra_script else ""
+    css_href = f"{root_prefix}assets/css/style.css?v={_CSS_VERSION}" if _CSS_VERSION else f"{root_prefix}assets/css/style.css"
 
     return f"""<!DOCTYPE html>
 <html lang="de">
@@ -376,7 +483,7 @@ def render_layout(
   <title>{esc(title)} — {esc(site_title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="robots" content="index, follow, noai, noimageai">
-  <link rel="stylesheet" href="{esc(root_prefix)}assets/css/style.css">
+  <link rel="stylesheet" href="{esc(css_href)}">
 </head>
 <body>
   <a class="skip-link" href="#inhalt">Zum Inhalt springen</a>
@@ -508,6 +615,7 @@ def build_index_page(
         portrait.get("aspect_ratio", "4 / 5"),
         portrait.get("caption", ""),
         css_class="media-figure",
+        eager=True,
     )
 
     focus_items = "\n".join(f"    <li>{esc(item)}</li>" for item in profile.get("current_focus", []))
@@ -618,7 +726,7 @@ def build_blog_entries(
 
     for post in posts:
         date_display = format_post_date(post)
-        search_text = " ".join(
+        search_text = build_search_index(
             [
                 post["title"],
                 post["category"],
@@ -626,7 +734,7 @@ def build_blog_entries(
                 post["summary"],
                 strip_markdown_for_search(post["body_md"]),
             ]
-        ).lower()
+        )
         entries.append(
             {
                 "category": post["category"],
@@ -653,7 +761,7 @@ def build_blog_entries(
         if book["placeholder"]:
             badges.append("Beitrag in Vorbereitung")
         submeta = " · ".join(p for p in [book["author"], book["subtitle"], book["genre"]] if p)
-        search_text = " ".join(
+        search_text = build_search_index(
             [
                 book["title"],
                 book["subtitle"],
@@ -666,7 +774,7 @@ def build_blog_entries(
                 book["summary"],
                 strip_markdown_for_search(book["body_md"]),
             ]
-        ).lower()
+        )
         entries.append(
             {
                 "category": "Buch",
@@ -692,7 +800,7 @@ def build_blog_entries(
         badges = [guide["tag"]]
         if is_planned:
             badges.append("Coming soon")
-        search_text = " ".join(
+        search_text = build_search_index(
             [
                 guide["title"],
                 guide["tag"],
@@ -701,7 +809,7 @@ def build_blog_entries(
                 guide["summary"],
                 strip_markdown_for_search(guide["body_md"]),
             ]
-        ).lower()
+        )
         entries.append(
             {
                 "category": "Ratgeber & Infos",
@@ -920,6 +1028,7 @@ def build_post_detail_page(
             fit=post["cover_fit"],
             position=post["cover_position"],
             constrain_portrait=True,
+            eager=True,
         )
 
     body_html = render_markdown(post["body_md"], root_prefix=root_prefix)
@@ -1066,7 +1175,7 @@ def render_cv_entries(
         blocks.append(f"""<div class="{entry_cls}">
   <div class="cv-period">{esc(entry["zeitraum"])}</div>
   <div class="cv-logo-cell">
-    <img class="institution-logo" src="{esc(root_prefix + logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" loading="lazy">
+    <img class="institution-logo" src="{esc(root_prefix + logo_src)}" alt="{esc(logo_alt)}" width="68" height="42" decoding="async" loading="lazy">
   </div>
   <div>
     <div class="cv-role">{esc(entry["titel"])}</div>{inst_html}{details_html}{links_html}
@@ -1184,9 +1293,12 @@ def build_engagement_detail_page(
     root_prefix = "../"
     logo_html = ""
     if engagement.get("logo"):
+        eng_logo_src = f"{root_prefix}{engagement['logo']}"
+        eng_dims = get_image_dimensions(eng_logo_src)
+        eng_dim_attr = f' width="{eng_dims[0]}" height="{eng_dims[1]}"' if eng_dims else ""
         logo_html = (
-            f'<img class="engagement-logo" src="{esc(root_prefix + engagement["logo"])}" '
-            f'alt="Logo {esc(engagement["title"])}" loading="lazy">'
+            f'<img class="engagement-logo" src="{esc(eng_logo_src)}" '
+            f'alt="Logo {esc(engagement["title"])}"{eng_dim_attr} decoding="async" loading="lazy">'
         )
 
     eyebrow = f"Engagement · {engagement['period']}" if engagement.get("period") else "Engagement"
@@ -1642,6 +1754,7 @@ def build_book_detail_page(
             css_class="media-figure article-figure",
             fit="contain",
             constrain_portrait=True,
+            eager=True,
         )
 
     body_html = render_markdown(book["body_md"], root_prefix=root_prefix)
@@ -1868,7 +1981,7 @@ def build_scholarships_page(
         )
         foot_html = f'\n    <div class="scholarship-foot">\n      {link_html}\n    </div>' if link_html else ""
 
-        search_blob = " ".join(
+        search_blob = build_search_index(
             [
                 str(entry.get("name", "")),
                 str(entry.get("vergabestelle", "")),
@@ -1882,11 +1995,11 @@ def build_scholarships_page(
                 str(entry.get("bewerbungsfrist", "")),
                 str(entry.get("hinweis", "")),
             ]
-        ).lower()
+        )
 
         cards.append(f"""  <article class="scholarship-card" data-foerderart="{esc('|'.join(foerderarten))}" data-fachrichtung="{esc('|'.join(fachrichtungen))}" data-studienphase="{esc('|'.join(studienphasen))}" data-region="{esc('|'.join(regionen))}" data-frist="{esc(frist_typ)}" data-search="{esc(search_blob)}">
     <div class="scholarship-head">
-      <img class="institution-logo institution-logo--sm" src="{esc(logo_src)}" alt="Logo {esc(entry.get('vergabestelle', ''))}" width="54" height="36" loading="lazy">
+      <img class="institution-logo institution-logo--sm" src="{esc(logo_src)}" alt="Logo {esc(entry.get('vergabestelle', ''))}" width="54" height="36" decoding="async" loading="lazy">
       <div class="scholarship-head-text">
         <h2>{esc(entry.get("name", ""))}</h2>
         <div class="scholarship-inst">{esc(entry.get("vergabestelle", ""))}</div>
@@ -1988,6 +2101,7 @@ def build_scholarships_page(
 
   function applyFilters() {
     var query = (searchEl ? searchEl.value : '').trim().toLowerCase();
+    var tokens = query ? query.split(/\\s+/).filter(Boolean) : [];
     var foerderart = foerderartEl ? foerderartEl.value : '';
     var fach = fachEl ? fachEl.value : '';
     var phase = phaseEl ? phaseEl.value : '';
@@ -2007,7 +2121,13 @@ def build_scholarships_page(
       var matchRegion = hasToken(card.getAttribute('data-region'), region);
       var matchFrist = !frist || card.getAttribute('data-frist') === frist;
       var text = card.getAttribute('data-search') || '';
-      var matchQuery = !query || text.indexOf(query) !== -1;
+      var matchQuery = true;
+      for (var i = 0; i < tokens.length; i += 1) {
+        if (text.indexOf(tokens[i]) === -1) {
+          matchQuery = false;
+          break;
+        }
+      }
 
       var show = matchFoerder && matchFach && matchPhase && matchRegion && matchFrist && matchQuery;
       card.hidden = !show;
@@ -2168,6 +2288,10 @@ def copy_assets() -> None:
 
 
 def build_site() -> None:
+    global _CSS_VERSION
+    _IMG_DIM_CACHE.clear()
+    _CSS_VERSION = hashlib.sha256((ASSETS_DIR / "css" / "style.css").read_bytes()).hexdigest()[:8]
+
     profile = load_json(CONTENT_DIR / "profile.json")
     cv = load_json(CONTENT_DIR / "cv.json")
     stip = load_json(CONTENT_DIR / "stipendien.json")

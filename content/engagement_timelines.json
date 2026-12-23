@@ -1,14 +1,14 @@
 {
   "global-shapers-heidelberg": [
     {
-      "date": "April 2023",
-      "title": "Aufnahme in den Global Shapers Heidelberg Hub",
-      "text": "Einstieg in die Hub-Arbeit in Heidelberg sowie Übernahme von Aufgaben im Projektmanagement und im Vorstandsressort Organisatorisches und Recht.",
-      "image": "",
-      "image_alt": "",
-      "image_aspect": "4 / 3",
-      "image_hint": "Foto aus der Anfangszeit oder von einem frühen Hub-Treffen",
-      "placeholder": true
+      "date": "Juli 2023",
+      "title": "Vereinsgründung des Global Shapers Heidelberg e.V.",
+      "text": "Aufbau des Heidelberger Hubs und aktive Mitwirkung an der formellen Vereinsgründung des Global Shapers Heidelberg e.V. sowie an den rechtlichen und organisatorischen Grundlagen.",
+      "image": "assets/images/engagements/global-shapers-vereinsgruendung.jpg",
+      "image_alt": "Unterzeichnung der Gründungsunterlagen bei der Vereinsgründung des Global Shapers Heidelberg e.V.",
+      "image_aspect": "3 / 4",
+      "image_position": "center 35%",
+      "placeholder": false
     },
     {
       "date": "Mai 2024",
@@ -23,13 +23,12 @@
     },
     {
       "date": "2024 / 2025",
-      "title": "Amtsjahr als Impact Officer (2024/25) & lokale Projekte",
-      "text": "Koordination von Projekten wie Informationsveranstaltungen für benachteiligte Studierende, dem Heidelberg Biotech Simulator sowie der Vernetzung mit Universität und Stakeholdern in der Metropolregion Rhein-Neckar.",
+      "title": "Amtsjahr als Impact Officer (2024/25): Recruiting & Konsolidierung",
+      "text": "Der Schwerpunkt des Jahres lag auf dem Recruiting neuer Mitglieder und der strukturellen Konsolidierung des Hubs. Meine Aufgaben umfassten insbesondere die Vereinsgründung, die Erlangung der Gemeinnützigkeit sowie den Aufbau tragfähiger interner Vereinsstrukturen.",
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einer Info-Veranstaltung, dem Biotech Simulator oder Hub-Treffen 2024/25",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "date": "April 2025",
@@ -40,6 +39,16 @@
       "image_aspect": "3 / 2",
       "image_position": "center",
       "post_slug": "shape-europe-bruessel",
+      "placeholder": false
+    },
+    {
+      "date": "2025 / 2026",
+      "title": "Visiting Shaper beim Global Shapers Oslo Hub",
+      "text": "Während meines Auslandsjahres an der Universitetet i Oslo nahm ich als Visiting Shaper an Treffen und Projektformaten des Oslo Hubs teil und vertiefte den Austausch innerhalb der nordischen Global-Shapers-Community.",
+      "image": "assets/images/engagements/global-shapers-oslo-visiting.jpg",
+      "image_alt": "Treffen mit Mitgliedern des Global Shapers Oslo Hub während des Auslandsjahres 2025/26",
+      "image_aspect": "4 / 3",
+      "image_position": "center 35%",
       "placeholder": false
     },
     {
@@ -73,7 +82,7 @@
       "image": "assets/images/posts/be-boosted-workshop.jpg",
       "image_alt": "Workshop- und Debattentraining im Rahmen des be.boosted Fellowship",
       "image_aspect": "16 / 9",
-      "image_position": "center",
+      "image_position": "center 25%",
       "post_slug": "limun-2025-be-boosted-fellowship",
       "placeholder": false
     },
@@ -89,14 +98,13 @@
       "placeholder": false
     },
     {
-      "date": "Ab Frühjahr 2025",
-      "title": "Fundraising & Regionalverantwortlicher (Großraum Frankfurt am Main)",
-      "text": "Fortführung des Engagements bei be.boosted e.V. im Bereich Fundraising sowie Aufbau und Begleitung der regionalen Aktivitäten im Großraum Frankfurt am Main.",
+      "date": "05 / 2025 – 05 / 2026",
+      "title": "Fundraising bei be.boosted e.V.",
+      "text": "Fortführung des Engagements bei be.boosted e.V. im Bereich Fundraising zur Unterstützung der Vereins- und Fellowship-Arbeit.",
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einem Workshop, Treffen oder Event im Raum Frankfurt / bei be.boosted",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "young-european-ambassadors": [
@@ -107,8 +115,7 @@
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto vom Onboarding, Zertifikat oder ersten YEA-Treffen",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "date": "2024 – 2025",
@@ -117,17 +124,16 @@
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einer YEA-Veranstaltung oder Podiumsdiskussion",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "date": "27.–30. April 2026",
       "title": "Entsendung zum European Forum of Young Leaders (#EFYL2026) in Gdynia",
       "text": "Teilnahme als entsandter Young European Ambassador unter dem Leitmotiv „All in for Change“ mit über 100 jungen Engagierten sowie Begegnung mit Friedensnobelpreisträger Lech Wałęsa.",
-      "image": "assets/images/posts/efyl-2026-eu-flagge.jpg",
-      "image_alt": "Teilnahme am European Forum of Young Leaders 2026 in Gdynia",
-      "image_aspect": "3 / 4",
-      "image_position": "center 22%",
+      "image": "assets/images/posts/efyl-2026-lech-walesa.jpg",
+      "image_alt": "Begegnung mit Friedensnobelpreisträger Lech Wałęsa beim European Forum of Young Leaders 2026 in Gdynia",
+      "image_aspect": "4 / 3",
+      "image_position": "center 20%",
       "post_slug": "european-forum-young-leaders-2026",
       "placeholder": false
     }
@@ -137,11 +143,11 @@
       "date": "September 2025",
       "title": "Einstieg im Studierendenforum & Arbeitsgruppe „Schülerkolleg International“",
       "text": "Aufnahme in das Studierendenforum im Tönissteiner Kreis e.V. und Mitarbeit an der Reform und Weiterentwicklung des „Schülerkolleg International“.",
-      "image": "",
-      "image_alt": "",
-      "image_aspect": "4 / 3",
-      "image_hint": "Foto aus der Arbeitsgruppe oder einem Projekttreffen",
-      "placeholder": true
+      "image": "assets/images/engagements/toenissteiner-banner.jpg",
+      "image_alt": "Banner des Studierendenforums im Tönissteiner Kreis e.V.",
+      "image_aspect": "3 / 4",
+      "image_position": "center 35%",
+      "placeholder": false
     },
     {
       "date": "17.–19. Oktober 2025",
@@ -156,13 +162,12 @@
     },
     {
       "date": "2026",
-      "title": "Weiterentwicklung des „Schülerkolleg International“ & weitere Stationen",
+      "title": "Weiterentwicklung des „Schülerkolleg International“ & Blankenburg-Stipendium",
       "text": "Fortlaufende Arbeit an der Neuausrichtung des Bildungsformats für international interessierte Schülerinnen und Schüler sowie Förderung des EUI-Sommerkurses über das Blankenburg-Stipendium (Juni 2026).",
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einer Tagung, dem Schülerkolleg oder einem Workshop 2026",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "phi-delta-phi-heidelberg": [
@@ -173,8 +178,7 @@
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von der Mitgliederversammlung, Wahl oder dem Vorstandsteam",
-      "placeholder": true
+      "placeholder": false
     },
     {
       "date": "Wintersemester 2026/27",
@@ -183,52 +187,50 @@
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einem Vortrag, Kanzleieinblick oder Inn-Treffen",
-      "placeholder": true
+      "placeholder": false
     }
   ],
   "zukunftstag": [
     {
-      "date": "[Zeitraum ergänzen]",
-      "title": "Einstieg beim Zukunftstag",
-      "text": "Kurzbeschreibung folgt.",
-      "image": "",
-      "image_alt": "",
-      "image_aspect": "4 / 3",
-      "image_hint": "Foto aus der Tätigkeit beim Zukunftstag oder von einem Projekttag",
-      "placeholder": true
+      "date": "09 / 2022 – 06 / 2024",
+      "title": "Engagement beim Zukunftstag (Initiative für wirtschaftliche Jugendbildung)",
+      "text": "Ehrenamtliche Mitarbeit bei der Initiative für wirtschaftliche Jugendbildung mit Fokus auf alltagsnahe Finanz-, Steuer- und Wirtschaftsbildung für Schülerinnen und Schüler.",
+      "image": "assets/images/engagements/zukunftstag-team.jpg",
+      "image_alt": "Team des Zukunftstags vor dem Logo der Initiative",
+      "image_aspect": "3 / 2",
+      "image_position": "center 30%",
+      "placeholder": false
     },
     {
-      "date": "[Zeitraum ergänzen]",
-      "title": "Workshops & Projekttage an Schulen",
-      "text": "Kurzbeschreibung folgt.",
-      "image": "",
-      "image_alt": "",
+      "date": "2022 – 2024",
+      "title": "Monatliche Schulworkshops in Deutschland",
+      "text": "Regelmäßige Durchführung eines monatlichen Projekttags bzw. Workshops an Schulen – unter anderem in Offenbach am Main, Dortmund und Bremen.",
+      "image": "assets/images/engagements/zukunftstag-workshop.jpg",
+      "image_alt": "Schulworkshop des Zukunftstags mit Schülerinnen und Schülern im Klassenzimmer",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einem Workshop oder einer Schulveranstaltung",
-      "placeholder": true
+      "image_position": "center",
+      "placeholder": false
     }
   ],
   "young-european-professionals": [
     {
-      "date": "[Zeitraum ergänzen]",
-      "title": "Aufnahme bei den Young European Professionals",
-      "text": "Kurzbeschreibung folgt.",
-      "image": "",
-      "image_alt": "",
-      "image_aspect": "4 / 3",
-      "image_hint": "Foto vom Training, Zertifikat oder einem YEP-Treffen",
-      "placeholder": true
+      "date": "Seit September 2024",
+      "title": "Aktionen zur Europawahl und Bundestagswahl",
+      "text": "Öffentlichkeitsarbeit und Straßenaktionen mit den Young European Professionals rund um demokratische Beteiligung bei der Europawahl und der Bundestagswahl.",
+      "image": "assets/images/engagements/yep-eu-wahl.jpg",
+      "image_alt": "Aktion der Young European Professionals zur Europawahl in der Heidelberger Innenstadt",
+      "image_aspect": "3 / 4",
+      "image_position": "center 25%",
+      "placeholder": false
     },
     {
-      "date": "[Zeitraum ergänzen]",
-      "title": "Workshops & Veranstaltungen zu Europa",
-      "text": "Kurzbeschreibung folgt.",
+      "date": "2024 – laufend",
+      "title": "Politische Europabildung & Podcast",
+      "text": "Mitwirkung an einem Podcast-Format sowie an begleitenden Informationsformaten zu europäischen Themen.",
       "image": "",
       "image_alt": "",
       "image_aspect": "4 / 3",
-      "image_hint": "Foto von einem YEP-Workshop oder einer Veranstaltung",
-      "placeholder": true
+      "placeholder": false
     }
   ]
 }

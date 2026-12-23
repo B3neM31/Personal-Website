@@ -23,6 +23,7 @@ CONTENT_DIR = BASE_DIR / "content"
 POSTS_DIR = CONTENT_DIR / "posts"
 ENGAGEMENTS_DIR = CONTENT_DIR / "engagements"
 BOOKS_DIR = CONTENT_DIR / "books"
+STIP_GUIDES_DIR = CONTENT_DIR / "stipendien_guides"
 ASSETS_DIR = BASE_DIR / "assets"
 SITE_DIR = BASE_DIR / "site"
 AUTO_LOGOS_DIR = SITE_DIR / "assets" / "images" / "logos" / "auto"
@@ -881,17 +882,7 @@ def render_engagement_timeline(
                 position=str(item.get("image_position") or "center"),
                 constrain_portrait=False,
             )
-        else:
-            hint = str(item.get("image_hint") or "Passendes Bild ergänzen")
-            media_html = (
-                '<div class="timeline-media-placeholder" aria-label="Bild-Platzhalter">\n'
-                '            <span class="timeline-media-placeholder-label">Bild-Platzhalter</span>\n'
-                f'            <span class="timeline-media-placeholder-hint">{esc(hint)}</span>\n'
-                '          </div>'
-            )
-
-        rows.append(f"""      <li class="{item_cls}">
-        <div class="timeline-card">
+            card_html = f"""        <div class="timeline-card">
           <div class="timeline-content">
             <div class="timeline-meta">
               <span class="timeline-date">{esc(item.get("date", ""))}</span>
@@ -903,7 +894,42 @@ def render_engagement_timeline(
           <div class="timeline-media">
             {media_html}
           </div>
-        </div>
+        </div>"""
+        elif is_ph:
+            hint = str(item.get("image_hint") or "Passendes Bild ergänzen")
+            media_html = (
+                '<div class="timeline-media-placeholder" aria-label="Bild-Platzhalter">\n'
+                '            <span class="timeline-media-placeholder-label">Bild-Platzhalter</span>\n'
+                f'            <span class="timeline-media-placeholder-hint">{esc(hint)}</span>\n'
+                '          </div>'
+            )
+            card_html = f"""        <div class="timeline-card">
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">{esc(item.get("date", ""))}</span>
+              {badge_html}
+            </div>
+            <h3>{esc(item.get("title", ""))}</h3>
+            <p>{esc(item.get("text", ""))}</p>{link_html}
+          </div>
+          <div class="timeline-media">
+            {media_html}
+          </div>
+        </div>"""
+        else:
+            card_html = f"""        <div class="timeline-card timeline-card--text-only">
+          <div class="timeline-content">
+            <div class="timeline-meta">
+              <span class="timeline-date">{esc(item.get("date", ""))}</span>
+              {badge_html}
+            </div>
+            <h3>{esc(item.get("title", ""))}</h3>
+            <p>{esc(item.get("text", ""))}</p>{link_html}
+          </div>
+        </div>"""
+
+        rows.append(f"""      <li class="{item_cls}">
+{card_html}
       </li>""")
 
     return f"""<section class="section timeline-section" aria-labelledby="zeitleiste-heading">
@@ -1095,7 +1121,7 @@ def build_cv_page(
   <div>
     <p class="eyebrow">Lebenslauf</p>
     <h1 style="margin-bottom: 0.25rem;">{esc(cv["name"])}</h1>
-    <p class="meta" style="margin-bottom: 0;">Student der Rechtswissenschaften &middot; Stand: {esc(cv.get("stand", ""))}</p>
+    <p class="meta" style="margin-bottom: 0;">Rechtswissenschaften &amp; VWL &middot; Recht &amp; Technologie &middot; Stand: {esc(cv.get("stand", ""))}</p>
   </div>
   <div class="cv-actions">
     {pdf_action_html}
@@ -1193,6 +1219,7 @@ def build_music_page(profile: Dict[str, Any], music: Dict[str, Any]) -> str:
                 str(item.get("image_aspect") or "4 / 3"),
                 str(item.get("caption") or ""),
                 css_class="media-figure gallery-figure",
+                position=str(item.get("image_position") or "center"),
             )
         else:
             hint = str(item.get("image_hint") or "Passendes Bild ergänzen")
@@ -1213,6 +1240,35 @@ def build_music_page(profile: Dict[str, Any], music: Dict[str, Any]) -> str:
     </figcaption>
   </figure>""")
 
+    yt = music.get("youtube") or {}
+    yt_html = ""
+    if yt.get("channel_url") or yt.get("videos"):
+        yt_parts = []
+        if yt.get("description"):
+            yt_parts.append(f'<p>{esc(yt["description"])}</p>')
+        if yt.get("channel_url"):
+            ch_label = yt.get("channel_label") or "YouTube-Kanal"
+            yt_parts.append(
+                f'<p style="margin-bottom: 1rem;">'
+                f'<a class="btn" href="{esc(yt["channel_url"])}" rel="noopener noreferrer">{esc(ch_label)} &nearr;</a>'
+                f'</p>'
+            )
+        if yt.get("videos"):
+            vid_items = "".join(
+                f'<li><a href="{esc(v["url"])}" rel="noopener noreferrer">{esc(v["title"])} &nearr;</a></li>'
+                for v in yt["videos"]
+                if v.get("url")
+            )
+            if vid_items:
+                yt_parts.append(f'<ul class="engagement-more-list">{vid_items}</ul>')
+        yt_html = f"""
+<section class="section" aria-labelledby="benerimba-heading">
+  <div class="section-header">
+    <h2 id="benerimba-heading">Aufnahmen &amp; YouTube-Projekt Benerimba</h2>
+  </div>
+  {chr(10).join("  " + p for p in yt_parts)}
+</section>"""
+
     content = f"""<div class="breadcrumb"><a href="cv.html#cv-qual">&larr; Zurück zum Lebenslauf</a></div>
 
 <div class="page-intro">
@@ -1223,7 +1279,7 @@ def build_music_page(profile: Dict[str, Any], music: Dict[str, Any]) -> str:
 
 <div class="gallery-grid">
 {chr(10).join(cards)}
-</div>"""
+</div>{yt_html}"""
 
     return render_layout(
         title=title,
@@ -1408,9 +1464,100 @@ def build_book_detail_page(
     )
 
 
-def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> str:
+def load_scholarship_guides() -> List[Dict[str, Any]]:
+    guides: List[Dict[str, Any]] = []
+    if not STIP_GUIDES_DIR.exists():
+        return guides
+    for path in sorted(STIP_GUIDES_DIR.glob("*.md")):
+        meta, body = parse_frontmatter(path.read_text(encoding="utf-8"))
+        slug = str(meta.get("slug") or path.stem).strip()
+        try:
+            order = int(str(meta.get("order") or 99))
+        except ValueError:
+            order = 99
+        guides.append({
+            "slug": slug,
+            "title": str(meta.get("title") or slug),
+            "tag": str(meta.get("tag") or "Ratgeber"),
+            "order": order,
+            "status": str(meta.get("status") or "veroeffentlicht").strip().lower(),
+            "date": str(meta.get("date") or ""),
+            "summary": str(meta.get("summary") or ""),
+            "body_md": body,
+        })
+    guides.sort(key=lambda g: (g["order"], g["title"]))
+    return guides
+
+
+def build_scholarship_guide_page(
+    profile: Dict[str, Any],
+    guide: Dict[str, Any],
+    all_guides: List[Dict[str, Any]],
+) -> str:
+    root_prefix = "../"
+    is_planned = guide["status"] == "geplant"
+    meta_badge = (
+        '<span class="timeline-placeholder-tag">Coming soon</span>'
+        if is_planned
+        else (f'<span class="meta">{esc(format_date_de(guide["date"]))}</span>' if guide["date"] else "")
+    )
+    body_html = render_markdown(guide["body_md"], root_prefix=root_prefix)
+
+    other_items = []
+    for item in all_guides:
+        if item["slug"] == guide["slug"]:
+            continue
+        status_note = ' <span class="meta">[Coming soon]</span>' if item["status"] == "geplant" else ""
+        other_items.append(f'<li><a href="{esc(item["slug"])}.html">{esc(item["title"])}</a>{status_note}</li>')
+    more_html = ""
+    if other_items:
+        more_html = f"""<section class="section" aria-labelledby="weitere-ratgeber">
+  <div class="section-header">
+    <h2 id="weitere-ratgeber">Weitere Stipendien-Ratgeber</h2>
+    <a class="section-link" href="../stipendien.html">Zur Stipendienübersicht &rarr;</a>
+  </div>
+  <ul class="engagement-more-list">
+    {"".join(other_items)}
+  </ul>
+</section>"""
+
+    content = f"""<div class="breadcrumb"><a href="../stipendien.html">&larr; Zurück zum Stipendien-Kompass</a></div>
+
+<article>
+  <header class="article-header">
+    <div class="article-meta">
+      <span class="tag">{esc(guide["tag"])}</span>
+      {meta_badge}
+    </div>
+    <h1>{esc(guide["title"])}</h1>
+    <p class="lead">{esc(guide["summary"])}</p>
+  </header>
+
+  <div class="article-body">
+{body_html}
+  </div>
+</article>
+
+{more_html}"""
+
+    return render_layout(
+        title=f"{guide['title']} — Stipendien-Ratgeber",
+        description=guide["summary"] or guide["title"],
+        active_nav="stipendien",
+        root_prefix=root_prefix,
+        profile=profile,
+        content_html=content,
+    )
+
+
+def build_scholarships_page(
+    profile: Dict[str, Any],
+    stip: Dict[str, Any],
+    guides: List[Dict[str, Any]] | None = None,
+) -> str:
     entries = stip.get("eintraege", [])
     opts = stip.get("filter_optionen", {})
+    guides = guides or []
 
     def _ordered_values(field: str, is_list: bool = True) -> List[str]:
         configured = list(opts.get(field, []))
@@ -1524,12 +1671,40 @@ def build_scholarships_page(profile: Dict[str, Any], stip: Dict[str, Any]) -> st
         else ""
     )
 
+    guides_html = ""
+    if guides:
+        guide_cards = []
+        for g in guides:
+            is_planned = g["status"] == "geplant"
+            card_cls = "stip-guide-card stip-guide-card--planned" if is_planned else "stip-guide-card"
+            status_badge = '<span class="timeline-placeholder-tag">Coming soon</span>' if is_planned else ""
+            link_label = "Vorschau ansehen" if is_planned else "Beitrag lesen"
+            guide_cards.append(f"""  <article class="{card_cls}">
+    <div class="timeline-meta">
+      <span class="tag">{esc(g["tag"])}</span>
+      {status_badge}
+    </div>
+    <h3><a href="stipendien-ratgeber/{esc(g["slug"])}.html">{esc(g["title"])}</a></h3>
+    <p>{esc(g["summary"])}</p>
+    <a class="stip-guide-link" href="stipendien-ratgeber/{esc(g["slug"])}.html">{esc(link_label)} &rarr;</a>
+  </article>""")
+        guides_html = f"""
+<section class="stip-guides" aria-labelledby="stip-guides-heading">
+  <div class="section-header" style="margin-bottom: 0.9rem;">
+    <h2 id="stip-guides-heading">Ratgeber &amp; Leitfäden</h2>
+  </div>
+  <div class="stip-guides-grid">
+{chr(10).join(guide_cards)}
+  </div>
+</section>
+"""
+
     content = f"""<div class="page-intro">
   <p class="eyebrow">Stipendien-Kompass</p>
   <h1>Stipendien &amp; Fördermöglichkeiten</h1>
   <p class="lead">{esc(stip.get("einleitung", ""))}</p>
 </div>
-{disclaimer_html}
+{disclaimer_html}{guides_html}
 <section class="scholarship-filters" aria-label="Stipendien filtern">
   <div class="filter-grid">
     <div class="filter-field">
@@ -1770,6 +1945,7 @@ def build_site() -> None:
     timelines = load_engagement_timelines()
     music = load_music()
     books = load_books()
+    guides = load_scholarship_guides()
     ig_items = load_instagram_items(profile)
 
     if SITE_DIR.exists():
@@ -1778,6 +1954,7 @@ def build_site() -> None:
     (SITE_DIR / "projekte").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "engagements").mkdir(parents=True, exist_ok=True)
     (SITE_DIR / "buecher").mkdir(parents=True, exist_ok=True)
+    (SITE_DIR / "stipendien-ratgeber").mkdir(parents=True, exist_ok=True)
 
     copy_assets()
 
@@ -1789,7 +1966,15 @@ def build_site() -> None:
         build_cv_page(profile, cv, engagement_slugs=set(eng_by_slug.keys())),
         encoding="utf-8",
     )
-    (SITE_DIR / "stipendien.html").write_text(build_scholarships_page(profile, stip), encoding="utf-8")
+    (SITE_DIR / "stipendien.html").write_text(
+        build_scholarships_page(profile, stip, guides=guides),
+        encoding="utf-8",
+    )
+    for guide in guides:
+        (SITE_DIR / "stipendien-ratgeber" / f"{guide['slug']}.html").write_text(
+            build_scholarship_guide_page(profile, guide, guides),
+            encoding="utf-8",
+        )
     (SITE_DIR / "impressum.html").write_text(build_impressum_page(profile), encoding="utf-8")
     (SITE_DIR / "datenschutz.html").write_text(build_datenschutz_page(profile), encoding="utf-8")
     (SITE_DIR / "robots.txt").write_text(build_robots_txt(), encoding="utf-8")

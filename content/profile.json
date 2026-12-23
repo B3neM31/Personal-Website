@@ -1,13 +1,14 @@
 {
   "site_title": "Benedikt Meier",
-  "subtitle": "Student der Rechtswissenschaften",
-  "intro_heading": "Rechtswissenschaften, europäisches Wirtschaftsrecht und Digitalisierung.",
-  "intro_lead": "Ich studiere Rechtswissenschaften mit Schwerpunkt Unternehmensrecht und verbinde mein Interesse an europäischem Wirtschaftsrecht, Völkerrecht und Digitalisierung.",
-  "intro_body": "Als Erstakademiker weiß ich, wie unübersichtlich der Weg in Förderprogramme wirken kann. Auf dieser Seite teile ich ausgewählte Arbeiten, meinen Lebenslauf und vor allem eine offene Stipendienübersicht mit weiterführenden Links – weniger als Rückblick auf eigene Erfolge, sondern um andere Studierende zur Bewerbung zu ermutigen.",
+  "subtitle": "Rechtswissenschaften & VWL · Recht & Technologie",
+  "intro_heading": "Recht, Technologie und europäisches Wirtschaftsrecht.",
+  "intro_lead": "Ich studiere Rechtswissenschaften (Schwerpunkt Unternehmensrecht) und Volkswirtschaftslehre in Heidelberg und arbeite an der Schnittstelle von Recht, künstlicher Intelligenz, Digitalisierung und europäischem Wirtschaftsrecht.",
+  "intro_body": "Von der rechtlichen Bewertung interner KI-Systeme und des digitalen Euros über datengestützte Rechtsforschung mit Python bis zum europäischen Gesellschafts- und Technikrecht verbinde ich juristische Dogmatik mit technischem und ökonomischem Verständnis. Als Erstakademiker teile ich hier neben ausgewählten Projekten und meinem Lebenslauf eine offene Stipendienübersicht, um andere Studierende zur Bewerbung zu ermutigen.",
   "current_focus": [
-    "1. Juristisches Staatsexamen, Ruprecht-Karls-Universität Heidelberg (Schwerpunkt Unternehmensrecht)",
-    "Auslandsjahr an der Universitetet i Oslo (Kurse des LL.M. in ICT-Recht, Studienarbeit im Europäischen Gesellschaftsrecht)",
-    "Recht und Digitalisierung sowie europäisches und internationales öffentliches Recht"
+    "Lehrstuhl für Recht und Digitalisierung (Prof. Dr. Mario Martini): Forschung zu KI in Behörden und Tokenisierung",
+    "KI-gestützte empirische Rechtsforschung (Python, Datenanalyse juristischer Korpora) sowie europäisches ICT- und Digitalrecht",
+    "1. Juristisches Staatsexamen (Schwerpunkt Unternehmensrecht) & Zweitstudium Volkswirtschaftslehre (B.Sc.) an der Universität Heidelberg",
+    "Europäisches Wirtschafts- und Gesellschaftsrecht (u. a. 28. Regime für Technologie- und Wachstumsunternehmen) und Völkerrecht"
   ],
   "portrait": {
     "src": "assets/images/portrait-placeholder.svg",

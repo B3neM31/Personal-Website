@@ -180,7 +180,7 @@ def generate_cv_pdf(cv_path: Path = CV_JSON, out_path: Path = OUT_PDF) -> Path:
     # Kopfzeile — bewusst OHNE Wohnort und OHNE E-Mail
     pdf.add_text(pdf.MARGIN_X, pdf.y, cv["name"], font="F3", size=22.0, gray=0.08)
     pdf.y -= 16
-    pdf.add_text(pdf.MARGIN_X, pdf.y, "Lebenslauf · Student der Rechtswissenschaften", font="F1", size=9.6, gray=0.35)
+    pdf.add_text(pdf.MARGIN_X, pdf.y, "Lebenslauf · Rechtswissenschaften & VWL · Recht & Technologie", font="F1", size=9.6, gray=0.35)
     pdf.y -= 10
     pdf.add_line(pdf.MARGIN_X, pdf.y, pdf.WIDTH - pdf.MARGIN_X, pdf.y, width=1.1, gray=0.12)
     pdf.y -= 10

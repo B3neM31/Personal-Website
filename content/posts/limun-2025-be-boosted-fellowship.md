@@ -28,4 +28,4 @@ In mehrtägigen multilateralen Verhandlungen, spontanen Kriseninterventionen und
 
 ## Auszeichnung und weiteres Engagement bei be.boosted
 
-Am Ende der Konferenz wurde ich in meinem Komitee mit dem Most Improved Delegate Award ausgezeichnet – für mich vor allem eine Bestätigung des gemeinsamen Lernwegs innerhalb der Fellowship-Kohorte. Aus dieser Erfahrung heraus engagiere ich mich bis heute aktiv bei be.boosted e.V., inzwischen im Bereich Fundraising sowie als Regionalverantwortlicher für den Großraum Frankfurt am Main.
+Am Ende der Konferenz wurde ich in meinem Komitee mit dem Most Improved Delegate Award ausgezeichnet – für mich vor allem eine Bestätigung des gemeinsamen Lernwegs innerhalb der Fellowship-Kohorte. Aus dieser Erfahrung heraus engagierte ich mich im Anschluss von Mai 2025 bis Mai 2026 weiter bei be.boosted e.V. im Bereich Fundraising.

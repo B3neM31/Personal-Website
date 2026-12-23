@@ -1,46 +1,51 @@
 {
   "title": "Schlagwerk & Posaune im Orchester",
-  "lead": "Eindrücke aus Konzerten, Proben und Auftritten mit der Bläserphilharmonie Ostalb, dem Musikverein Stödtlen und dem Städtischen Orchester Ellwangen.",
+  "lead": "Eindrücke aus Konzerten, Proben und Auftritten mit der Bläserphilharmonie Ostalb, dem Musikverein Stödtlen und dem Städtischen Orchester Ellwangen – sowie einem früheren eigenen Projekt unter dem Namen Benerimba.",
   "bilder": [
     {
-      "title": "Bläserphilharmonie Ostalb",
+      "title": "Bläserphilharmonie Ostalb – Konzert am Schlagwerk",
       "date": "",
-      "image": "",
-      "image_alt": "",
+      "image": "assets/images/musik/blaeserphilharmonie-konzert-schlagwerk.jpg",
+      "image_alt": "Konzertauftritt am Schlagwerk bei der Bläserphilharmonie Ostalb",
       "image_aspect": "4 / 3",
-      "caption": "",
-      "image_hint": "Konzert- oder Probenfoto der Bläserphilharmonie Ostalb",
-      "placeholder": true
+      "image_position": "center 20%",
+      "caption": "Konzert der Bläserphilharmonie Ostalb am Schlagwerk.",
+      "placeholder": false
     },
     {
-      "title": "Musikverein Stödtlen",
+      "title": "Perspektive aus dem Schlagwerk- und Posaunenregister",
       "date": "",
-      "image": "",
-      "image_alt": "",
+      "image": "assets/images/musik/orchester-probe-perspektive.jpg",
+      "image_alt": "Blick vom Schlagwerk über das Posaunenregister in die Orchesterprobe",
       "image_aspect": "4 / 3",
-      "caption": "",
-      "image_hint": "Foto eines Auftritts oder Konzerts mit dem Musikverein Stödtlen",
-      "placeholder": true
+      "image_position": "center",
+      "caption": "Blick vom Schlagwerk auf die Posaunen und das gesamte Orchester in der Probe.",
+      "placeholder": false
     },
     {
-      "title": "Städtisches Orchester Ellwangen",
+      "title": "Schlagwerk-Aufbau auf der Konzertbühne",
       "date": "",
-      "image": "",
-      "image_alt": "",
+      "image": "assets/images/musik/blaeserphilharmonie-schlagwerk-aufbau.jpg",
+      "image_alt": "Aufbau mit Pauken, Marimba, Röhrenglocken und Schlagwerk bei der Bläserphilharmonie Ostalb",
       "image_aspect": "4 / 3",
-      "caption": "",
-      "image_hint": "Foto aus dem Städtischen Orchester Ellwangen",
-      "placeholder": true
-    },
-    {
-      "title": "Schlagwerk & Posaune",
-      "date": "",
-      "image": "",
-      "image_alt": "",
-      "image_aspect": "4 / 3",
-      "caption": "",
-      "image_hint": "Detail- oder Konzertfoto am Schlagwerk oder an der Posaune",
-      "placeholder": true
+      "image_position": "center 45%",
+      "caption": "Bühnenaufbau für das Schlagwerk vor dem Konzert der Bläserphilharmonie Ostalb.",
+      "placeholder": false
     }
-  ]
+  ],
+  "youtube": {
+    "description": "Ausgewählte Aufnahmen aus dem früheren Musikprojekt Benerimba auf YouTube:",
+    "channel_url": "https://www.youtube.com/@benerimba497",
+    "channel_label": "YouTube-Kanal Benerimba",
+    "videos": [
+      {
+        "title": "Aufnahme auf YouTube (Benerimba)",
+        "url": "https://www.youtube.com/watch?v=iuEd5NT1mww"
+      },
+      {
+        "title": "Rotation IV – Eric Sammut, performed by Benerimba",
+        "url": "https://www.youtube.com/watch?v=hpZJVXa2CZU"
+      }
+    ]
+  }
 }

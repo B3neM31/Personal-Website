@@ -3,7 +3,7 @@ title: Treating the 'Sick Man' of the Global Economy – The EU's 28th Regime in
 slug: eu-28th-regime-corporate-law
 date: 2026-06-01
 category: Projekt
-summary: Studienarbeit und SSRN-Arbeitspapier zur geplanten 28. europäischen Gesellschaftsform als Antwort auf die Fragmentierung des Binnenmarkts für Wachstumsunternehmen, betreut durch Prof. Mads Andenæs (Universitetet i Oslo).
+summary: Studienarbeit und SSRN-Arbeitspapier zur geplanten 28. europäischen Gesellschaftsform als Antwort auf die Fragmentierung des Binnenmarkts für Technologie- und Wachstumsunternehmen, betreut durch Prof. Mads Andenæs (Universitetet i Oslo).
 cover_image: assets/images/posts/eu-28th-regime-deckblatt.jpg
 cover_alt: Deckblatt der Studienarbeit Treating the 'Sick Man' of the Global Economy? The EU's 28th Regime in Corporate Law
 cover_aspect: 3 / 4

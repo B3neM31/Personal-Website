@@ -175,7 +175,19 @@
       "website_url": "https://www.be-boosted.org/",
       "website_label": "Website von be.boosted",
       "details": [
-        "Fundraising und Regionalverantwortlicher für den Großraum Frankfurt am Main"
+        "Fundraising (05/2025 – 05/2026)"
+      ]
+    },
+    {
+      "zeitraum": "09 / 2024 –",
+      "titel": "Young European Professionals",
+      "logo": "assets/images/logos/yep.png",
+      "detail_slug": "young-european-professionals",
+      "website_url": "https://youngeuropeanprofessionals.de/",
+      "website_label": "Website der Young European Professionals",
+      "details": [
+        "Öffentlichkeitsarbeit und Aktionen rund um Wahlen (insbesondere Europawahl und Bundestagswahl)",
+        "Mitwirkung an einem Podcast-Format zu europäischen Themen"
       ]
     },
     {
@@ -209,7 +221,7 @@
       ]
     },
     {
-      "zeitraum": "[Zeitraum ergänzen]",
+      "zeitraum": "09 / 2022 – 06 / 2024",
       "titel": "Zukunftstag",
       "institution": "Initiative für wirtschaftliche Jugendbildung",
       "logo": "assets/images/logos/zukunftstag.svg",
@@ -217,18 +229,7 @@
       "website_url": "https://www.zukunftstag.org/",
       "website_label": "Website des Zukunftstags",
       "details": [
-        "Kurzbeschreibung folgt"
-      ]
-    },
-    {
-      "zeitraum": "[Zeitraum ergänzen]",
-      "titel": "Young European Professionals",
-      "logo": "assets/images/logos/yep.png",
-      "detail_slug": "young-european-professionals",
-      "website_url": "https://youngeuropeanprofessionals.de/",
-      "website_label": "Website der Young European Professionals",
-      "details": [
-        "Kurzbeschreibung folgt"
+        "Ehrenamtliche Durchführung monatlicher Projekttage und Workshops an Schulen (u. a. Offenbach am Main, Dortmund, Bremen) zu Finanzbildung, Steuern, Wohnen und Berufseinstieg"
       ]
     }
   ],

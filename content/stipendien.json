@@ -8,7 +8,8 @@
       "Vollstipendium",
       "Forschungs- & Promotionsförderung",
       "Projekt- & Reiseförderung",
-      "Ideelle Förderung & Netzwerk"
+      "Ideelle Förderung & Netzwerk",
+      "Bildungsdarlehen & Studienkredit"
     ],
     "fachrichtung": [
       "Alle Fachrichtungen",
@@ -90,6 +91,34 @@
       "logo": ""
     },
     {
+      "id": "andrea-von-braun",
+      "name": "Projekt- & Forschungsförderung",
+      "vergabestelle": "Andrea von Braun Stiftung",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Interdisziplinäre Vorhaben (Schwerpunkt Klima- & Umweltschutz)",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Fördert interdisziplinäre Vorhaben, Forschungsarbeiten und Dissertationen (insb. naturbasierter Klima- und Umweltschutz). Formlose Antragstellung per E-Mail.",
+      "info_url": "https://www.avbstiftung.de/foerderung/",
+      "info_label": "Zur Andrea von Braun Stiftung",
+      "logo": ""
+    },
+    {
       "id": "haackert-stiftung",
       "name": "Weiterbildungsstipendium",
       "vergabestelle": "Annemarie und Günter Haackert Stiftung zur Förderung der Pränatalen Medizin",
@@ -115,6 +144,66 @@
       "logo": "assets/images/logos/dsz.svg"
     },
     {
+      "id": "b-braun-stiftung",
+      "name": "Stipendien & Bildungsförderung",
+      "vergabestelle": "B. Braun-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Forschungs- & Promotionsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "Medizin",
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Medizin, Gesundheitswesen & angrenzende Disziplinen",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion",
+        "Berufstätige"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Zweimal jährlich (31.03. & 31.10., je nach Programm)",
+      "hinweis": "Fördert Bildungs-, Fortbildungs- und Forschungsprojekte im Gesundheitswesen (u. a. Zuschüsse bis 3.500 €). Online-Bewerbung im jeweiligen Ausschreibungsfenster.",
+      "info_url": "https://www.bbraun-stiftung.de/",
+      "info_label": "Zur B. Braun-Stiftung",
+      "logo": ""
+    },
+    {
+      "id": "bayer-foundation-fellowships",
+      "name": "International Fellowships (u. a. Carl-Duisberg-Stipendium)",
+      "vergabestelle": "Bayer Foundation",
+      "foerderart": [
+        "Auslandsförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik",
+        "Medizin"
+      ],
+      "fachrichtung_detail": "Natur-, Agrar-, Lebens- & Medizinwissenschaften",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Weltweit / Ausland",
+        "Deutschland"
+      ],
+      "region_detail": "Ausland (für Studierende aus Deutschland) / Deutschland (Incoming)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "",
+      "hinweis": "Umfasst u. a. das Carl-Duisberg-Stipendium für Medizinwissenschaften (bis zu 10.000 € für bis zu 6-monatige internationale Forschungs- oder Praktikumsaufenthalte).",
+      "info_url": "https://www.bayer-foundation.com/",
+      "info_label": "Zur Bayer Foundation",
+      "logo": ""
+    },
+    {
       "id": "schmittmann-wahlen",
       "name": "Auslandsförderung",
       "vergabestelle": "Benedikt-und-Helene-Schmittmann-Wahlen-Stiftung",
@@ -136,6 +225,62 @@
       "info_url": "https://www.schmittmann-wahlen-stiftung.de/",
       "info_label": "Zur Schmittmann-Wahlen-Stiftung",
       "logo": "assets/images/logos/schmittmann-wahlen.png"
+    },
+    {
+      "id": "bertha-von-suttner",
+      "name": "Studien- & Promotionsstipendium",
+      "vergabestelle": "Bertha von Suttner-Studienwerk",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "",
+      "hinweis": "300 €/Monat zzgl. ideeller Förderung (Mindeststudienzeit nach Aufnahme i. d. R. 2 Semester); auch bei Auslandsstudium mit deutscher Staatsbürgerschaft möglich.",
+      "info_url": "https://suttner-studienwerk.de/",
+      "info_label": "Zum Bertha von Suttner-Studienwerk",
+      "logo": ""
+    },
+    {
+      "id": "boehringer-ingelheim-fonds",
+      "name": "MD Fellowships & PhD Fellowships",
+      "vergabestelle": "Boehringer Ingelheim Fonds (BIF)",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Medizin",
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Biomedizinische Grundlagenforschung & Medizin",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Promotion"
+      ],
+      "region": [
+        "Europa",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Dreimal jährlich (01.02., 01.06. & 01.10.)",
+      "hinweis": "MD Fellowships für 10–12-monatige experimentelle medizinische Doktorarbeiten im Ausland; PhD Fellowships für biomedizinische Promotionen. Keine reinen Kurs-/Studiengebühren.",
+      "info_url": "https://www.bifonds.de/",
+      "info_label": "Zum Boehringer Ingelheim Fonds",
+      "logo": ""
     },
     {
       "id": "bccg-stiftung",
@@ -185,6 +330,58 @@
       "hinweis": "Internationale Bildung und Zusammenarbeit. Aktuelle Programmlinien bitte im Stipendienlotse oder direkt bei der Stiftung prüfen.",
       "info_url": "https://www.stipendienlotse.de/",
       "info_label": "Recherche im Stipendienlotse",
+      "logo": ""
+    },
+    {
+      "id": "charly-foundation",
+      "name": "Studentenstipendium",
+      "vergabestelle": "Charly Foundation",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland / Ausland (bei Wohnsitz in Deutschland)",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (31.05.)",
+      "hinweis": "Treuhandstiftung im Deutschen Stiftungszentrum für leistungswillige junge Menschen mit finanziellem Unterstützungsbedarf (Wohnsitz in Deutschland erforderlich).",
+      "info_url": "https://www.deutsches-stiftungszentrum.de/stiftungen/charly-foundation",
+      "info_label": "Zur Charly Foundation (DSZ)",
+      "logo": "assets/images/logos/dsz.svg"
+    },
+    {
+      "id": "chevening-scholarship",
+      "name": "Chevening Scholarship",
+      "vergabestelle": "Chevening (UK Foreign, Commonwealth & Development Office)",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Berufstätige"
+      ],
+      "region": [
+        "Vereinigtes Königreich (UK)"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Herbst, meist Oktober/November)",
+      "hinweis": "Vollstipendium für einjährige Masterstudiengänge im UK (mind. 2 Jahre Berufserfahrung). Hinweis: Deutsche Staatsangehörige sind nicht antragsberechtigt (nur Chevening-berechtigte Länder).",
+      "info_url": "https://www.chevening.org/",
+      "info_label": "Zu Chevening",
       "logo": ""
     },
     {
@@ -265,6 +462,31 @@
       "logo": "assets/images/logos/fulbright.svg"
     },
     {
+      "id": "dfjw-praktikum",
+      "name": "Stipendium für ein studiengebundenes Praktikum",
+      "vergabestelle": "Deutsch-Französisches Jugendwerk (DFJW)",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "region_detail": "Frankreich",
+      "frist_typ": "Vorlaufzeit vor Beginn",
+      "bewerbungsfrist": "Rechtzeitig vor Beginn (mind. 6 Wochen bis 3 Monate)",
+      "hinweis": "Fördert anerkannte Pflichtpraktika in Frankreich (bis zu 300 €/Monat bzw. max. 900 € gesamt zzgl. Fahrtkostenpauschale). Keine rückwirkende Förderung.",
+      "info_url": "https://www.dfjw.org/programme-aus-und-fortbildungen/stipendium-fur-ein-studiengebundenes-praktikum.html",
+      "info_label": "Zum DFJW-Praktikumsstipendium",
+      "logo": ""
+    },
+    {
       "id": "daad-stipendien",
       "name": "DAAD-Stipendienprogramme",
       "vergabestelle": "Deutscher Akademischer Austauschdienst (DAAD)",
@@ -290,6 +512,34 @@
       "hinweis": "Die zentrale Stipendiendatenbank deckt nahezu alle Länder und Abschlüsse ab.",
       "info_url": "https://www.daad.de/",
       "info_label": "Zur DAAD-Stipendiendatenbank",
+      "logo": "assets/images/logos/daad.svg"
+    },
+    {
+      "id": "carlo-schmid-programm",
+      "name": "Carlo-Schmid-Programm",
+      "vergabestelle": "Deutscher Akademischer Austauschdienst (DAAD) & Studienstiftung des deutschen Volkes",
+      "foerderart": [
+        "Auslandsförderung",
+        "Projekt- & Reiseförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland",
+        "Europa"
+      ],
+      "region_detail": "Internationale Organisationen & EU-Institutionen",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Ende Januar / Anfang Februar)",
+      "hinweis": "Fördert Praktika bei Internationalen Organisationen und EU-Institutionen (Programmlinie A für selbstgesuchte Praktika, Programmlinie B für ausgeschriebene Stellen).",
+      "info_url": "https://www.daad.de/csp",
+      "info_label": "Zum Carlo-Schmid-Programm",
       "logo": "assets/images/logos/daad.svg"
     },
     {
@@ -345,6 +595,31 @@
       "logo": "assets/images/logos/dsz.svg"
     },
     {
+      "id": "rollendes-stipendium",
+      "name": "Rollendes Stipendium (zinsloses Darlehen)",
+      "vergabestelle": "E.W. Kuhlmann-Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Bildungsdarlehen & Studienkredit"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Keine feste Frist (laufend)",
+      "hinweis": "Zinsloses Darlehen bis zu 12.000 € (7 Jahre Laufzeit) für Studierende in den letzten 24 Monaten vor dem Abschluss bei finanzieller Notlage. Postalische Voranfrage erforderlich.",
+      "info_url": "https://www.rollendes-stipendium.de/",
+      "info_label": "Zum Rollenden Stipendium",
+      "logo": ""
+    },
+    {
       "id": "esrc-ukri",
       "name": "Förderprogramme",
       "vergabestelle": "Economic and Social Research Council (ESRC / UKRI)",
@@ -397,6 +672,59 @@
       "logo": ""
     },
     {
+      "id": "ea-transformative-ai-fund",
+      "name": "Transformative AI Fund (Nachfolge Long-Term Future Fund)",
+      "vergabestelle": "Effective Altruism Funds",
+      "foerderart": [
+        "Forschungs- & Promotionsförderung",
+        "Projekt- & Reiseförderung"
+      ],
+      "fachrichtung": [
+        "MINT & Technik",
+        "Geistes- & Sozialwissenschaften",
+        "Rechtswissenschaften"
+      ],
+      "fachrichtung_detail": "KI-Sicherheit, AI Governance & Forschung",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc",
+        "Berufstätige"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Laufend (ohne feste Frist)",
+      "hinweis": "Nachfolgeprogramm des geschlossenen Long-Term Future Fund (LTFF) für frühe Forschungs-, Policy- und Infrastrukturprojekte im Bereich sicherer KI.",
+      "info_url": "https://funds.effectivealtruism.org/",
+      "info_label": "Zu EA Funds",
+      "logo": ""
+    },
+    {
+      "id": "eidam-und-partner",
+      "name": "Auslandsstipendium",
+      "vergabestelle": "Eidam & Partner",
+      "foerderart": [
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Zweimal jährlich (31.01. & 31.07.)",
+      "hinweis": "450 €/Monat für max. 6 Monate (zzgl. interkulturelles Training) für Auslandssemester oder -praktika deutscher Master-/Diplomstudierender. Bewerbung vor Aufenthaltsbeginn.",
+      "info_url": "https://www.eidam-und-partner.de/de/auslandsstipendium",
+      "info_label": "Zum Eidam & Partner Auslandsstipendium",
+      "logo": ""
+    },
+    {
       "id": "ellison-scholarship",
       "name": "Ellison Scholars",
       "vergabestelle": "Ellison Institute of Technology Oxford",
@@ -425,6 +753,31 @@
       "logo": ""
     },
     {
+      "id": "enpal-stipendium",
+      "name": "Enpal Zukunftsstipendium",
+      "vergabestelle": "Enpal",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "",
+      "hinweis": "250 €/Monat zzgl. Workshops und Praktikumsoption (Voraussetzung u. a. sehr guter Notenschnitt und mind. 2 verbleibende Semester).",
+      "info_url": "https://www.enpal.de/stipendium",
+      "info_label": "Zum Enpal Stipendium",
+      "logo": ""
+    },
+    {
       "id": "erasmus-oslo",
       "name": "ERASMUS+",
       "vergabestelle": "Europäische Union (ERASMUS+)",
@@ -447,6 +800,32 @@
       "info_url": "https://erasmus-plus.ec.europa.eu/de",
       "info_label": "Infos zu ERASMUS+",
       "logo": "assets/images/logos/eu-erasmus.svg"
+    },
+    {
+      "id": "ecb-scholarship-for-women",
+      "name": "ECB Scholarship for Women",
+      "vergabestelle": "Europäische Zentralbank (EZB / ECB)",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Wirtschaftswissenschaften",
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Wirtschaftswissenschaften, Statistik, Ingenieurwesen & Informatik",
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Frühjahr, meist Mai)",
+      "hinweis": "Bis zu 10.000 € zzgl. Mentoring und Studienbesuch bei der EZB für weibliche EU-Bürgerinnen aus einkommensschwächeren Verhältnissen im Masterstudium.",
+      "info_url": "https://www.ecb.europa.eu/careers/what-we-offer/educational-support/ecb-scholarship-for-women/html/index.en.html",
+      "info_label": "Zum ECB Scholarship for Women",
+      "logo": ""
     },
     {
       "id": "eaf-stipendium",
@@ -495,6 +874,31 @@
       "info_url": "https://ferry-porsche-stiftung.de/news/zusammenleben-gestalten-die-preistrager-der-ferry-porsche-challenge-2024",
       "info_label": "Zur Ferry-Porsche-Stiftung",
       "logo": "assets/images/logos/ferry-porsche.png"
+    },
+    {
+      "id": "fundacion-la-caixa",
+      "name": "Postgraduate Fellowships Abroad",
+      "vergabestelle": "Fundación \"la Caixa\"",
+      "foerderart": [
+        "Vollstipendium",
+        "Auslandsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Januar / Februar)",
+      "hinweis": "Vollstipendien für Master-, Promotions- oder Forschungsaufenthalte im Ausland (bis 24 Monate, außer MBA). Hinweis: Nur für spanische und portugiesische Staatsangehörige mit Abschluss in Spanien/Portugal.",
+      "info_url": "https://fundacionlacaixa.org/es/becas/",
+      "info_label": "Zur Fundación \"la Caixa\"",
+      "logo": ""
     },
     {
       "id": "gates-cambridge",
@@ -572,6 +976,34 @@
       "info_url": "https://www.studienstiftung.de/haniel",
       "info_label": "Zum Haniel-Programm",
       "logo": "assets/images/logos/studienstiftung.svg"
+    },
+    {
+      "id": "bmep-mhh",
+      "name": "Biomedical Education Program (BMEP)",
+      "vergabestelle": "Hannover Medical School (MHH) / DAAD",
+      "foerderart": [
+        "Auslandsförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Medizin",
+        "MINT & Technik"
+      ],
+      "fachrichtung_detail": "Medizin, Biomedizin & Biochemie",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (31.03.)",
+      "hinweis": "Fördert i. d. R. 9-monatige Auslandsforschungsaufenthalte für medizinische/biomedizinische Abschluss- oder Doktorarbeiten (inkl. DAAD-Förderung; Betreuung in DE und im Gastland erforderlich).",
+      "info_url": "https://www.mhh.de/en/mhh-institutes/plri-institute-for-medical-informatics/bmep",
+      "info_label": "Zum BMEP (MHH)",
+      "logo": ""
     },
     {
       "id": "scheunemann-stiftung",
@@ -702,6 +1134,34 @@
       "logo": ""
     },
     {
+      "id": "hildegardis-verein",
+      "name": "Studienförderung (zinsloses Bildungsdarlehen)",
+      "vergabestelle": "Hildegardis-Verein",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Bildungsdarlehen & Studienkredit"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Zweimal jährlich (30.06. & 31.12.)",
+      "hinweis": "Zinslose Bildungsdarlehen (250 € oder 500 €/Monat, max. 10.000 €) für (insb. christliche) Frauen in fortgeschrittenen Studien-, Aufbau-, Auslands- oder Promotionsphasen; u. a. zwei Gutachten und Bürgschaft erforderlich.",
+      "info_url": "https://www.hildegardis-verein.de/",
+      "info_label": "Zum Hildegardis-Verein",
+      "logo": ""
+    },
+    {
       "id": "hochschulstiftung-suedwestfalen",
       "name": "Stipendien",
       "vergabestelle": "Hochschulstiftung Südwestfalen",
@@ -749,6 +1209,33 @@
       "info_url": "https://www.kallan-legal.de/",
       "info_label": "Zu Kallan Legal",
       "logo": "assets/images/logos/kallan-partg.svg"
+    },
+    {
+      "id": "koelner-stiftungsfonds",
+      "name": "Studien- & Auslandsstipendien",
+      "vergabestelle": "Kölner Gymnasial- und Stiftungsfonds",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Zweimal jährlich (01.03. & 01.09.)",
+      "hinweis": "Fördert reguläre Studien- sowie zeitweilige Auslandssemester (keine vollständigen Auslandsstudiengänge). Bewerbung ausschließlich über das Online-Portal.",
+      "info_url": "https://www.stiftungsfonds.org/",
+      "info_label": "Zum Kölner Stiftungsfonds",
+      "logo": ""
     },
     {
       "id": "koelnmesse-stiftung",
@@ -956,6 +1443,65 @@
       "logo": ""
     },
     {
+      "id": "emergent-ventures",
+      "name": "Emergent Ventures",
+      "vergabestelle": "Mercatus Center (George Mason University)",
+      "foerderart": [
+        "Projekt- & Reiseförderung",
+        "Forschungs- & Promotionsförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion",
+        "Postdoc",
+        "Berufstätige"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Laufend (ohne feste Frist)",
+      "hinweis": "Unbürokratisches Grant- und Fellowship-Programm für ambitionierte gesellschaftliche, wissenschaftliche oder unternehmerische Vorhaben (klassische Studienfinanzierung nur im Ausnahmefall).",
+      "info_url": "https://www.mercatus.org/emergent-ventures",
+      "info_label": "Zu Emergent Ventures",
+      "logo": ""
+    },
+    {
+      "id": "mercatus-fellowships",
+      "name": "Graduate Fellowships (u. a. Frédéric Bastiat & Adam Smith)",
+      "vergabestelle": "Mercatus Center (George Mason University)",
+      "foerderart": [
+        "Studienförderung",
+        "Forschungs- & Promotionsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Wirtschaftswissenschaften",
+        "Geistes- & Sozialwissenschaften",
+        "Rechtswissenschaften"
+      ],
+      "fachrichtung_detail": "Wirtschaft, Politikwissenschaft, Public Policy & Recht",
+      "studienphase": [
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "USA & Kanada",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Weltweit (inkl. Kolloquien in den USA)",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (Frühjahr, meist März)",
+      "hinweis": "Einjährige Fellowships (bis ca. 5.000–7.000 USD inkl. Reisekosten für Kolloquien) parallel zu einem akkreditierten Master-, JD- oder PhD-Programm.",
+      "info_url": "https://www.mercatus.org/students",
+      "info_label": "Zu den Mercatus Fellowships",
+      "logo": ""
+    },
+    {
       "id": "mlp-stipendium",
       "name": "MLP Stipendium",
       "vergabestelle": "MLP",
@@ -1002,6 +1548,34 @@
       "hinweis": "Verbindet finanzielle Unterstützung mit einem Engagement-Netzwerk.",
       "info_url": "https://netzwerk-engagement.org/",
       "info_label": "Zu Netzwerk Engagement",
+      "logo": ""
+    },
+    {
+      "id": "peter-fuld-stiftung",
+      "name": "Stipendienprogramm",
+      "vergabestelle": "Peter Fuld Stiftung",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Europa"
+      ],
+      "region_detail": "Deutschland / EU (kein UK; Fokus u. a. Hessen)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "",
+      "hinweis": "Unterstützt finanziell bedürftige und sozial benachteiligte Studierende (z. B. Erstakademiker:innen, Migrationsgeschichte). Kein UK-Studium; Master/Promotion teils anteilig als zinsfreies Darlehen.",
+      "info_url": "https://www.peter-fuld-stiftung.de/",
+      "info_label": "Zur Peter Fuld Stiftung",
       "logo": ""
     },
     {
@@ -1057,30 +1631,6 @@
       "logo": "assets/images/logos/dsz.svg"
     },
     {
-      "id": "reinhold-beitlich",
-      "name": "Auslandsstipendium",
-      "vergabestelle": "Reinhold Beitlich Stiftung",
-      "foerderart": [
-        "Auslandsförderung"
-      ],
-      "fachrichtung": [
-        "Alle Fachrichtungen"
-      ],
-      "studienphase": [
-        "Studium (Bachelor / Staatsexamen)",
-        "Master / LL.M."
-      ],
-      "region": [
-        "Weltweit / Ausland"
-      ],
-      "frist_typ": "Vorlaufzeit vor Beginn",
-      "bewerbungsfrist": "Mind. 4 Monate vor Beginn",
-      "hinweis": "Der Antrag muss mindestens vier Monate vor Aufenthaltsbeginn eingereicht werden.",
-      "info_url": "https://www.reinhold-beitlich-stiftung.de/stipendien/",
-      "info_label": "Zur Reinhold Beitlich Stiftung",
-      "logo": ""
-    },
-    {
       "id": "rhodes-scholarship",
       "name": "Rhodes Scholarship",
       "vergabestelle": "Rhodes Trust",
@@ -1130,6 +1680,33 @@
       "hinweis": "Vor einer Bewerbung ist frühzeitiger Kontakt zu einem lokalen Rotary Club erforderlich.",
       "info_url": "https://my.rotary.org/en/peace-fellowship-application",
       "info_label": "Zum Rotary Peace Fellowship",
+      "logo": ""
+    },
+    {
+      "id": "rotary-global-district-grants",
+      "name": "Global Grants & District Grants",
+      "vergabestelle": "Rotary / The Rotary Foundation",
+      "foerderart": [
+        "Auslandsförderung",
+        "Studienförderung"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Studium mit Bezug zu den Rotary-Schwerpunktbereichen",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Vorlaufzeit vor Beginn",
+      "bewerbungsfrist": "Ca. 1 Jahr vor Beginn über lokalen Rotary Club / Distrikt",
+      "hinweis": "Global Grants (ab Master/Promotion, mind. 30.000 USD, Bezug zu den 7 Rotary-Schwerpunktbereichen) sowie distriktspezifische District Grants. Frühzeitige Kontaktaufnahme zum lokalen Rotary Club/Distrikt erforderlich.",
+      "info_url": "https://www.rotary.org/en/our-programs/scholarships",
+      "info_label": "Zu Rotary Scholarships",
       "logo": ""
     },
     {
@@ -1212,6 +1789,33 @@
       "hinweis": "Stichtag beachten: Die Unterlagen müssen fristgerecht per Post eingehen.",
       "info_url": "https://sfas-online.de/bewerbung/",
       "info_label": "Zur SFAS-Bewerbung",
+      "logo": ""
+    },
+    {
+      "id": "sparkasse-herford-studienkredit",
+      "name": "Studienkredit / Studentenkredit",
+      "vergabestelle": "Sparkasse Herford",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Bildungsdarlehen & Studienkredit"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Laufend / ohne feste Frist",
+      "bewerbungsfrist": "Laufend (ohne feste Frist)",
+      "hinweis": "Verzinslicher Bank-Studienkredit (einkommens- und BAföG-unabhängig) für Lebenshaltungskosten, Studiengebühren oder Auslandsaufenthalte; bis zu 2 tilgungsfreie Jahre und flexible Rückzahlung. Aktuelle Zinskonditionen direkt prüfen.",
+      "info_url": "https://www.sparkasse-herford.de/",
+      "info_label": "Zur Sparkasse Herford",
       "logo": ""
     },
     {
@@ -1370,6 +1974,91 @@
       "info_url": "https://sto-stiftung.de/gefoerderte/ueberblick",
       "info_label": "Zur Sto-Stiftung",
       "logo": ""
+    },
+    {
+      "id": "studienstiftung-china",
+      "name": "China-Stipendien-Programm",
+      "vergabestelle": "Studienstiftung des deutschen Volkes",
+      "foerderart": [
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Alle Fachrichtungen (außer Sinologie, Kunst, Design, Musik & Film)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "China",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (01.10.)",
+      "hinweis": "Einjähriges Studium in China inkl. Sprachkursen und Unternehmenspraktikum; externe Bewerbung (ohne vorherige Studienstiftungs-Förderung) möglich.",
+      "info_url": "https://www.studienstiftung.de/china/",
+      "info_label": "Zum China-Stipendien-Programm",
+      "logo": "assets/images/logos/studienstiftung.svg"
+    },
+    {
+      "id": "studienstiftung-osteuropa",
+      "name": "Stipendienprogramm „Metropolen in Osteuropa“",
+      "vergabestelle": "Studienstiftung des deutschen Volkes",
+      "foerderart": [
+        "Auslandsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "fachrichtung_detail": "Alle Fachrichtungen (außer Kunst, Design, Musik & Film)",
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M."
+      ],
+      "region": [
+        "Europa"
+      ],
+      "region_detail": "Mittel-, Südost- & Osteuropa",
+      "frist_typ": "Feste Jahresfrist",
+      "bewerbungsfrist": "Jährlich (01.10.)",
+      "hinweis": "Einjähriger Studien-, Sprach-, Forschungs- oder Praktikumsaufenthalt in Mittel-, Südost- oder Osteuropa; auch für externe Bewerberinnen und Bewerber offen.",
+      "info_url": "https://www.studienstiftung.de/osteuropa/",
+      "info_label": "Zum Osteuropa-Programm",
+      "logo": "assets/images/logos/studienstiftung.svg"
+    },
+    {
+      "id": "studienstiftung-allgemein",
+      "name": "Studien- & Auslandsförderung (allgemein)",
+      "vergabestelle": "Studienstiftung des deutschen Volkes",
+      "foerderart": [
+        "Studienförderung",
+        "Auslandsförderung",
+        "Forschungs- & Promotionsförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Studium (Bachelor / Staatsexamen)",
+        "Master / LL.M.",
+        "Promotion"
+      ],
+      "region": [
+        "Deutschland",
+        "Europa",
+        "Weltweit / Ausland"
+      ],
+      "region_detail": "Deutschland, EU & Schweiz (sowie Auslandsförderung weltweit)",
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "Je nach Aufnahmeweg (Selbstbewerbung / Vorschlag)",
+      "hinweis": "Größtes deutsches Begabtenförderungswerk. Ermöglicht u. a. Vollstudium in EU/Schweiz, Auslandszuschüsse, Studiengebührenzuschüsse aus privaten Mitteln und Partnerschaften mit UK-Universitäten.",
+      "info_url": "https://www.studienstiftung.de/",
+      "info_label": "Zur Studienstiftung des deutschen Volkes",
+      "logo": "assets/images/logos/studienstiftung.svg"
     },
     {
       "id": "mccloy-stipendien",
@@ -1545,6 +2234,31 @@
       "hinweis": "Vergabe nur, sofern kein anderes Stipendium bezogen wird.",
       "info_url": "https://www.freunde.uni-freiburg.de/",
       "info_label": "Weiterführende Infos",
+      "logo": ""
+    },
+    {
+      "id": "volkswagen-master-stipendium",
+      "name": "Volkswagen Master-Stipendium",
+      "vergabestelle": "Volkswagen AG",
+      "foerderart": [
+        "Studienförderung",
+        "Ideelle Förderung & Netzwerk"
+      ],
+      "fachrichtung": [
+        "Alle Fachrichtungen"
+      ],
+      "studienphase": [
+        "Master / LL.M."
+      ],
+      "region": [
+        "Deutschland",
+        "Weltweit / Ausland"
+      ],
+      "frist_typ": "Je nach Programm / Website prüfen",
+      "bewerbungsfrist": "",
+      "hinweis": "950 €/Monat für Vollzeit-Masterstudierende im 1. oder 2. Mastersemester (In- und Ausland) zzgl. Mentoring, Events und Praxisbezug.",
+      "info_url": "https://www.volkswagen-karriere.de/de/einstiegsmoeglichkeiten/studenten/master-stipendium.html",
+      "info_label": "Zum Volkswagen Master-Stipendium",
       "logo": ""
     },
     {

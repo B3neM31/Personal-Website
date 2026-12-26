@@ -35,3 +35,30 @@ So banal es klingt: Vollständigkeit und ein sauberes, einheitliches Format sind
 ## Beispielunterlagen
 
 Beispielunterlagen sowie weiterführende Verweise auf hilfreiche Sammlungen anderer Websites werden perspektivisch im unteren Bereich dieser Seite ergänzt.
+
+## Weiterführende Informationen & Datenbanken
+
+Die folgenden Datenbanken und Portale eignen sich besonders für die eigene Recherche nach passenden Stipendien und Förderprogrammen im In- und Ausland:
+
+### Stipendiendatenbanken (Deutschland & allgemein)
+
+- [DAAD-Stipendiendatenbank](https://www.daad.de/) & [auslandsstipendien.de](https://www.auslandsstipendien.de/)
+- [studieren-weltweit.de](https://www.studieren-weltweit.de/) (BMBF & DAAD)
+- [myStipendium](https://www.mystipendium.de/)
+- [e-fellows.net Stipendiendatenbank](https://www.e-fellows.net/Studium/Stipendien/Stipendien-Datenbank/Stipendium-suchen-finden)
+- [Deutsches Stiftungszentrum (Stifterverband)](https://www.deutsches-stiftungszentrum.de/stiftungen)
+- [Stiftungssuche des Bundesverbands Deutscher Stiftungen](https://www.stiftungen.org/startseite.html)
+- [ELFI – Servicestelle für Elektronische Forschungsförderinformationen](https://www.elfi.info/studentenservice.php)
+- [hey-uni.de Stipendienanbieter](https://www.hey-uni.de/anbieter/)
+- [Hamburger Stiftungsdatenbank](https://www.stiftungen.hamburg.de/)
+
+### Internationale Datenbanken & Auslandsportale
+
+- [ScholarshipPortal](https://www.scholarshipportal.com/)
+- [European Funding Guide](https://www.european-funding-guide.eu/)
+- [British Council / Study UK Scholarships](https://www.educationuk.org/global/articles/scholarships-financial-support/)
+- [Oxford German Society – Funding Guides](https://oxford-germansoc.co.uk/applicants)
+- [Hertie School – Funding Overview](https://www.hertie-school.org/)
+- [College Contact](https://www.college-contact.com/)
+
+Tipp: Prüfe zusätzlich immer die Finanzierungsseiten des International Office deiner eigenen Hochschule sowie landesspezifische Incoming-Stipendiendatenbanken deines Ziellands.
